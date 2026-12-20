@@ -18,12 +18,18 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 #modeLabel{display:none;font-size:11px;color:var(--muted)}.admin-mode #modeLabel{display:block}
 .next-up{border:2px solid #f59e0b!important;background:#fffbeb!important;color:#78350f!important}.next-up .meta{color:#92400e;font-weight:700}.next-badge{background:#f59e0b;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px;white-space:nowrap}
 .champ-up{border:2px solid #9333ea!important;background:#faf5ff!important;color:#581c87!important}.champ-up .meta{color:#7e22ce;font-weight:700}.champ-badge{background:#9333ea;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.sel-red{border:2px solid #dc2626!important;background:#fee2e2!important;color:#7f1d1d!important}.sel-red .meta{color:#991b1b;font-weight:700}
+.sel-blue{border:2px solid #2563eb!important;background:#dbeafe!important;color:#172554!important}.sel-blue .meta{color:#1e40af;font-weight:700}
+.sel-badge{color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.sel-badge.red{background:#dc2626}.sel-badge.blue{background:#2563eb}
 .queue-divider{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:12px 0 2px}
 .admin-mode [data-drag-id]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 .drag-clone{position:fixed;z-index:50;pointer-events:none;margin:0;box-shadow:0 18px 40px #0006;transform:scale(1.03);background:var(--panel);color:var(--ink)}
 .drag-team{background:#faf5ff;border:2px solid #9333ea;border-radius:16px;padding:12px;color:#581c87}
+.drag-team.red{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.drag-team.blue{background:#dbeafe;border-color:#2563eb;color:#172554}
 .drag-team b{display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
-.drag-team span{display:block;background:#fff;border:1px solid #e9d5ff;border-radius:9px;padding:7px 10px;margin-top:5px;font-weight:700}
+.drag-team span{display:block;background:#fff;border:1px solid #00000014;border-radius:9px;padding:7px 10px;margin-top:5px;font-weight:700}
 .drop-swap{outline:3px solid #9333ea;outline-offset:2px}
 .score-side.drop-team-on{outline:4px solid #22c55e;outline-offset:3px;background:#22c55e33!important}
 #unifiedList.arrastando .player{transition:transform .18s ease}#unifiedList.arrastando .drag-source{opacity:0}
@@ -89,7 +95,7 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .mvp-banner .sub{color:#92400e;font-weight:600;margin-top:3px}
 .banner-list{display:block;margin-top:6px;font-size:13.5px;line-height:1.75;font-weight:600}
 .banner-total{display:block;font-size:17px;font-weight:900;margin-top:2px}
-.mvp-svg{width:108px;height:108px;flex:none}
+.mvp-svg{width:108px;height:108px;flex:none;object-fit:contain}
 body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{display:none}body.only-clock .top{justify-content:flex-end;margin-bottom:10px}
 @media(max-width:800px){.wrap{padding:14px}.grid{grid-template-columns:1fr}}
 @media(max-width:440px){.wrap{padding:12px}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.actions #shareBtn{display:none}.clock{display:none}.mvp-banner h2{font-size:22px}.mvp-svg{width:84px;height:84px}}
@@ -121,22 +127,7 @@ body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{displ
 
 <section id="tab-ranking" class="hidden">
 <div class="mvp-banner" style="margin-bottom:16px">
-<svg class="mvp-svg" viewBox="0 0 200 200">
-<circle cx="100" cy="100" r="94" fill="#ffffff" opacity=".35"/>
-<circle cx="128" cy="28" r="24" fill="#2b1a08"/>
-<g stroke="#2b1a08" stroke-linecap="round" fill="none">
-<path d="M84 136 L62 168 L36 160" stroke-width="27"/>
-<path d="M108 138 L127 163 L122 183" stroke-width="26"/>
-<path d="M112 88 L150 108 L171 139" stroke-width="20"/>
-<path d="M78 92 L49 104 L53 67" stroke-width="20"/>
-<path d="M171 139 L166 158 M173 141 L182 156" stroke-width="7"/>
-</g>
-<path d="M69 81 Q95 71 119 84 L125 131 Q112 143 84 141 L69 128 Z" fill="#2b1a08"/>
-<ellipse cx="88" cy="61" rx="20" ry="24" fill="#2b1a08" transform="rotate(-6 88 61)"/>
-<ellipse cx="54" cy="52" rx="9" ry="17" fill="#2b1a08" transform="rotate(-6 54 52)"/>
-<ellipse cx="27" cy="158" rx="11" ry="16" fill="#2b1a08" transform="rotate(24 27 158)"/>
-<ellipse cx="123" cy="189" rx="15" ry="9" fill="#2b1a08"/>
-</svg>
+<img class="mvp-svg" src="https://emanuelmoreh.github.io/volei-organizador/mvp.png" alt="MVP">
 <div><h2 id="bannerTitle">⭐ MVP da noite</h2><div class="sub" id="bannerSub">A votação ainda não abriu.</div></div>
 </div>
 <div class="panel" style="margin-bottom:16px"><h2>⭐ MVP por votação</h2><div class="sub" id="mvpInfo">A votação ainda não foi programada.</div><div class="section admin-only"><button id="openMvpNow" class="secondary">🗳️ Abrir votação agora</button></div><div id="mvpArea" class="section"></div></div>
@@ -168,7 +159,7 @@ const firebaseConfig={apiKey:"AIzaSyALcfwCtcZtnHioCU-rHgMJg_OahyRKx8U",authDomai
 const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-volei';
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},stats:{},statLog:[],mvpVotes:{},duracao:3,inicioSessao:0,mvpManual:false,matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
-let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvpCalc',rankGen='M',mvpAbertoAntes=false,selStat=null;
+let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvpCalc',rankGen='M',mvpAbertoAntes=false,selStat=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0;
 const CATS=[['mvpCalc','🏅 MVP dos números'],['mvp','⭐ MVP votação'],['passe','🤲 Melhor passe'],['ataque','🏐 Melhor ataque'],['levantador','🎯 Melhor levantador'],['defesa','💪 Melhor defesa'],['block','🧱 Melhor block'],['ace','⭐ Maior sacador']];
 const ACTIONS=[['ataque','🏐','Ataque ponto'],['ataqueDef','🛡️','Atq defendido'],['ataqueErro','❌','Erro ataque'],['passeA','🤲','Passe A'],['passeB','🤲','Passe B'],['passeErro','❌','Erro passe'],['lev','🎯','Levantamento'],['levErro','❌','Erro levant.'],['defesa','💪','Defesa difícil'],['block','🧱','Block ponto'],['ace','⭐','Ace'],['saqueErro','❌','Erro saque']];
 let deviceId=localStorage.getItem('volei-device');if(!deviceId){deviceId=uid()+uid();localStorage.setItem('volei-device',deviceId)}
@@ -301,12 +292,14 @@ $('adminStatus').textContent=isAdmin?'Você pode editar placar, lista, times e e
 $('countPlayers').textContent=state.players.length;$('countCourt').textContent=state.teams.A.length+state.teams.B.length;$('countQueue').textContent=state.queue.length;
 $('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('duracao').value=Number(state.duracao)===4?4:3;$('eventId').value=EVENT_ID;
 updateShareQr();renderFs();renderPodium();renderMvp();renderBanner();
+selRed=selRed.filter(id=>state.queue.includes(id));
+selBlue=selBlue.filter(id=>state.queue.includes(id));
 let fila=state.queue.map(id=>player(id)).filter(Boolean);
 let emQuadraA=state.teams.A.map(player).filter(Boolean),emQuadraB=state.teams.B.map(player).filter(Boolean);
 let descansando=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
 let html='';
-$('queueHint').innerHTML=state.nextTeam?'🏆 Segura o time roxo por 0,5s e arrasta ele inteiro pro lado vazio do placar.':(isAdmin?'Segura um nome por 0,5s: arrasta pra fila ou pro placar.':'Na ordem da fila. O primeiro monta o time.');
-if(state.nextTeam)html+='<div class="queue-divider">🏆 Ganhou 2, é o próximo, arrasta o bloco pro placar</div>';else if(fila.length)html+='<div class="queue-divider">⏭ Fila</div>';
+$('queueHint').innerHTML=isAdmin?'Dois toques marca 🔴 vermelho, depois 🔵 azul. Segura e arrasta o bloco pro placar.':'Na ordem da fila. O primeiro monta o time.';
+if(state.nextTeam)html+='<div class="queue-divider">🏆 Ganhou 2, arrasta o bloco roxo pro placar</div>';else if(fila.length)html+='<div class="queue-divider">⏭ Fila</div>';
 if(!fila.length)html+='<div class="empty">Ninguém na fila.</div>';
 fila.forEach((p,i)=>{
 let champ=isChamp(p.id),cap=isCaptain(p.id),troca=trocouCom(p.id);
@@ -314,7 +307,10 @@ if(state.nextTeam&&!champ&&fila[i-1]&&isChamp(fila[i-1].id))html+='<div class="q
 if(!state.nextTeam&&i===1)html+='<div class="queue-divider">Restante da fila</div>';
 let meta=champ?metaChamp(p):i===0?'⭐ Próximo a montar o time':(i+1)+'º da fila';
 let selo=cap?'<span class="champ-badge">⭐</span>':troca?'<span class="champ-badge">🔄</span>':champ?'<span class="champ-badge">🏆</span>':i===0?'<span class="next-badge">PRÓXIMO</span>':'';
-html+='<div class="player '+(champ?'champ-up':i===0?'next-up':'')+' '+(p.id===destaqueId?'just-dropped':'')+'" data-drag-id="'+p.id+'" data-fila="1"><div class="avatar">'+esc(initials(p.name))+'</div><div class="grow"><b>'+(cap?'⭐ ':'')+esc(p.name)+'</b><div class="meta">'+esc(meta)+'</div></div>'+selo+botoes(p)+'</div>';
+let corSel=selRed.includes(p.id)?'red':selBlue.includes(p.id)?'blue':null;
+let numSel=corSel==='red'?selRed.indexOf(p.id)+1:corSel==='blue'?selBlue.indexOf(p.id)+1:0;
+let seloSel=corSel?'<span class="sel-badge '+corSel+'">'+(corSel==='red'?'🔴':'🔵')+' '+numSel+'</span>':'';
+html+='<div class="player '+(corSel?'sel-'+corSel:champ?'champ-up':i===0?'next-up':'')+' '+(p.id===destaqueId?'just-dropped':'')+'" data-drag-id="'+p.id+'" data-fila="1"><div class="avatar">'+esc(initials(p.name))+'</div><div class="grow"><b>'+(cap?'⭐ ':'')+esc(p.name)+'</b><div class="meta">'+esc(meta)+'</div></div>'+seloSel+selo+botoes(p)+'</div>';
 });
 if(emQuadraA.length||emQuadraB.length){html+='<div class="queue-divider">🏐 Em quadra agora</div>';[['A',emQuadraA],['B',emQuadraB]].forEach(par=>{par[1].forEach(p=>{html+='<div class="player" data-drag-id="'+p.id+'"><div class="avatar">'+esc(initials(p.name))+'</div><div class="grow"><b>'+esc(p.name)+'</b><div class="meta">Time '+par[0]+'</div></div><span class="pill green">Time '+par[0]+'</span>'+botoes(p)+'</div>'})})}
 if(descansando.length){html+='<div class="queue-divider">Descansando</div>';descansando.forEach(p=>{html+='<div class="player"><div class="avatar">'+esc(initials(p.name))+'</div><div class="grow"><b>'+esc(p.name)+'</b><div class="meta">Fora da fila</div></div>'+botoes(p)+'</div>'})}
@@ -354,15 +350,19 @@ document.addEventListener('pointerdown',e=>{
 if(!isAdmin||drag)return;if(e.target.closest('button,input,textarea,select,a'))return;
 let el=e.target.closest('[data-drag-id]');if(!el||el.closest('.modal'))return;
 let id=el.dataset.dragId;if(!localDe(id))return;
-drag={id:id,el:el,x0:e.clientX,y0:e.clientY,ativo:false,clone:null,alvo:null,destino:null,trocaRoxo:false,timeDrop:null,grupo:isChamp(id),pointerId:e.pointerId,linhas:[],origem:0,altura:0,scroll0:0};
+drag={id:id,el:el,x0:e.clientX,y0:e.clientY,ativo:false,clone:null,alvo:null,destino:null,trocaRoxo:false,timeDrop:null,
+grupo:isChamp(id)||selRed.includes(id)||selBlue.includes(id),
+membros:isChamp(id)?[...state.nextTeam.members]:selRed.includes(id)?[...selRed]:selBlue.includes(id)?[...selBlue]:[id],
+corGrupo:isChamp(id)?'':selRed.includes(id)?'red':'blue',
+pointerId:e.pointerId,linhas:[],origem:0,altura:0,scroll0:0};
 drag.timer=setTimeout(()=>{
 if(!drag)return;drag.ativo=true;if(navigator.vibrate)navigator.vibrate(40);
 let r=el.getBoundingClientRect(),c;
 if(drag.grupo){
-/* o bloco inteiro do time roxo levanta junto */
 c=document.createElement('div');
-c.className='drag-clone drag-team';
-c.innerHTML='<b>🏆 Time de '+esc(state.nextTeam.captainName)+'</b>'+state.nextTeam.members.map(mid=>'<span>'+esc((player(mid)||{}).name||'?')+'</span>').join('');
+c.className='drag-clone drag-team '+drag.corGrupo;
+let titulo=drag.corGrupo==='red'?'🔴 Time vermelho':drag.corGrupo==='blue'?'🔵 Time azul':'🏆 Time de '+state.nextTeam.captainName;
+c.innerHTML='<b>'+esc(titulo)+'</b>'+drag.membros.map(mid=>'<span>'+esc((player(mid)||{}).name||'?')+'</span>').join('');
 }else{
 c=el.cloneNode(true);
 c.className=el.className.replace('just-dropped','')+' drag-clone';
@@ -375,7 +375,7 @@ if(el.dataset.fila){
 drag.linhas=[...document.querySelectorAll('#unifiedList [data-fila]')].map((linha,i)=>{let lr=linha.getBoundingClientRect();return{el:linha,id:linha.dataset.dragId,i:i,centro:lr.top+lr.height/2,topo:lr.top,altura:lr.height}});
 drag.origem=drag.linhas.findIndex(l=>l.id===id);drag.destino=drag.origem;
 $('unifiedList').classList.add('arrastando');
-if(drag.grupo)drag.linhas.forEach(l=>{if(isChamp(l.id))l.el.classList.add('drag-source')});
+if(drag.grupo)drag.linhas.forEach(l=>{if(drag.membros.includes(l.id))l.el.classList.add('drag-source')});
 }
 el.classList.add('drag-source');document.body.classList.add('dragging');
 },500);
@@ -387,14 +387,13 @@ e.preventDefault();
 drag.clone.style.left=(e.clientX-drag.dx)+'px';drag.clone.style.top=(e.clientY-drag.dy)+'px';
 if(e.clientY<150)window.scrollBy(0,-16);else if(e.clientY>innerHeight-110)window.scrollBy(0,12);
 let ajuste=window.scrollY-drag.scroll0;
-/* soltando em cima do placar? */
 let sobEl=document.elementFromPoint(e.clientX,e.clientY);
 let ladoEl=sobEl?sobEl.closest('[data-drop-team]'):null;
 document.querySelectorAll('.drop-team-on').forEach(x=>x.classList.remove('drop-team-on'));
 drag.timeDrop=null;
 if(ladoEl){
 let lado=ladoEl.dataset.dropTeam;
-let cabe=drag.grupo?state.teams[lado].length===0:(state.teams[lado].length<Number(state.teamSize)&&!state.teams[lado].includes(drag.id));
+let cabe=drag.grupo?(state.teams[lado].length+drag.membros.length<=Number(state.teamSize)):(state.teams[lado].length<Number(state.teamSize)&&!state.teams[lado].includes(drag.id));
 if(cabe){
 drag.timeDrop=lado;ladoEl.classList.add('drop-team-on');
 drag.linhas.forEach(l=>l.el.style.transform='');
@@ -403,7 +402,7 @@ return;
 }
 if(drag.linhas.length){
 let sobre=drag.linhas.find(l=>l.id!==drag.id&&e.clientY>l.topo-ajuste+l.altura*0.25&&e.clientY<l.topo-ajuste+l.altura*0.75);
-if(sobre&&isChamp(drag.id)!==isChamp(sobre.id)){drag.trocaRoxo=true;drag.alvo=sobre.id;drag.linhas.forEach(l=>{l.el.style.transform='';l.el.classList.toggle('drop-swap',l.id===sobre.id)});return}
+if(!drag.grupo&&sobre&&isChamp(drag.id)!==isChamp(sobre.id)){drag.trocaRoxo=true;drag.alvo=sobre.id;drag.linhas.forEach(l=>{l.el.style.transform='';l.el.classList.toggle('drop-swap',l.id===sobre.id)});return}
 drag.trocaRoxo=false;drag.alvo=null;
 document.querySelectorAll('.drop-swap').forEach(x=>x.classList.remove('drop-swap'));
 if(drag.grupo){drag.linhas.forEach(l=>l.el.style.transform='');return}
@@ -419,18 +418,21 @@ if(sob&&sob.dataset.dragId!==drag.id){drag.alvo=sob.dataset.dragId;sob.classList
 function fimDrag(e){
 if(!drag||e.pointerId!==drag.pointerId)return;clearTimeout(drag.timer);
 let d=drag;drag=null;if(!d.ativo)return;
+acabouDeArrastar=Date.now();
 if(d.clone)d.clone.remove();
 let de=localDe(d.id);limparArrasto();if(!de){render();return}
-/* soltou no placar */
 if(d.timeDrop){
 let lado=d.timeDrop,outro=lado==='A'?'B':'A',estavaVazio=state.teams[lado].length===0;
 if(d.grupo){
-let membros=[...state.nextTeam.members];
-state.teams[lado]=membros;
+let membros=d.membros;
+state.teams[lado]=state.teams[lado].concat(membros);
 state.queue=state.queue.filter(id=>!membros.includes(id));
-state.nextTeam=null;selStat=membros[0];
-if(state.teams[outro].length){state.matchNo++;state.score={A:0,B:0}}
-save();toast('🏆 Time de '+(player(membros[0])||{}).name+' entrou no Time '+lado+'!');
+if(state.nextTeam&&membros.some(id=>state.nextTeam.members.includes(id)))state.nextTeam=null;
+selRed=selRed.filter(id=>!membros.includes(id));
+selBlue=selBlue.filter(id=>!membros.includes(id));
+selStat=membros[0];
+if(estavaVazio&&state.teams[outro].length){state.matchNo++;state.score={A:0,B:0}}
+save();toast('🏐 '+(d.corGrupo==='red'?'Time vermelho':d.corGrupo==='blue'?'Time azul':'Time roxo')+' entrou no Time '+lado+'!');
 return;
 }
 de.lista.splice(de.i,1);
@@ -473,7 +475,7 @@ function pintar(){document.querySelectorAll('[data-pick]').forEach(b=>{let i=sel
 pintar();
 document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{let id=b.dataset.pick;if(sel.includes(id))sel=sel.filter(x=>x!==id);else if(sel.length>=size*2){toast('Já tem '+size+' de cada lado.');return}else sel.push(id);pintar()});
 $('cancelTeams').onclick=closeModal;
-$('confirmTeams').onclick=()=>{let a=sel.slice(0,size),b=sel.slice(size,size*2);if(!a.length||!b.length){toast('Selecione pelo menos 1 de cada time.');return}let oldQueue=[...state.queue];state.teams={A:a,B:b};state.queue=oldQueue.filter(id=>!sel.includes(id));state.players.forEach(p=>{if(!sel.includes(p.id)&&!state.queue.includes(p.id))state.queue.push(p.id)});if(state.nextTeam&&state.nextTeam.members.some(id=>sel.includes(id)))state.nextTeam=null;state.matchNo++;state.score={A:0,B:0};selStat=a[0];closeModal();save()};
+$('confirmTeams').onclick=()=>{let a=sel.slice(0,size),b=sel.slice(size,size*2);if(!a.length||!b.length){toast('Selecione pelo menos 1 de cada time.');return}let oldQueue=[...state.queue];state.teams={A:a,B:b};state.queue=oldQueue.filter(id=>!sel.includes(id));state.players.forEach(p=>{if(!sel.includes(p.id)&&!state.queue.includes(p.id))state.queue.push(p.id)});if(state.nextTeam&&state.nextTeam.members.some(id=>sel.includes(id)))state.nextTeam=null;selRed=[];selBlue=[];state.matchNo++;state.score={A:0,B:0};selStat=a[0];closeModal();save()};
 }
 function substitute(outId){if(!canEdit())return;let team=state.teams.A.includes(outId)?'A':'B',c=state.queue.map(player).filter(Boolean);if(!c.length){toast('Fila vazia.');return}
 openModal('<h2>Substituir</h2><p class="sub">Sai: <b>'+esc(player(outId).name)+'</b></p>'+c.map((p,i)=>'<label class="checkrow"><input type="radio" name="rep" value="'+p.id+'"> '+esc(p.name)+' <span class="meta">'+(isChamp(p.id)?metaChamp(p):i===0?'⭐ próximo da fila':(i+1)+'º da fila')+'</span></label>').join('')+'<div class="section inline"><button id="doSub">Confirmar</button><button class="ghost" id="cancelSub">Cancelar</button></div>');
@@ -528,6 +530,25 @@ let acao=ACTIONS.find(a=>a[0]===ultimo.cat);
 toast('↩ Desfez '+(acao?acao[2]:ultimo.cat)+' de '+(player(ultimo.player)||{}).name);
 };
 document.addEventListener('click',e=>{
+let linhaFila=e.target.closest('[data-fila]');
+if(linhaFila&&isAdmin&&!e.target.closest('button')&&Date.now()-acabouDeArrastar>400){
+let id=linhaFila.dataset.dragId,agora=Date.now();
+if(ultimoToque.id===id&&agora-ultimoToque.t<380){
+ultimoToque={id:null,t:0};
+let tamanho=Number(state.teamSize);
+if(selRed.includes(id))selRed=selRed.filter(x=>x!==id);
+else if(selBlue.includes(id))selBlue=selBlue.filter(x=>x!==id);
+else if(selRed.length<tamanho)selRed.push(id);
+else if(selBlue.length<tamanho)selBlue.push(id);
+else toast('Já tem '+tamanho+' vermelhos e '+tamanho+' azuis.');
+if(navigator.vibrate)navigator.vibrate(25);
+render();
+if(selRed.length===tamanho&&selBlue.length===0)toast('🔴 Time vermelho pronto. Segura um deles e arrasta pro placar.');
+if(selBlue.length===tamanho)toast('🔵 Time azul pronto. Segura um deles e arrasta pro placar.');
+return;
+}
+ultimoToque={id:id,t:agora};
+}
 let det=e.target.closest('[data-detail]');if(det){abrirDetalhe(det.dataset.detail);return}
 let cat=e.target.closest('[data-cat]');if(cat){rankCat=cat.dataset.cat;renderPodium();return}
 let gen=e.target.closest('[data-gen]');if(gen){rankGen=gen.dataset.gen;renderPodium();return}
@@ -558,8 +579,8 @@ $('setupTeams').onclick=teamSetup;$('callNext').onclick=teamSetup;$('finishMatch
 $('saveSettings').onclick=()=>{if(!canEdit())return;state.eventName=$('eventName').value.trim()||'VÔLEI';state.teamSize=Number($('teamSize').value);state.rotation=$('rotation').value;state.winLimit=Number($('winLimit').value);state.duracao=Number($('duracao').value);save();toast('Salvo.')};
 $('startSession').onclick=()=>{if(!canEdit())return;state.duracao=Number($('duracao').value);state.inicioSessao=Date.now();state.mvpVotes={};state.mvpManual=false;mvpAbertoAntes=false;save();toast('▶ Contagem começou.')};
 $('openMvpNow').onclick=()=>{if(!canEdit())return;state.mvpManual=true;mvpAbertoAntes=true;save();toast('🗳️ Votação do MVP aberta!')};
-$('resetStats').onclick=()=>{if(canEdit()&&confirm('Zerar ranking, estatísticas e votos?')){state.teamStats={};state.stats={};state.statLog=[];state.mvpVotes={};state.mvpManual=false;state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;save()}};
-$('clearAll').onclick=()=>{if(canEdit()&&confirm('Apagar tudo?')){state=emptyState();save()}};
+$('resetStats').onclick=()=>{if(canEdit()&&confirm('Zerar ranking, estatísticas e votos?')){state.teamStats={};state.stats={};state.statLog=[];state.mvpVotes={};state.mvpManual=false;state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;selRed=[];selBlue=[];save()}};
+$('clearAll').onclick=()=>{if(canEdit()&&confirm('Apagar tudo?')){state=emptyState();selRed=[];selBlue=[];save()}};
 $('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='backup-volei.json';a.click()};
 const copyLink=()=>{if(navigator.clipboard)navigator.clipboard.writeText(eventLink()).then(()=>toast('Link copiado.'));else prompt('Copie:',eventLink())};
 $('shareBtn').onclick=copyLink;$('copyShareLink').onclick=copyLink;
