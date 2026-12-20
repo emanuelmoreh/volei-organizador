@@ -12,36 +12,29 @@
 <meta name="twitter:image" content="https://emanuelmoreh.github.io/volei-organizador/capa.jpg">
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#6b7280;--line:#e5e9f0;--accent:#2563eb;--accent2:#dbeafe;--shadow:0 8px 28px #1720330c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}body.dark{--bg:#0c1220;--panel:#151e2f;--ink:#edf2fb;--muted:#a2aec1;--line:#2b3850;--accent:#78a8ff;--accent2:#1e355a}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:white;font-weight:650}button.secondary{background:var(--accent2);color:var(--accent)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#fee2e2;color:#991b1b}button.small{padding:7px 10px;font-size:13px;border-radius:9px}button:disabled{opacity:.45}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--panel);color:var(--ink)}textarea{min-height:130px}.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:white;font-size:23px}.brand h1{font-size:24px;margin:0;letter-spacing:2px}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:17px;margin:0 0 5px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.stats{display:none;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.admin-mode .stats{display:grid}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}.section{margin-top:15px}.player-list{display:grid;gap:7px}.player{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;min-width:0}.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent2);color:var(--accent);display:grid;place-items:center;font-weight:750;flex:none}.pname{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta{font-size:12px;color:var(--muted)}.grow{flex:1;min-width:0}.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:var(--accent2);color:var(--accent);white-space:nowrap}.pill.green{background:#dcfce7;color:#166534}.pill.amber{background:#fef3c7;color:#92400e}.pill.gray{background:#e5e7eb;color:#4b5563}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.scoreline{display:flex;align-items:center;justify-content:space-around;text-align:center;padding:12px;gap:8px}.clock{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}.score-side{width:43%;min-width:0}.score-vs{font-weight:800;font-size:20px}.score-roster{display:grid;gap:8px;margin-top:10px;text-align:left}.score-roster .player{padding:7px 9px}.qr-panel{max-width:560px;margin:auto;text-align:center}.qr-image{display:block;width:min(280px,75vw);margin:18px auto;padding:12px;background:white;border-radius:16px}.qr-link{overflow-wrap:anywhere;font-size:12px;color:var(--muted);padding:10px;background:var(--bg);border-radius:10px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:650}.inline{display:flex;gap:8px}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:10}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border-radius:18px;padding:20px}.checkrow{display:flex;align-items:center;gap:9px;padding:8px;border-bottom:1px solid var(--line)}.checkrow input{width:auto}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:11px 16px;border-radius:12px;z-index:60;max-width:92vw;text-align:center}.footer{margin:18px 0;text-align:center;color:var(--muted);font-size:12px}
-/* relógio analógico */
 .analog{width:46px;height:46px;border-radius:50%;background:var(--panel);border:3px solid var(--accent);position:relative;flex:none;box-shadow:var(--shadow)}
 .analog .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:99px;background:var(--ink)}
-.analog .h{width:4px;height:11px;margin-left:-2px}
-.analog .m{width:3px;height:16px;margin-left:-1.5px}
-.analog .s{width:1.5px;height:18px;margin-left:-.75px;background:#dc2626}
+.analog .h{width:4px;height:11px;margin-left:-2px}.analog .m{width:3px;height:16px;margin-left:-1.5px}.analog .s{width:1.5px;height:18px;margin-left:-.75px;background:#dc2626}
 .analog .dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#dc2626}
 .analog .tick{position:absolute;left:50%;top:2px;width:2px;height:5px;margin-left:-1px;background:var(--muted);transform-origin:50% 20px}
 body{padding-bottom:88px}.tabs{position:fixed;z-index:8;left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,calc(100% - 24px));padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 35px #0002;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tab{padding:10px 3px;font-size:12px;border-radius:12px;background:var(--panel);color:var(--muted);border:1px solid var(--line);white-space:nowrap}.tab.active{background:var(--accent);color:white}
 .admin-only{display:none!important}.admin-mode .admin-only{display:initial!important}.admin-mode .admin-only.row{display:flex!important}.admin-mode .admin-only.grid{display:grid!important}.admin-mode .admin-only.block{display:block!important}.admin-mode .admin-only.inline{display:flex!important}
 body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.admin-mode) [data-genero],body:not(.admin-mode) [data-subout],body:not(.admin-mode) #callNext,body:not(.admin-mode) #finishMatch,body:not(.admin-mode) #setupTeams,body:not(.admin-mode) #resetStats,body:not(.admin-mode) #importBtn,body:not(.admin-mode) #addPlayer,body:not(.admin-mode) #saveSettings,body:not(.admin-mode) #exportData,body:not(.admin-mode) #clearAll,body:not(.admin-mode) #newName,body:not(.admin-mode) #fsBtn{display:none!important}
-#modeLabel{display:none;font-size:11px;color:var(--muted)}
-.admin-mode #modeLabel{display:block}
+#modeLabel{display:none;font-size:11px;color:var(--muted)}.admin-mode #modeLabel{display:block}
 .next-up{border:2px solid #f59e0b!important;background:#fffbeb!important;color:#78350f!important;box-shadow:0 6px 20px #f59e0b33}.next-up .meta{color:#92400e;font-weight:700}
 .next-badge{background:#f59e0b;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px;white-space:nowrap}
-.champ-up{border:2px solid #9333ea!important;background:#faf5ff!important;color:#581c87!important;box-shadow:0 6px 20px #9333ea2b}
-.champ-up .meta{color:#7e22ce;font-weight:700}
+.champ-up{border:2px solid #9333ea!important;background:#faf5ff!important;color:#581c87!important;box-shadow:0 6px 20px #9333ea2b}.champ-up .meta{color:#7e22ce;font-weight:700}
 .champ-badge{background:#9333ea;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px;white-space:nowrap}
 .queue-divider{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:12px 0 2px}
 .admin-mode [data-drag-id]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
-.drag-source{opacity:.3}
-.drag-clone{position:fixed;z-index:50;pointer-events:none;margin:0;box-shadow:0 18px 40px #0006;transform:scale(1.04) rotate(-1deg);background:var(--panel);color:var(--ink)}
+.drag-source{opacity:.3}.drag-clone{position:fixed;z-index:50;pointer-events:none;margin:0;box-shadow:0 18px 40px #0006;transform:scale(1.04) rotate(-1deg);background:var(--panel);color:var(--ink)}
 .drop-swap{outline:3px solid #9333ea;outline-offset:2px}
 .drop-gap{height:54px;border:2px dashed #22c55e;background:#22c55e26;border-radius:12px;pointer-events:none;display:grid;place-items:center;color:#16a34a;font-weight:800;font-size:13px}
 @keyframes encaixou{0%{background:#22c55e;border-color:#16a34a;color:#fff;box-shadow:0 8px 24px #22c55e66}55%{background:#86efac;border-color:#22c55e;color:#14532d}100%{background:transparent;box-shadow:none}}
 .just-dropped{animation:encaixou 1.1s ease-out}
 body.dragging{overflow:hidden}
 .drop-zone{display:none;border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-weight:700;font-size:13px}
-body.dragging .drop-zone{display:block}
-.drop-zone.drop-on{border-color:#22c55e;background:#dcfce7;color:#166534}
+body.dragging .drop-zone{display:block}.drop-zone.drop-on{border-color:#22c55e;background:#dcfce7;color:#166534}
 #tab-live .panel:first-child{background:linear-gradient(145deg,#0b1220,#172554 55%,#1d4ed8);border:0;border-radius:24px;padding:22px 18px;color:#fff;box-shadow:0 18px 45px #1d4ed855}
 #tab-live .panel:first-child h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#bfdbfe;margin:0}#tab-live .panel:first-child .sub{color:#dbeafe}
 #liveStatus{background:#dc2626;color:#fff;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:7px 12px;animation:pulsar 1.4s infinite}@keyframes pulsar{50%{opacity:.55}}
@@ -54,16 +47,12 @@ body.dragging .drop-zone{display:block}
 .score-btns{display:none;gap:8px;margin-top:12px}.admin-mode .score-btns{display:flex}.score-btns button{flex:1;padding:14px 0;font-size:24px;line-height:1;border-radius:14px}
 .scoreline>div:first-child .score-btns button{background:#0ea5e9;color:#fff}.scoreline>div:last-child .score-btns button{background:#f43f5e;color:#fff}
 #finishMatch{background:#fff!important;color:#991b1b;flex:1;padding:13px}
-/* marcar estatísticas */
 .stat-row{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:12px}
 .stat-row .nm{flex:1;min-width:0;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stat-btn{background:var(--accent2);color:var(--ink);padding:8px 9px;font-size:16px;border-radius:10px;line-height:1}
-.stat-btn:active{transform:scale(.92)}
-#fsScore{position:fixed;inset:0;z-index:55;display:none;background:#000}
-#fsScore.open{display:flex}
+.stat-btn{background:var(--accent2);color:var(--ink);padding:8px 9px;font-size:16px;border-radius:10px;line-height:1}.stat-btn:active{transform:scale(.92)}
+#fsScore{position:fixed;inset:0;z-index:55;display:none;background:#000}#fsScore.open{display:flex}
 .fs-half{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
-.fs-half.azul{background:linear-gradient(160deg,#0284c7,#1d4ed8 60%,#172554)}
-.fs-half.vermelho{background:linear-gradient(160deg,#f43f5e,#dc2626 60%,#7f1d1d)}
+.fs-half.azul{background:linear-gradient(160deg,#0284c7,#1d4ed8 60%,#172554)}.fs-half.vermelho{background:linear-gradient(160deg,#f43f5e,#dc2626 60%,#7f1d1d)}
 .fs-team{font-size:clamp(16px,4.5vw,34px);font-weight:800;letter-spacing:2px;text-transform:uppercase;text-align:center;padding:0 12px;text-shadow:0 3px 14px #0008}
 .fs-num{font-size:min(62vh,44vw);line-height:1;font-weight:900;letter-spacing:-6px;text-shadow:0 12px 40px #0007}
 .fs-minus{position:absolute;bottom:22px;background:#00000055;color:#fff;font-size:26px;width:58px;height:58px;border-radius:50%;line-height:1}
@@ -76,27 +65,15 @@ body.dragging .drop-zone{display:block}
 .pick-badge{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;background:#cbd5e1;flex:none}.sel-a .pick-badge{background:#2563eb}.sel-b .pick-badge{background:#dc2626}
 .pick-group{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
 .rank-team{align-items:flex-start;padding:14px}.rank-pos{font-size:20px;font-weight:900;min-width:38px}.rank-members{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
-/* ===== PÓDIO ===== */
-.cat-bar{display:flex;gap:6px;flex-wrap:wrap}
-.cat-btn{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:9px 12px;font-size:13px}
-.cat-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:26px 0 8px}
-.pod{flex:1;max-width:150px;text-align:center}
-.pod .star{font-size:30px;line-height:1}
-.pod .who{font-weight:900;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
-.pod .qty{font-size:13px;color:var(--muted);font-weight:700}
+.cat-bar{display:flex;gap:6px;flex-wrap:wrap}.cat-btn{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:9px 12px;font-size:13px}.cat-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:26px 0 8px}.pod{flex:1;max-width:150px;text-align:center}
+.pod .star{font-size:30px;line-height:1}.pod .who{font-weight:900;font-size:16px;margin-top:4px;overflow-wrap:anywhere}.pod .qty{font-size:13px;color:var(--muted);font-weight:700}
 .pod .base{margin-top:10px;border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff;text-shadow:0 2px 8px #0005}
-.pod.p1 .base{height:118px;background:linear-gradient(180deg,#fde68a,#f59e0b 55%,#b45309)}
-.pod.p2 .base{height:84px;background:linear-gradient(180deg,#f1f5f9,#94a3b8 55%,#64748b)}
-.pod.p3 .base{height:60px;background:linear-gradient(180deg,#fdba74,#c2703d 55%,#92400e)}
+.pod.p1 .base{height:118px;background:linear-gradient(180deg,#fde68a,#f59e0b 55%,#b45309)}.pod.p2 .base{height:84px;background:linear-gradient(180deg,#f1f5f9,#94a3b8 55%,#64748b)}.pod.p3 .base{height:60px;background:linear-gradient(180deg,#fdba74,#c2703d 55%,#92400e)}
 .pod.p1 .star{font-size:44px}
 @keyframes brilha{0%,100%{transform:scale(1) rotate(-6deg);filter:drop-shadow(0 0 2px #f59e0b)}50%{transform:scale(1.25) rotate(6deg);filter:drop-shadow(0 0 14px #fbbf24)}}
-.star.gold{animation:brilha 1.2s ease-in-out infinite;display:inline-block}
-.star.silver{filter:drop-shadow(0 0 6px #94a3b8)}
-.star.bronze{filter:drop-shadow(0 0 6px #c2703d)}
-.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vote-btn{background:var(--panel);color:var(--ink);border:2px solid var(--line);padding:13px 10px;text-align:left}
-.vote-btn.meu{border-color:#f59e0b;background:#fffbeb;color:#78350f}
+.star.gold{animation:brilha 1.2s ease-in-out infinite;display:inline-block}.star.silver{filter:drop-shadow(0 0 6px #94a3b8)}.star.bronze{filter:drop-shadow(0 0 6px #c2703d)}
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vote-btn{background:var(--panel);color:var(--ink);border:2px solid var(--line);padding:13px 10px;text-align:left}.vote-btn.meu{border-color:#f59e0b;background:#fffbeb;color:#78350f}
 body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{display:none}body.only-clock .top{justify-content:flex-end;margin-bottom:10px}
 @media(max-width:800px){.wrap{padding:14px}.grid{grid-template-columns:1fr}}
 @media(max-width:440px){.wrap{padding:12px}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.actions #shareBtn{display:none}.clock{display:none}}
@@ -104,24 +81,22 @@ body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{displ
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="logo">🏐</div><div><h1>VÔLEI</h1><div id="modeLabel">Modo Organizador Ativo</div></div></div><div class="actions"><div class="analog" id="analogClock"><div class="tick" style="transform:rotate(0deg)"></div><div class="tick" style="transform:rotate(90deg)"></div><div class="tick" style="transform:rotate(180deg)"></div><div class="tick" style="transform:rotate(270deg)"></div><div class="hand h" id="handH"></div><div class="hand m" id="handM"></div><div class="hand s" id="handS"></div><div class="dot"></div></div><div class="clock" id="manausClock">--:--:--</div><button class="ghost small" id="themeBtn">☾ Tema</button><button class="secondary small" id="shareBtn">↗ Compartilhar</button></div></header>
+<header class="top"><div class="brand"><div class="logo">🏐</div><div><h1>VÔLEI</h1><div id="modeLabel">Modo Organizador Ativo</div></div></div><div class="actions"><div class="analog"><div class="tick" style="transform:rotate(0deg)"></div><div class="tick" style="transform:rotate(90deg)"></div><div class="tick" style="transform:rotate(180deg)"></div><div class="tick" style="transform:rotate(270deg)"></div><div class="hand h" id="handH"></div><div class="hand m" id="handM"></div><div class="hand s" id="handS"></div><div class="dot"></div></div><div class="clock" id="manausClock">--:--:--</div><button class="ghost small" id="themeBtn">☾ Tema</button><button class="secondary small" id="shareBtn">↗ Compartilhar</button></div></header>
 <div class="stats"><div class="stat"><b id="countPlayers">0</b><span>Convidados</span></div><div class="stat"><b id="countCourt">0</b><span>Em quadra</span></div><div class="stat"><b id="countQueue">0</b><span>Na fila</span></div></div>
 <nav class="tabs"><button class="tab active" data-tab="live">🏐 Ao vivo</button><button class="tab" data-tab="ranking">🏆 Ranking</button><button class="tab" data-tab="share">▦ QR Code</button><button class="tab" data-tab="settings">⚙ Configuração</button></nav>
 <main>
 <section id="tab-live">
 <div class="grid">
 <div>
-<div class="panel"><div class="row between"><div><h2>Placar ao vivo</h2><div class="sub" id="matchLabel">Nenhuma partida iniciada</div></div><div class="row"><span class="pill" id="liveStatus">Aguardando</span><button id="fsBtn" title="Mostrar placar em tela cheia">⛶</button></div></div>
+<div class="panel"><div class="row between"><div><h2>Placar ao vivo</h2><div class="sub" id="matchLabel">Nenhuma partida iniciada</div></div><div class="row"><span class="pill" id="liveStatus">Aguardando</span><button id="fsBtn">⛶</button></div></div>
 <div class="scoreline">
 <div class="score-side"><div id="teamAName">Time A</div><div class="score" id="scoreA">0</div><div class="score-btns"><button data-minus="A">−</button><button data-plus="A">+</button></div><div id="courtA" class="score-roster"></div></div>
 <div class="score-vs">×</div>
 <div class="score-side"><div id="teamBName">Time B</div><div class="score" id="scoreB">0</div><div class="score-btns"><button data-minus="B">−</button><button data-plus="B">+</button></div><div id="courtB" class="score-roster"></div></div>
 </div>
 <div class="section row admin-only"><button id="finishMatch">Encerrar partida</button></div></div>
-
-<div class="panel section admin-only block"><h2>Marcar estatística</h2><div class="sub">🏐 ataque &nbsp; 🤲 passe &nbsp; 🧱 block &nbsp; 🎯 ace. Um toque contou, segurar desfaz.</div><div id="statMark" class="player-list section"></div></div>
+<div class="panel section admin-only block"><h2>Marcar estatística</h2><div class="sub">🏐 ataque 🤲 passe 🧱 block 🎯 ace. Toque soma, segurar desfaz.</div><div id="statMark" class="player-list section"></div></div>
 </div>
-
 <div class="panel">
 <div class="row between"><div><h2>Lista</h2><div class="sub" id="queueHint">Na ordem da fila</div></div><button id="importBtn" class="small admin-only">Colar lista</button></div>
 <div class="section inline admin-only"><input id="newName" placeholder="Quem acabou de chegar?"><button id="addPlayer">Adicionar</button></div>
@@ -131,55 +106,39 @@ body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{displ
 </div>
 </div>
 </section>
-
 <section id="tab-ranking" class="hidden">
 <div class="panel" style="margin-bottom:16px"><h2>⭐ MVP por votação</h2><div class="sub" id="mvpInfo">A votação ainda não foi programada.</div><div id="mvpArea" class="section"></div></div>
-
 <div class="panel"><div class="row between"><div><h2>🏆 Pódio</h2><div class="sub">Escolhe a categoria e tira o print 📸</div></div><button class="ghost small admin-only" id="resetStats">Zerar</button></div>
-<div class="cat-bar section" id="catBar"></div>
-<div class="cat-bar section" id="genBar"></div>
-<div id="podiumArea"></div>
-<div id="rankingList" class="player-list section"></div></div>
-
+<div class="cat-bar section" id="catBar"></div><div class="cat-bar section" id="genBar"></div>
+<div id="podiumArea"></div><div id="rankingList" class="player-list section"></div></div>
 <div class="panel section"><h2>Ranking por time</h2><div class="sub">Cada combinação de jogadores é um time.</div><div id="teamRanking" class="player-list section"></div></div>
 </section>
 <section id="tab-share" class="hidden"><div class="panel qr-panel"><h2>Compartilhar partida</h2><p class="sub">Aponte a câmera para o QR Code.</p><img id="shareQr" class="qr-image"><div id="qrStatus" class="sub"></div><div id="shareUrl" class="qr-link section"></div><div class="section inline" style="justify-content:center"><button id="copyShareLink">Copiar link</button><button class="ghost" id="nativeShare">Compartilhar</button></div></div></section>
 <section id="tab-settings" class="hidden">
 <div class="panel" style="margin-bottom:16px"><h2>Organizador</h2><p class="sub" id="adminStatus">Você está como espectador.</p><div class="section"><button id="adminBtn">🔒 Entrar como organizador</button></div></div>
 <div class="grid admin-only">
-<div class="panel"><h2>Configuração da partida</h2><div class="field section"><label>Nome do encontro</label><input id="eventName"></div><div class="field section"><label>Jogadores por time</label><select id="teamSize"><option value="2">2×2</option><option value="4" selected>4×4</option><option value="6">6×6</option></select></div><div class="field section"><label>Rotação</label><select id="rotation"><option value="loser">Perdedor sai, vencedor fica</option><option value="manual">Organizador decide</option></select></div><div class="field section"><label>Regra das 2 vitórias</label><select id="winLimit"><option value="0">Desligada (vencedor fica em quadra)</option><option value="2">Ligada: ganhou 2 seguidas, sai pra marcar e vira o próximo</option></select></div><div class="field section"><label>Tempo de vôlei (votação do MVP)</label><select id="duracao"><option value="3">3 horas, vota após 2h</option><option value="4">4 horas, vota após 2h30</option></select></div><div class="section inline"><button id="saveSettings">Salvar</button><button class="secondary" id="startSession">▶ Começar contagem</button></div><div class="sub section" id="sessionInfo"></div></div>
+<div class="panel"><h2>Configuração da partida</h2><div class="field section"><label>Nome do encontro</label><input id="eventName"></div><div class="field section"><label>Jogadores por time</label><select id="teamSize"><option value="2">2×2</option><option value="4" selected>4×4</option><option value="6">6×6</option></select></div><div class="field section"><label>Rotação</label><select id="rotation"><option value="loser">Perdedor sai, vencedor fica</option><option value="manual">Organizador decide</option></select></div><div class="field section"><label>Regra das 2 vitórias</label><select id="winLimit"><option value="0">Desligada</option><option value="2">Ligada: ganhou 2, sai pra marcar</option></select></div><div class="field section"><label>Tempo de vôlei (MVP)</label><select id="duracao"><option value="3">3 horas, vota após 2h</option><option value="4">4 horas, vota após 2h30</option></select></div><div class="section inline"><button id="saveSettings">Salvar</button><button class="secondary" id="startSession">▶ Começar contagem</button></div><div class="sub section" id="sessionInfo"></div></div>
 <div class="panel"><h2>Dados</h2><div class="field section"><label>ID do encontro</label><input id="eventId" readonly></div><div class="section"><button class="ghost" id="exportData">Exportar backup JSON</button></div><div class="section"><button class="danger small" id="clearAll">Apagar dados deste navegador</button></div></div>
 </div></section>
 </main><div class="footer">VÔLEI</div></div>
-
 <div id="fsScore">
-  <button id="fsClose">×</button>
-  <div class="fs-bar"><span id="fsClock">--:--</span><button id="fsSwap" title="Trocar de lado">⇄</button></div>
-  <div class="fs-half azul" id="fsLeft"><div class="fs-team" id="fsLeftName">Time A</div><div class="fs-num" id="fsLeftScore">0</div><button class="fs-minus" id="fsLeftMinus">−</button></div>
-  <div class="fs-half vermelho" id="fsRight"><div class="fs-team" id="fsRightName">Time B</div><div class="fs-num" id="fsRightScore">0</div><button class="fs-minus" id="fsRightMinus">−</button></div>
+<button id="fsClose">×</button>
+<div class="fs-bar"><span id="fsClock">--:--</span><button id="fsSwap">⇄</button></div>
+<div class="fs-half azul" id="fsLeft"><div class="fs-team" id="fsLeftName">Time A</div><div class="fs-num" id="fsLeftScore">0</div><button class="fs-minus" id="fsLeftMinus">−</button></div>
+<div class="fs-half vermelho" id="fsRight"><div class="fs-team" id="fsRightName">Time B</div><div class="fs-num" id="fsRightScore">0</div><button class="fs-minus" id="fsRightMinus">−</button></div>
 </div>
-
 <div id="modalRoot"></div><div id="toastRoot"></div>
 <script type="module">
-const firebaseConfig = {
-  apiKey: "AIzaSyALcfwCtcZtnHioCU-rHgMJg_OahyRKx8U",
-  authDomain: "volei-organizador.firebaseapp.com",
-  projectId: "volei-organizador",
-  storageBucket: "volei-organizador.firebasestorage.app",
-  messagingSenderId: "101927973409",
-  appId: "1:101927973409:web:26392d270a62ff7539e960"
-};
+const firebaseConfig={apiKey:"AIzaSyALcfwCtcZtnHioCU-rHgMJg_OahyRKx8U",authDomain:"volei-organizador.firebaseapp.com",projectId:"volei-organizador",storageBucket:"volei-organizador.firebasestorage.app",messagingSenderId:"101927973409",appId:"1:101927973409:web:26392d270a62ff7539e960"};
 const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-volei';
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},stats:{},mvpVotes:{},duracao:3,inicioSessao:0,matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
-let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null;
-let rankCat='mvp',rankGen='M',mvpAbertoAntes=false;
+let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvp',rankGen='M',mvpAbertoAntes=false;
 const CATS=[['mvp','⭐ MVP'],['ataque','🏐 Ataque'],['passe','🤲 Passe'],['block','🧱 Block'],['ace','🎯 Ace']];
-let deviceId=localStorage.getItem('volei-device');
-if(!deviceId){deviceId=uid()+uid();localStorage.setItem('volei-device',deviceId)}
+let deviceId=localStorage.getItem('volei-device');if(!deviceId){deviceId=uid()+uid();localStorage.setItem('volei-device',deviceId)}
 function load(){try{return{...emptyState(),...JSON.parse(localStorage.getItem('volei:'+EVENT_ID)||'{}')}}catch{return emptyState()}}
 function save(){state.updatedAt=Date.now();localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render();if(cloudReady&&isAdmin)cloud.save(state).catch(e=>toast(e.message))}
-function toast(s){$('toastRoot').innerHTML=`<div class="toast">${esc(s)}</div>`;setTimeout(()=>$('toastRoot').innerHTML='',3800)}
+function toast(s){$('toastRoot').innerHTML='<div class="toast">'+esc(s)+'</div>';setTimeout(()=>$('toastRoot').innerHTML='',3800)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function player(id){return state.players.find(p=>p.id===id)}
 function statusOf(id){if(state.teams.A.includes(id)||state.teams.B.includes(id))return'Em quadra';if(state.queue.includes(id))return'Na fila';return'Descansando'}
@@ -187,458 +146,232 @@ function initials(n){return n.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').jo
 function isChamp(id){return !!(state.nextTeam&&state.nextTeam.members.includes(id))}
 function isCaptain(id){return !!(state.nextTeam&&state.nextTeam.captainId===id)}
 function genero(p){return p.genero==='F'?'F':'M'}
-function statDe(id){return state.stats?.[id]||{ataque:0,passe:0,block:0,ace:0}}
+function statDe(id){return (state.stats&&state.stats[id])||{ataque:0,passe:0,block:0,ace:0}}
 function votosDe(id){return Object.values(state.mvpVotes||{}).filter(v=>v===id).length}
 function valorCat(p,cat){return cat==='mvp'?votosDe(p.id):(statDe(p.id)[cat]||0)}
-function originais(){
-  let nt=state.nextTeam;if(!nt)return[];
-  if(nt.originais?.length)return nt.originais;
-  let ids=nt.members.filter(id=>!nt.trocas?.[id]);
-  Object.values(nt.trocas||{}).forEach(nome=>{
-    let p=state.players.find(x=>x.name===nome);
-    if(p&&!ids.includes(p.id))ids.push(p.id);
-  });
-  return ids;
-}
+function originais(){let nt=state.nextTeam;if(!nt)return[];if(nt.originais&&nt.originais.length)return nt.originais;let ids=nt.members.filter(id=>!(nt.trocas&&nt.trocas[id]));Object.values(nt.trocas||{}).forEach(nome=>{let p=state.players.find(x=>x.name===nome);if(p&&!ids.includes(p.id))ids.push(p.id)});return ids}
 function ehOriginal(id){return originais().includes(id)}
-function trocouCom(id){
-  if(ehOriginal(id))return null;
-  return state.nextTeam?.trocas?.[id]||null;
-}
-function metaChamp(p){
-  let cap=isCaptain(p.id),troca=trocouCom(p.id);
-  if(troca)return (cap?'⭐ Monta o time • ':'')+'🔄 Entrou no lugar de '+troca;
-  if(cap)return '⭐ Monta o time • 🏆 ganhou 2';
-  return '🏆 Do time de '+state.nextTeam.captainName+' • ganhou 2';
-}
-function nomeTime(t){let cap=player(state.teams[t][0])?.name;return cap?('Time de '+cap):('Time '+t)}
-function addOne(name){name=name.trim().replace(/^[-•\d.\s]+/,'').replace(/[🏐✅💸]+/gu,'').trim();if(!name||state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return false;let p={id:uid(),name,genero:'M',wins:0,played:0};state.players.push(p);state.queue.push(p.id);return true}
+function trocouCom(id){if(ehOriginal(id))return null;return (state.nextTeam&&state.nextTeam.trocas&&state.nextTeam.trocas[id])||null}
+function metaChamp(p){let cap=isCaptain(p.id),troca=trocouCom(p.id);if(troca)return(cap?'⭐ Monta o time • ':'')+'🔄 Entrou no lugar de '+troca;if(cap)return'⭐ Monta o time • 🏆 ganhou 2';return'🏆 Do time de '+state.nextTeam.captainName+' • ganhou 2'}
+function nomeTime(t){let cap=player(state.teams[t][0]);return cap?('Time de '+cap.name):('Time '+t)}
+function addOne(name){name=name.trim().replace(/^[-•\d.\s]+/,'').replace(/[🏐✅💸]+/gu,'').trim();if(!name||state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return false;let p={id:uid(),name,genero:'M'};state.players.push(p);state.queue.push(p.id);return true}
 function parseNames(raw){const out=[];for(let line of raw.split(/\n+/)){let s=line.trim();if(!s)continue;if(/lista de convidados/i.test(s))continue;if(/^(local|horário|horario|valor|pix|nome:|banco:|enviar|lista de domingo|📍|🕗|💰|📌|🏦)/i.test(s)||/\d+\s*pessoas/i.test(s))continue;s=s.replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/\s*(✅|💸|🏐|☑️|✔️)+.*$/u,'').replace(/^[•\-\s]+/,'').trim();if(s&&s.length<=45&&!/[📍🕗💰📌🏦]/u.test(s))out.push(s)}return[...new Set(out)]}
 function canEdit(){if(!isAdmin){toast('Entre como organizador em Configuração.');return false}return true}
-function botoes(p){return isAdmin?`<button class="ghost small" data-genero="${p.id}" title="Masculino ou feminino">${genero(p)==='F'?'♀':'♂'}</button><button class="ghost small" data-edit="${p.id}">✎</button><button class="danger small" data-remove="${p.id}">×</button>`:''}
+function botoes(p){return isAdmin?'<button class="ghost small" data-genero="'+p.id+'">'+(genero(p)==='F'?'♀':'♂')+'</button><button class="ghost small" data-edit="'+p.id+'">✎</button><button class="danger small" data-remove="'+p.id+'">×</button>':''}
 function eventLink(){const u=new URL(location.href);u.searchParams.set('evento',EVENT_ID);u.hash='';return u.href}
 function updateShareQr(){const url=eventLink();$('shareUrl').textContent=url;if(location.protocol==='file:'){$('shareQr').classList.add('hidden');return}$('shareQr').classList.remove('hidden');const src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(url);if($('shareQr').src!==src)$('shareQr').src=src;$('qrStatus').textContent='QR Code pronto.'}
-/* relógio digital + analógico, horário de Manaus */
-function clock(){
-  let partes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());
-  let v={};partes.forEach(p=>v[p.type]=Number(p.value));
-  let h=v.hour%24,m=v.minute,s=v.second;
-  $('manausClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-  $('fsClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-  $('handH').style.transform='rotate('+(((h%12)+m/60)*30)+'deg)';
-  $('handM').style.transform='rotate('+((m+s/60)*6)+'deg)';
-  $('handS').style.transform='rotate('+(s*6)+'deg)';
-  atualizarCronometroMvp();
-}
-/* votação do MVP: 3h de vôlei abre com 2h, 4h abre com 2h30 */
-function abreMvpEm(){
-  if(!state.inicioSessao)return 0;
-  let espera=(Number(state.duracao)===4?2.5:2)*3600*1000;
-  return state.inicioSessao+espera;
-}
+function abreMvpEm(){if(!state.inicioSessao)return 0;return state.inicioSessao+(Number(state.duracao)===4?2.5:2)*3600000}
 function mvpAberto(){let t=abreMvpEm();return t&&Date.now()>=t}
-function fmtFalta(ms){
-  let seg=Math.max(0,Math.floor(ms/1000));
-  let h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;
-  return (h?h+'h ':'')+String(m).padStart(2,'0')+'min '+String(s).padStart(2,'0')+'s';
-}
-function atualizarCronometroMvp(){
-  let el=$('mvpInfo');if(!el)return;
-  let aberto=mvpAberto();
-  if(aberto&&!mvpAbertoAntes){mvpAbertoAntes=true;render();return}
-  if(!aberto)mvpAbertoAntes=false;
-  if(!state.inicioSessao)el.textContent='O organizador ainda não começou a contagem do tempo de vôlei.';
-  else if(aberto)el.innerHTML='🗳️ <b>Votação aberta!</b> Escolhe o MVP. Um voto por celular, pode trocar.';
-  else el.innerHTML='⏳ Faltam <b>'+fmtFalta(abreMvpEm()-Date.now())+'</b> pra abrir a votação do MVP.';
-  let si=$('sessionInfo');
-  if(si)si.textContent=state.inicioSessao?('Contagem começou. Votação do MVP abre em '+fmtFalta(abreMvpEm()-Date.now())+'.'):'';
-}
-function registrarTime(ids,venceu){
-  if(!ids.length)return;
-  if(!state.teamStats)state.teamStats={};
-  let chave=[...ids].sort().join(',');
-  if(!state.teamStats[chave])state.teamStats[chave]={captain:player(ids[0])?.name||'Time',members:ids.map(id=>player(id)?.name||'?'),wins:0,played:0};
-  state.teamStats[chave].played++;
-  if(venceu)state.teamStats[chave].wins++;
-}
-function renderFs(){
-  let esq=fsTrocado?'B':'A',dir=fsTrocado?'A':'B';
-  $('fsLeft').className='fs-half '+(esq==='A'?'azul':'vermelho');
-  $('fsRight').className='fs-half '+(dir==='A'?'azul':'vermelho');
-  $('fsLeftName').textContent=nomeTime(esq);
-  $('fsRightName').textContent=nomeTime(dir);
-  $('fsLeftScore').textContent=state.score[esq];
-  $('fsRightScore').textContent=state.score[dir];
-}
+function fmtFalta(ms){let seg=Math.max(0,Math.floor(ms/1000)),h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return(h?h+'h ':'')+String(m).padStart(2,'0')+'min '+String(s).padStart(2,'0')+'s'}
+function atualizarCronometroMvp(){let el=$('mvpInfo');if(!el)return;let aberto=mvpAberto();if(aberto&&!mvpAbertoAntes){mvpAbertoAntes=true;render();return}if(!aberto)mvpAbertoAntes=false;if(!state.inicioSessao)el.textContent='O organizador ainda não começou a contagem do tempo de vôlei.';else if(aberto)el.innerHTML='🗳️ <b>Votação aberta!</b> Escolhe o MVP. Um voto por celular, pode trocar.';else el.innerHTML='⏳ Faltam <b>'+fmtFalta(abreMvpEm()-Date.now())+'</b> pra abrir a votação do MVP.';let si=$('sessionInfo');if(si)si.textContent=state.inicioSessao?('Contagem começou. MVP abre em '+fmtFalta(abreMvpEm()-Date.now())+'.'):''}
+function clock(){let partes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());let v={};partes.forEach(p=>v[p.type]=Number(p.value));let h=v.hour%24,m=v.minute,s=v.second;$('manausClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('fsClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');$('handH').style.transform='rotate('+(((h%12)+m/60)*30)+'deg)';$('handM').style.transform='rotate('+((m+s/60)*6)+'deg)';$('handS').style.transform='rotate('+(s*6)+'deg)';atualizarCronometroMvp()}
+function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)state.teamStats={};let chave=[...ids].sort().join(',');if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||'Time',members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].played++;if(venceu)state.teamStats[chave].wins++}
+function renderFs(){let esq=fsTrocado?'B':'A',dir=fsTrocado?'A':'B';$('fsLeft').className='fs-half '+(esq==='A'?'azul':'vermelho');$('fsRight').className='fs-half '+(dir==='A'?'azul':'vermelho');$('fsLeftName').textContent=nomeTime(esq);$('fsRightName').textContent=nomeTime(dir);$('fsLeftScore').textContent=state.score[esq];$('fsRightScore').textContent=state.score[dir]}
 function renderPodium(){
-  $('catBar').innerHTML=CATS.map(([c,nome])=>`<button class="cat-btn ${rankCat===c?'active':''}" data-cat="${c}">${nome}</button>`).join('');
-  $('genBar').innerHTML=[['M','♂ Masculino'],['F','♀ Feminino']].map(([g,nome])=>`<button class="cat-btn ${rankGen===g?'active':''}" data-gen="${g}">${nome}</button>`).join('');
-  let lista=state.players.filter(p=>genero(p)===rankGen)
-    .map(p=>({p,v:valorCat(p,rankCat)}))
-    .filter(x=>x.v>0)
-    .sort((a,b)=>b.v-a.v||a.p.name.localeCompare(b.p.name,'pt-BR'));
-  let unidade=rankCat==='mvp'?'votos':rankCat==='ace'?'aces':rankCat==='block'?'blocks':rankCat==='passe'?'passes':'ataques';
-  let catNome=CATS.find(c=>c[0]===rankCat)[1];
-  if(!lista.length){
-    $('podiumArea').innerHTML='<div class="empty section">Ainda ninguém pontuou em '+esc(catNome)+' '+(rankGen==='M'?'masculino':'feminino')+'.</div>';
-    $('rankingList').innerHTML='';
-    return;
-  }
-  let ordem=[lista[1],lista[0],lista[2]];
-  let classes=['p2','p1','p3'],estrelas=['⭐ silver','⭐ gold','⭐ bronze'],pos=['2','1','3'];
-  $('podiumArea').innerHTML='<div style="text-align:center;font-weight:900;font-size:18px;margin-top:18px">'+esc(catNome)+' '+(rankGen==='M'?'♂ Masculino':'♀ Feminino')+'</div><div class="podium">'+
-    ordem.map((x,i)=>x?`<div class="pod ${classes[i]}"><div class="star ${estrelas[i].split(' ')[1]}">⭐</div><div class="who">${esc(x.p.name)}</div><div class="qty">${x.v} ${unidade}</div><div class="base">${pos[i]}</div></div>`:'<div class="pod"></div>').join('')+'</div>';
-  $('rankingList').innerHTML=lista.slice(3).map((x,i)=>`<div class="player"><b style="min-width:34px">${i+4}º</b><div class="grow"><b>${esc(x.p.name)}</b></div><span class="pill">${x.v} ${unidade}</span></div>`).join('');
+$('catBar').innerHTML=CATS.map(c=>'<button class="cat-btn '+(rankCat===c[0]?'active':'')+'" data-cat="'+c[0]+'">'+c[1]+'</button>').join('');
+$('genBar').innerHTML=[['M','♂ Masculino'],['F','♀ Feminino']].map(g=>'<button class="cat-btn '+(rankGen===g[0]?'active':'')+'" data-gen="'+g[0]+'">'+g[1]+'</button>').join('');
+let lista=state.players.filter(p=>genero(p)===rankGen).map(p=>({p:p,v:valorCat(p,rankCat)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+let unidade=rankCat==='mvp'?'votos':rankCat==='ace'?'aces':rankCat==='block'?'blocks':rankCat==='passe'?'passes':'ataques';
+let catNome=CATS.find(c=>c[0]===rankCat)[1];
+if(!lista.length){$('podiumArea').innerHTML='<div class="empty section">Ainda ninguém pontuou em '+esc(catNome)+' '+(rankGen==='M'?'masculino':'feminino')+'.</div>';$('rankingList').innerHTML='';return}
+let ordem=[lista[1],lista[0],lista[2]],classes=['p2','p1','p3'],cores=['silver','gold','bronze'],pos=['2','1','3'];
+$('podiumArea').innerHTML='<div style="text-align:center;font-weight:900;font-size:18px;margin-top:18px">'+esc(catNome)+' '+(rankGen==='M'?'♂ Masculino':'♀ Feminino')+'</div><div class="podium">'+ordem.map((x,i)=>x?'<div class="pod '+classes[i]+'"><div class="star '+cores[i]+'">⭐</div><div class="who">'+esc(x.p.name)+'</div><div class="qty">'+x.v+' '+unidade+'</div><div class="base">'+pos[i]+'</div></div>':'<div class="pod"></div>').join('')+'</div>';
+$('rankingList').innerHTML=lista.slice(3).map((x,i)=>'<div class="player"><b style="min-width:34px">'+(i+4)+'º</b><div class="grow"><b>'+esc(x.p.name)+'</b></div><span class="pill">'+x.v+' '+unidade+'</span></div>').join('');
 }
-function renderMvp(){
-  atualizarCronometroMvp();
-  if(!mvpAberto()){$('mvpArea').innerHTML='';return}
-  let meu=state.mvpVotes?.[deviceId];
-  $('mvpArea').innerHTML='<div class="vote-grid">'+state.players.map(p=>
-    `<button class="vote-btn ${meu===p.id?'meu':''}" data-vote="${p.id}">${meu===p.id?'⭐ ':''}<b>${esc(p.name)}</b><div class="meta">${votosDe(p.id)} voto${votosDe(p.id)!==1?'s':''}</div></button>`).join('')+'</div>';
-}
-function render(){document.body.classList.toggle('admin-mode',isAdmin);$('adminBtn').textContent=isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';$('adminStatus').textContent=isAdmin?'Você pode editar placar, lista, times e estatísticas.':'Você está como espectador.';$('countPlayers').textContent=state.players.length;$('countCourt').textContent=state.teams.A.length+state.teams.B.length;$('countQueue').textContent=state.queue.length;$('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('duracao').value=Number(state.duracao)===4?4:3;$('eventId').value=EVENT_ID;updateShareQr();renderFs();renderPodium();renderMvp();
-
+function renderMvp(){atualizarCronometroMvp();if(!mvpAberto()){$('mvpArea').innerHTML='';return}let meu=state.mvpVotes?state.mvpVotes[deviceId]:null;$('mvpArea').innerHTML='<div class="vote-grid">'+state.players.map(p=>'<button class="vote-btn '+(meu===p.id?'meu':'')+'" data-vote="'+p.id+'">'+(meu===p.id?'⭐ ':'')+'<b>'+esc(p.name)+'</b><div class="meta">'+votosDe(p.id)+' votos</div></button>').join('')+'</div>'}
+function render(){
+document.body.classList.toggle('admin-mode',isAdmin);
+$('adminBtn').textContent=isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';
+$('adminStatus').textContent=isAdmin?'Você pode editar placar, lista, times e estatísticas.':'Você está como espectador.';
+$('countPlayers').textContent=state.players.length;$('countCourt').textContent=state.teams.A.length+state.teams.B.length;$('countQueue').textContent=state.queue.length;
+$('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('duracao').value=Number(state.duracao)===4?4:3;$('eventId').value=EVENT_ID;
+updateShareQr();renderFs();renderPodium();renderMvp();
 let fila=state.queue.map(id=>player(id)).filter(Boolean);
-let emQuadraA=state.teams.A.map(player).filter(Boolean);
-let emQuadraB=state.teams.B.map(player).filter(Boolean);
+let emQuadraA=state.teams.A.map(player).filter(Boolean),emQuadraB=state.teams.B.map(player).filter(Boolean);
 let descansando=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
 let html='';
-if(state.nextTeam)$('queueHint').innerHTML='🏆 O time roxo ganhou 2 e é o próximo. ⭐ é quem monta. Arrastar alguém de fora pra cima de um roxo troca os dois.';
-else $('queueHint').textContent=isAdmin?'Segure um nome por 0,5s pra arrastar. ♂/♀ marca masculino ou feminino.':'Na ordem da fila. O primeiro monta o time.';
-
+$('queueHint').innerHTML=state.nextTeam?'🏆 O time roxo ganhou 2 e é o próximo. ⭐ é quem monta.':(isAdmin?'Segure um nome por 0,5s pra arrastar. ♂/♀ marca masculino ou feminino.':'Na ordem da fila. O primeiro monta o time.');
 html+='<div class="drop-zone" data-drop-zone="top">⭐ Soltar aqui = vira o próximo</div>';
-if(state.nextTeam)html+='<div class="queue-divider">🏆 Ganhou 2, é o próximo</div>';
-else if(fila.length)html+='<div class="queue-divider">⏭ Fila</div>';
-
+if(state.nextTeam)html+='<div class="queue-divider">🏆 Ganhou 2, é o próximo</div>';else if(fila.length)html+='<div class="queue-divider">⏭ Fila</div>';
 if(!fila.length)html+='<div class="empty">Ninguém na fila.</div>';
 fila.forEach((p,i)=>{
-  let champ=isChamp(p.id),cap=isCaptain(p.id),troca=trocouCom(p.id);
-  if(state.nextTeam&&!champ&&isChamp(fila[i-1]?.id))html+='<div class="queue-divider">Restante da fila</div>';
-  if(!state.nextTeam&&i===1)html+='<div class="queue-divider">Restante da fila</div>';
-  let meta=champ?metaChamp(p)
-    :i===0?'⭐ Próximo a montar o time'
-    :(i+1)+'º da fila';
-  let selo=cap?'<span class="champ-badge">⭐</span>'
-    :troca?'<span class="champ-badge">🔄</span>'
-    :champ?'<span class="champ-badge">🏆</span>'
-    :i===0?'<span class="next-badge">PRÓXIMO</span>':'';
-  html+=`<div class="player ${champ?'champ-up':i===0?'next-up':''} ${p.id===destaqueId?'just-dropped':''}" data-drag-id="${p.id}"><div class="avatar">${esc(initials(p.name))}</div><div class="grow"><b>${cap?'⭐ ':''}${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div>${selo}${botoes(p)}</div>`;
+let champ=isChamp(p.id),cap=isCaptain(p.id),troca=trocouCom(p.id);
+if(state.nextTeam&&!champ&&fila[i-1]&&isChamp(fila[i-1].id))html+='<div class="queue-divider">Restante da fila</div>';
+if(!state.nextTeam&&i===1)html+='<div class="queue-divider">Restante da fila</div>';
+let meta=champ?metaChamp(p):i===0?'⭐ Próximo a montar o time':(i+1)+'º da fila';
+let selo=cap?'<span class="champ-badge">⭐</span>':troca?'<span class="champ-badge">🔄</span>':champ?'<span class="champ-badge">🏆</span>':i===0?'<span class="next-badge">PRÓXIMO</span>':'';
+html+='<div class="player '+(champ?'champ-up':i===0?'next-up':'')+' '+(p.id===destaqueId?'just-dropped':'')+'" data-drag-id="'+p.id+'"><div class="avatar">'+esc(initials(p.name))+'</div><div class="grow"><b>'+(cap?'⭐ ':'')+esc(p.name)+'</b><div class="meta">'+esc(meta)+'</div></div>'+selo+botoes(p)+'</div>';
 });
 html+='<div class="drop-zone" data-drop-zone="end">⬇ Soltar aqui = vai pro final da fila</div>';
-
-if(emQuadraA.length||emQuadraB.length){
-  html+='<div class="queue-divider">🏐 Em quadra agora</div>';
-  [['A',emQuadraA],['B',emQuadraB]].forEach(([t,lista])=>{
-    lista.forEach(p=>{
-      html+=`<div class="player" data-drag-id="${p.id}"><div class="avatar">${esc(initials(p.name))}</div><div class="grow"><b>${esc(p.name)}</b><div class="meta">Time ${t}</div></div><span class="pill green">Time ${t}</span>${botoes(p)}</div>`;
-    });
-  });
-}
-if(descansando.length){
-  html+='<div class="queue-divider">Descansando</div>';
-  descansando.forEach(p=>{
-    html+=`<div class="player"><div class="avatar">${esc(initials(p.name))}</div><div class="grow"><b>${esc(p.name)}</b><div class="meta">Fora da fila</div></div>${botoes(p)}</div>`;
-  });
-}
+if(emQuadraA.length||emQuadraB.length){html+='<div class="queue-divider">🏐 Em quadra agora</div>';[['A',emQuadraA],['B',emQuadraB]].forEach(par=>{par[1].forEach(p=>{html+='<div class="player" data-drag-id="'+p.id+'"><div class="avatar">'+esc(initials(p.name))+'</div><div class="grow"><b>'+esc(p.name)+'</b><div class="meta">Time '+par[0]+'</div></div><span class="pill green">Time '+par[0]+'</span>'+botoes(p)+'</div>'})})}
+if(descansando.length){html+='<div class="queue-divider">Descansando</div>';descansando.forEach(p=>{html+='<div class="player"><div class="avatar">'+esc(initials(p.name))+'</div><div class="grow"><b>'+esc(p.name)+'</b><div class="meta">Fora da fila</div></div>'+botoes(p)+'</div>'})}
 $('unifiedList').innerHTML=html;
-
-/* marcar estatísticas dos que estão em quadra */
-let emQuadra=[...emQuadraA,...emQuadraB];
-$('statMark').innerHTML=emQuadra.length?emQuadra.map(p=>{
-  let s=statDe(p.id);
-  return`<div class="stat-row"><span class="nm">${esc(p.name)}<div class="meta">🏐${s.ataque} 🤲${s.passe} 🧱${s.block} 🎯${s.ace}</div></span>`+
-  [['ataque','🏐'],['passe','🤲'],['block','🧱'],['ace','🎯']].map(([c,ic])=>`<button class="stat-btn" data-stat="${c}" data-player="${p.id}">${ic}</button>`).join('')+'</div>';
-}).join(''):'<div class="empty">Monte os times pra marcar.</div>';
-
-for(let t of['A','B'])$('court'+t).innerHTML=state.teams[t].map(player).filter(Boolean).map(p=>`<div class="player" data-drag-id="${p.id}"><span class="pname grow">${esc(p.name)}</span>${isAdmin?`<button class="ghost small" data-subout="${p.id}">⇄</button>`:''}</div>`).join('')||'<div class="empty">Nenhum jogador</div>';
+let emQuadra=emQuadraA.concat(emQuadraB);
+$('statMark').innerHTML=emQuadra.length?emQuadra.map(p=>{let s=statDe(p.id);return'<div class="stat-row"><span class="nm">'+esc(p.name)+'<div class="meta">🏐'+s.ataque+' 🤲'+s.passe+' 🧱'+s.block+' 🎯'+s.ace+'</div></span>'+[['ataque','🏐'],['passe','🤲'],['block','🧱'],['ace','🎯']].map(c=>'<button class="stat-btn" data-stat="'+c[0]+'" data-player="'+p.id+'">'+c[1]+'</button>').join('')+'</div>'}).join(''):'<div class="empty">Monte os times pra marcar.</div>';
+['A','B'].forEach(t=>{$('court'+t).innerHTML=state.teams[t].map(player).filter(Boolean).map(p=>'<div class="player" data-drag-id="'+p.id+'"><span class="pname grow">'+esc(p.name)+'</span>'+(isAdmin?'<button class="ghost small" data-subout="'+p.id+'">⇄</button>':'')+'</div>').join('')||'<div class="empty">Nenhum jogador</div>'});
 $('scoreA').textContent=state.score.A;$('scoreB').textContent=state.score.B;
-let aviso='';
-if(state.winLimit===2&&state.streak===1){for(let t of['A','B']){if([...state.teams[t]].sort().join(',')===state.streakKey)aviso=' • 🔥 Time '+t+' ganhou 1, se ganhar a próxima sai pra marcar'}}
+let aviso='';if(state.winLimit===2&&state.streak===1){['A','B'].forEach(t=>{if([...state.teams[t]].sort().join(',')===state.streakKey)aviso=' • 🔥 Time '+t+' ganhou 1'})}
 $('matchLabel').textContent=(state.matchNo?'Partida #'+state.matchNo:'Nenhuma partida iniciada')+aviso;
 $('liveStatus').textContent=(state.teams.A.length&&state.teams.B.length)?'Em andamento':'Aguardando';
 $('callNext').disabled=!isAdmin||!state.players.length;
-$('callNext').textContent='Montar times';
 let times=Object.values(state.teamStats||{}).sort((a,b)=>b.wins-a.wins||a.played-b.played);
-$('teamRanking').innerHTML=times.map((t,i)=>`<div class="player rank-team"><div class="rank-pos">${i===0?'🏆':(i+1)+'º'}</div><div class="grow"><b>Time de ${esc(t.captain)}</b><div class="rank-members">${t.members.map(esc).join(' • ')}</div><div class="meta">${t.played} partida${t.played!==1?'s':''} • ${t.played-t.wins} derrota${t.played-t.wins!==1?'s':''}</div></div><span class="pill green">${t.wins} vitória${t.wins!==1?'s':''}</span></div>`).join('')||'<div class="empty">Aparece depois da primeira partida encerrada.</div>'}
-function openModal(h){$('modalRoot').innerHTML=`<div class="modalback" id="modalBack"><div class="modal">${h}</div></div>`;$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()}}
-function closeModal(){$('modalRoot').innerHTML=''}
-
-/* ===== TELA CHEIA ===== */
-$('fsBtn').onclick=async()=>{
-  if(!canEdit())return;
-  $('fsScore').classList.add('open');
-  renderFs();
-  try{await document.documentElement.requestFullscreen()}catch{}
-  try{await screen.orientation.lock('landscape')}catch{}
-};
-async function fecharFs(){
-  $('fsScore').classList.remove('open');
-  try{screen.orientation.unlock()}catch{}
-  if(document.fullscreenElement)try{await document.exitFullscreen()}catch{}
+$('teamRanking').innerHTML=times.map((t,i)=>'<div class="player rank-team"><div class="rank-pos">'+(i===0?'🏆':(i+1)+'º')+'</div><div class="grow"><b>Time de '+esc(t.captain)+'</b><div class="rank-members">'+t.members.map(esc).join(' • ')+'</div><div class="meta">'+t.played+' partidas</div></div><span class="pill green">'+t.wins+' vitórias</span></div>').join('')||'<div class="empty">Aparece depois da primeira partida encerrada.</div>';
 }
+function openModal(h){$('modalRoot').innerHTML='<div class="modalback" id="modalBack"><div class="modal">'+h+'</div></div>';$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()}}
+function closeModal(){$('modalRoot').innerHTML=''}
+$('fsBtn').onclick=async()=>{if(!canEdit())return;$('fsScore').classList.add('open');renderFs();try{await document.documentElement.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}};
+async function fecharFs(){$('fsScore').classList.remove('open');try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)try{await document.exitFullscreen()}catch(e){}}
 $('fsClose').onclick=fecharFs;
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('fsScore').classList.remove('open')});
-$('fsSwap').onclick=()=>{fsTrocado=!fsTrocado;renderFs();navigator.vibrate?.(30)};
-function fsPonto(lado,delta){
-  if(!isAdmin)return;
-  let t=lado==='esq'?(fsTrocado?'B':'A'):(fsTrocado?'A':'B');
-  state.score[t]=Math.max(0,state.score[t]+delta);
-  navigator.vibrate?.(20);
-  save();
-}
+$('fsSwap').onclick=()=>{fsTrocado=!fsTrocado;renderFs();if(navigator.vibrate)navigator.vibrate(30)};
+function fsPonto(lado,delta){if(!isAdmin)return;let t=lado==='esq'?(fsTrocado?'B':'A'):(fsTrocado?'A':'B');state.score[t]=Math.max(0,state.score[t]+delta);save()}
 $('fsLeft').onclick=e=>{if(e.target.id!=='fsLeftMinus')fsPonto('esq',1)};
 $('fsRight').onclick=e=>{if(e.target.id!=='fsRightMinus')fsPonto('dir',1)};
 $('fsLeftMinus').onclick=e=>{e.stopPropagation();fsPonto('esq',-1)};
 $('fsRightMinus').onclick=e=>{e.stopPropagation();fsPonto('dir',-1)};
-
-/* ARRASTAR SEGURANDO 0,5s */
-function localDe(id){
-  let i=state.queue.indexOf(id); if(i>=0)return{lista:state.queue,i,tipo:'fila'};
-  i=state.teams.A.indexOf(id); if(i>=0)return{lista:state.teams.A,i,tipo:'A'};
-  i=state.teams.B.indexOf(id); if(i>=0)return{lista:state.teams.B,i,tipo:'B'};
-  return null;
-}
-function trocarComRoxo(idA,idB){
-  let roxoId=isChamp(idA)?idA:idB;
-  let foraId=roxoId===idA?idB:idA;
-  let nt=state.nextTeam;
-  if(!nt.trocas)nt.trocas={};
-  if(!nt.originais?.length)nt.originais=originais();
-  let donoDoLugar=trocouCom(roxoId)||player(roxoId)?.name||'?';
-  nt.members=nt.members.map(id=>id===roxoId?foraId:id);
-  if(ehOriginal(foraId))delete nt.trocas[foraId];
-  else nt.trocas[foraId]=donoDoLugar;
-  delete nt.trocas[roxoId];
-  if(nt.captainId===roxoId)nt.captainId=foraId;
-  return{roxoId,foraId};
-}
+function localDe(id){let i=state.queue.indexOf(id);if(i>=0)return{lista:state.queue,i:i,tipo:'fila'};i=state.teams.A.indexOf(id);if(i>=0)return{lista:state.teams.A,i:i,tipo:'A'};i=state.teams.B.indexOf(id);if(i>=0)return{lista:state.teams.B,i:i,tipo:'B'};return null}
+function trocarComRoxo(idA,idB){let roxoId=isChamp(idA)?idA:idB,foraId=roxoId===idA?idB:idA,nt=state.nextTeam;if(!nt.trocas)nt.trocas={};if(!nt.originais||!nt.originais.length)nt.originais=originais();let dono=trocouCom(roxoId)||(player(roxoId)||{}).name||'?';nt.members=nt.members.map(id=>id===roxoId?foraId:id);if(ehOriginal(foraId))delete nt.trocas[foraId];else nt.trocas[foraId]=dono;delete nt.trocas[roxoId];if(nt.captainId===roxoId)nt.captainId=foraId;return{roxoId:roxoId,foraId:foraId}}
 let gapEl=null;
-function mostrarGap(sob,depois){
-  if(!gapEl){gapEl=document.createElement('div');gapEl.className='drop-gap';gapEl.textContent='⬇ encaixa aqui'}
-  if(depois)sob.after(gapEl);else sob.before(gapEl);
-}
-function esconderGap(){gapEl?.remove();gapEl=null}
-function destacar(id){
-  destaqueId=id;
-  setTimeout(()=>{if(destaqueId===id)destaqueId=null},1150);
-}
+function mostrarGap(sob,depois){if(!gapEl){gapEl=document.createElement('div');gapEl.className='drop-gap';gapEl.textContent='⬇ encaixa aqui'}if(depois)sob.after(gapEl);else sob.before(gapEl)}
+function esconderGap(){if(gapEl)gapEl.remove();gapEl=null}
+function destacar(id){destaqueId=id;setTimeout(()=>{if(destaqueId===id)destaqueId=null},1150)}
 let drag=null;
 document.addEventListener('pointerdown',e=>{
-  if(!isAdmin||drag)return;
-  if(e.target.closest('button,input,textarea,select,a'))return;
-  let el=e.target.closest('[data-drag-id]');
-  if(!el||el.closest('.modal'))return;
-  let id=el.dataset.dragId;
-  if(!localDe(id))return;
-  drag={id,el,x0:e.clientX,y0:e.clientY,ativo:false,clone:null,alvo:null,zona:null,depois:false,trocaRoxo:false,pointerId:e.pointerId};
-  drag.timer=setTimeout(()=>{
-    if(!drag)return;
-    drag.ativo=true;
-    navigator.vibrate?.(40);
-    let r=el.getBoundingClientRect();
-    let c=el.cloneNode(true);
-    c.className=el.className.replace('just-dropped','')+' drag-clone';
-    c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';
-    c.querySelectorAll('button').forEach(b=>b.remove());
-    document.body.appendChild(c);
-    drag.clone=c;drag.dx=drag.x0-r.left;drag.dy=drag.y0-r.top;
-    el.classList.add('drag-source');
-    document.body.classList.add('dragging');
-  },500);
+if(!isAdmin||drag)return;if(e.target.closest('button,input,textarea,select,a'))return;
+let el=e.target.closest('[data-drag-id]');if(!el||el.closest('.modal'))return;
+let id=el.dataset.dragId;if(!localDe(id))return;
+drag={id:id,el:el,x0:e.clientX,y0:e.clientY,ativo:false,clone:null,alvo:null,zona:null,depois:false,trocaRoxo:false,pointerId:e.pointerId};
+drag.timer=setTimeout(()=>{if(!drag)return;drag.ativo=true;if(navigator.vibrate)navigator.vibrate(40);let r=el.getBoundingClientRect();let c=el.cloneNode(true);c.className=el.className.replace('just-dropped','')+' drag-clone';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';c.querySelectorAll('button').forEach(b=>b.remove());document.body.appendChild(c);drag.clone=c;drag.dx=drag.x0-r.left;drag.dy=drag.y0-r.top;el.classList.add('drag-source');document.body.classList.add('dragging')},500);
 });
 document.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.pointerId)return;
-  if(!drag.ativo){
-    if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>12){clearTimeout(drag.timer);drag=null}
-    return;
-  }
-  e.preventDefault();
-  drag.clone.style.left=(e.clientX-drag.dx)+'px';
-  drag.clone.style.top=(e.clientY-drag.dy)+'px';
-  if(e.clientY<90)window.scrollBy(0,-14);
-  else if(e.clientY>innerHeight-110)window.scrollBy(0,14);
-  document.querySelectorAll('.drop-swap,.drop-on').forEach(x=>x.classList.remove('drop-swap','drop-on'));
-  drag.alvo=null;drag.zona=null;drag.trocaRoxo=false;
-  let sobEl=document.elementFromPoint(e.clientX,e.clientY);
-  let zona=sobEl?.closest('[data-drop-zone]');
-  if(zona&&localDe(drag.id)?.tipo==='fila'){
-    esconderGap();
-    drag.zona=zona.dataset.dropZone;
-    zona.classList.add('drop-on');
-    return;
-  }
-  let sob=sobEl?.closest('[data-drag-id]');
-  if(!sob||sob.dataset.dragId===drag.id){esconderGap();return}
-  let alvoId=sob.dataset.dragId;
-  let de=localDe(drag.id),para=localDe(alvoId);
-  if(!de||!para){esconderGap();return}
-  drag.alvo=alvoId;
-  if(de.tipo==='fila'&&para.tipo==='fila'){
-    if(isChamp(drag.id)!==isChamp(alvoId)){
-      esconderGap();
-      drag.trocaRoxo=true;
-      sob.classList.add('drop-swap');
-    }else{
-      let r=sob.getBoundingClientRect();
-      drag.depois=e.clientY>r.top+r.height/2;
-      if(sob.closest('#unifiedList'))mostrarGap(sob,drag.depois);else esconderGap();
-    }
-  }else{
-    esconderGap();
-    drag.depois=false;
-    sob.classList.add('drop-swap');
-  }
+if(!drag||e.pointerId!==drag.pointerId)return;
+if(!drag.ativo){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>12){clearTimeout(drag.timer);drag=null}return}
+e.preventDefault();drag.clone.style.left=(e.clientX-drag.dx)+'px';drag.clone.style.top=(e.clientY-drag.dy)+'px';
+if(e.clientY<90)window.scrollBy(0,-14);else if(e.clientY>innerHeight-110)window.scrollBy(0,14);
+document.querySelectorAll('.drop-swap,.drop-on').forEach(x=>x.classList.remove('drop-swap','drop-on'));
+drag.alvo=null;drag.zona=null;drag.trocaRoxo=false;
+let sobEl=document.elementFromPoint(e.clientX,e.clientY);
+let zona=sobEl?sobEl.closest('[data-drop-zone]'):null;
+if(zona&&localDe(drag.id)&&localDe(drag.id).tipo==='fila'){esconderGap();drag.zona=zona.dataset.dropZone;zona.classList.add('drop-on');return}
+let sob=sobEl?sobEl.closest('[data-drag-id]'):null;
+if(!sob||sob.dataset.dragId===drag.id){esconderGap();return}
+let alvoId=sob.dataset.dragId,de=localDe(drag.id),para=localDe(alvoId);
+if(!de||!para){esconderGap();return}
+drag.alvo=alvoId;
+if(de.tipo==='fila'&&para.tipo==='fila'){
+if(isChamp(drag.id)!==isChamp(alvoId)){esconderGap();drag.trocaRoxo=true;sob.classList.add('drop-swap')}
+else{let r=sob.getBoundingClientRect();drag.depois=e.clientY>r.top+r.height/2;if(sob.closest('#unifiedList'))mostrarGap(sob,drag.depois);else esconderGap()}
+}else{esconderGap();drag.depois=false;sob.classList.add('drop-swap')}
 },{passive:false});
 function fimDrag(e){
-  if(!drag||e.pointerId!==drag.pointerId)return;
-  clearTimeout(drag.timer);
-  let d=drag;drag=null;
-  if(!d.ativo)return;
-  d.clone?.remove();
-  esconderGap();
-  document.body.classList.remove('dragging');
-  document.querySelectorAll('.drop-swap,.drop-on,.drag-source').forEach(x=>x.classList.remove('drop-swap','drop-on','drag-source'));
-  let de=localDe(d.id);
-  if(!de){render();return}
-  if(d.zona&&de.tipo==='fila'){
-    state.queue.splice(de.i,1);
-    if(d.zona==='top')state.queue.unshift(d.id);else state.queue.push(d.id);
-    destacar(d.id);
-    save();
-    toast(d.zona==='top'?('⭐ '+player(d.id)?.name+' agora é o próximo a montar o time'):(player(d.id)?.name+' foi pro final da fila'));
-    return;
-  }
-  if(!d.alvo||d.alvo===d.id){render();return}
-  let para=localDe(d.alvo);
-  if(!para){render();return}
-  if(de.tipo==='fila'&&para.tipo==='fila'&&d.trocaRoxo){
-    state.queue[de.i]=d.alvo;
-    state.queue[para.i]=d.id;
-    let{roxoId,foraId}=trocarComRoxo(d.id,d.alvo);
-    destacar(foraId);
-    save();
-    toast(ehOriginal(foraId)
-      ?('🏆 '+player(foraId)?.name+' voltou pro time roxo, ganhou 2')
-      :('🔄 '+player(foraId)?.name+' entrou no lugar de '+trocouCom(foraId)+' no time roxo'));
-  }else if(de.tipo==='fila'&&para.tipo==='fila'){
-    state.queue.splice(de.i,1);
-    let destino=state.queue.indexOf(d.alvo)+(d.depois?1:0);
-    state.queue.splice(destino,0,d.id);
-    destacar(d.id);
-    save();
-    toast(destino===0?('⭐ '+player(d.id)?.name+' agora é o próximo a montar o time'):(player(d.id)?.name+' foi pra '+(destino+1)+'ª posição da fila'));
-  }else{
-    de.lista[de.i]=d.alvo;
-    para.lista[para.i]=d.id;
-    save();
-    toast(player(d.id)?.name+' trocou de lugar com '+player(d.alvo)?.name);
-  }
+if(!drag||e.pointerId!==drag.pointerId)return;clearTimeout(drag.timer);let d=drag;drag=null;if(!d.ativo)return;
+if(d.clone)d.clone.remove();esconderGap();document.body.classList.remove('dragging');
+document.querySelectorAll('.drop-swap,.drop-on,.drag-source').forEach(x=>x.classList.remove('drop-swap','drop-on','drag-source'));
+let de=localDe(d.id);if(!de){render();return}
+if(d.zona&&de.tipo==='fila'){state.queue.splice(de.i,1);if(d.zona==='top')state.queue.unshift(d.id);else state.queue.push(d.id);destacar(d.id);save();toast(d.zona==='top'?'⭐ '+player(d.id).name+' agora é o próximo':player(d.id).name+' foi pro final da fila');return}
+if(!d.alvo||d.alvo===d.id){render();return}
+let para=localDe(d.alvo);if(!para){render();return}
+if(de.tipo==='fila'&&para.tipo==='fila'&&d.trocaRoxo){state.queue[de.i]=d.alvo;state.queue[para.i]=d.id;let r=trocarComRoxo(d.id,d.alvo);destacar(r.foraId);save();toast(ehOriginal(r.foraId)?'🏆 '+player(r.foraId).name+' voltou pro time roxo':'🔄 '+player(r.foraId).name+' entrou no lugar de '+trocouCom(r.foraId))}
+else if(de.tipo==='fila'&&para.tipo==='fila'){state.queue.splice(de.i,1);let destino=state.queue.indexOf(d.alvo)+(d.depois?1:0);state.queue.splice(destino,0,d.id);destacar(d.id);save();toast(destino===0?'⭐ '+player(d.id).name+' agora é o próximo':player(d.id).name+' foi pra '+(destino+1)+'ª posição')}
+else{de.lista[de.i]=d.alvo;para.lista[para.i]=d.id;save();toast(player(d.id).name+' trocou com '+player(d.alvo).name)}
 }
-document.addEventListener('pointerup',fimDrag);
-document.addEventListener('pointercancel',fimDrag);
+document.addEventListener('pointerup',fimDrag);document.addEventListener('pointercancel',fimDrag);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-id]'))e.preventDefault()});
-
 function teamSetup(){
-  if(!canEdit())return;
-  let size=Number(state.teamSize);
-  let champ=state.nextTeam;
-  let sel=[];
-  let naFila=state.queue.map(player).filter(Boolean);
-  let emQuadra=[...state.teams.A,...state.teams.B].map(player).filter(Boolean);
-  let resto=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
-  function linha(p){
-    let pos=state.queue.indexOf(p.id);
-    let ehChamp=isChamp(p.id),cap=isCaptain(p.id),troca=trocouCom(p.id);
-    let meta=ehChamp?metaChamp(p)
-      :pos===0?'⭐ Próximo a montar o time'
-      :pos>0?(pos+1)+'º da fila'
-      :statusOf(p.id)==='Em quadra'?'Em quadra agora':'Descansando';
-    return`<button class="pick-row ${ehChamp?'champ-up':pos===0&&!champ?'next-up':''}" data-pick="${p.id}"><span class="pick-badge"></span><span class="grow"><b>${cap?'⭐ ':''}${esc(p.name)}</b><div class="meta">${esc(meta)}</div></span>${cap?'<span class="champ-badge">⭐</span>':troca?'<span class="champ-badge">🔄</span>':ehChamp?'<span class="champ-badge">🏆</span>':pos===0&&!champ?'<span class="next-badge">PRÓXIMO</span>':''}</button>`;
-  }
-  openModal(`<h2>Montar times</h2>
-  ${champ?`<p class="sub">🏆 O time roxo ganhou 2 e é o próximo, ⭐ é quem monta. <b>Ninguém vem marcado</b>, escolha quem você quiser pros dois times.<br>🔵 Primeiros ${size} = azul, numerados de 1 a ${size} &nbsp; 🔴 Próximos ${size} = vermelho, de 1 a ${size}</p>`
-        :`<p class="sub">Lista na <b>ordem da fila</b>. Toque nos nomes na ordem.<br>🔵 Primeiros ${size} = azul, numerados de 1 a ${size} &nbsp; 🔴 Próximos ${size} = vermelho, de 1 a ${size}</p>`}
-  ${naFila.length?`<div class="pick-group">⏭ Fila</div>${naFila.map(linha).join('')}`:''}
-  ${emQuadra.length?`<div class="pick-group">🏐 Em quadra agora</div>${emQuadra.map(linha).join('')}`:''}
-  ${resto.length?`<div class="pick-group">Descansando</div>${resto.map(linha).join('')}`:''}
-  ${!state.players.length?'<div class="empty">Cadastre jogadores primeiro.</div>':''}
-  <p class="sub" id="pickCount"></p>
-  <div class="section inline"><button id="confirmTeams">Confirmar times</button><button class="ghost" id="cancelTeams">Cancelar</button></div>`);
-  function pintar(){
-    document.querySelectorAll('[data-pick]').forEach(b=>{
-      let i=sel.indexOf(b.dataset.pick);
-      b.className='pick-row '+(isChamp(b.dataset.pick)?'champ-up ':b.dataset.pick===state.queue[0]&&!champ?'next-up ':'')+(i<0?'':i<size?'sel-a':'sel-b');
-      b.querySelector('.pick-badge').textContent=i<0?'':(i%size)+1;
-    });
-    $('pickCount').textContent='🔵 Azul: '+Math.min(sel.length,size)+'/'+size+' • 🔴 Vermelho: '+Math.max(0,sel.length-size)+'/'+size;
-  }
-  pintar();
-  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
-    let id=b.dataset.pick;
-    if(sel.includes(id))sel=sel.filter(x=>x!==id);
-    else if(sel.length>=size*2){toast('Já tem '+size+' de cada lado.');return}
-    else sel.push(id);
-    pintar();
-  });
-  $('cancelTeams').onclick=closeModal;
-  $('confirmTeams').onclick=()=>{
-    let a=sel.slice(0,size),b=sel.slice(size,size*2);
-    if(!a.length||!b.length){toast('Selecione pelo menos 1 de cada time.');return}
-    let oldQueue=[...state.queue];
-    state.teams={A:a,B:b};
-    state.queue=oldQueue.filter(id=>!sel.includes(id));
-    state.players.forEach(p=>{if(!sel.includes(p.id)&&!state.queue.includes(p.id))state.queue.push(p.id)});
-    if(state.nextTeam&&state.nextTeam.members.some(id=>sel.includes(id)))state.nextTeam=null;
-    state.matchNo++;state.score={A:0,B:0};closeModal();save();
-  };
+if(!canEdit())return;let size=Number(state.teamSize),champ=state.nextTeam,sel=[];
+let naFila=state.queue.map(player).filter(Boolean),emQuadra=state.teams.A.concat(state.teams.B).map(player).filter(Boolean);
+let resto=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
+function linha(p){let pos=state.queue.indexOf(p.id),ehChamp=isChamp(p.id),cap=isCaptain(p.id),troca=trocouCom(p.id);
+let meta=ehChamp?metaChamp(p):pos===0?'⭐ Próximo a montar o time':pos>0?(pos+1)+'º da fila':statusOf(p.id)==='Em quadra'?'Em quadra agora':'Descansando';
+return'<button class="pick-row '+(ehChamp?'champ-up':pos===0&&!champ?'next-up':'')+'" data-pick="'+p.id+'"><span class="pick-badge"></span><span class="grow"><b>'+(cap?'⭐ ':'')+esc(p.name)+'</b><div class="meta">'+esc(meta)+'</div></span>'+(cap?'<span class="champ-badge">⭐</span>':troca?'<span class="champ-badge">🔄</span>':ehChamp?'<span class="champ-badge">🏆</span>':pos===0&&!champ?'<span class="next-badge">PRÓXIMO</span>':'')+'</button>'}
+openModal('<h2>Montar times</h2><p class="sub">'+(champ?'🏆 O time roxo ganhou 2 e é o próximo. <b>Ninguém vem marcado.</b><br>':'Lista na <b>ordem da fila</b>.<br>')+'🔵 Primeiros '+size+' = azul 1 a '+size+' &nbsp; 🔴 Próximos '+size+' = vermelho 1 a '+size+'</p>'+
+(naFila.length?'<div class="pick-group">⏭ Fila</div>'+naFila.map(linha).join(''):'')+
+(emQuadra.length?'<div class="pick-group">🏐 Em quadra agora</div>'+emQuadra.map(linha).join(''):'')+
+(resto.length?'<div class="pick-group">Descansando</div>'+resto.map(linha).join(''):'')+
+(!state.players.length?'<div class="empty">Cadastre jogadores primeiro.</div>':'')+
+'<p class="sub" id="pickCount"></p><div class="section inline"><button id="confirmTeams">Confirmar times</button><button class="ghost" id="cancelTeams">Cancelar</button></div>');
+function pintar(){document.querySelectorAll('[data-pick]').forEach(b=>{let i=sel.indexOf(b.dataset.pick);b.className='pick-row '+(isChamp(b.dataset.pick)?'champ-up ':b.dataset.pick===state.queue[0]&&!champ?'next-up ':'')+(i<0?'':i<size?'sel-a':'sel-b');b.querySelector('.pick-badge').textContent=i<0?'':(i%size)+1});$('pickCount').textContent='🔵 Azul: '+Math.min(sel.length,size)+'/'+size+' • 🔴 Vermelho: '+Math.max(0,sel.length-size)+'/'+size}
+pintar();
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{let id=b.dataset.pick;if(sel.includes(id))sel=sel.filter(x=>x!==id);else if(sel.length>=size*2){toast('Já tem '+size+' de cada lado.');return}else sel.push(id);pintar()});
+$('cancelTeams').onclick=closeModal;
+$('confirmTeams').onclick=()=>{let a=sel.slice(0,size),b=sel.slice(size,size*2);if(!a.length||!b.length){toast('Selecione pelo menos 1 de cada time.');return}let oldQueue=[...state.queue];state.teams={A:a,B:b};state.queue=oldQueue.filter(id=>!sel.includes(id));state.players.forEach(p=>{if(!sel.includes(p.id)&&!state.queue.includes(p.id))state.queue.push(p.id)});if(state.nextTeam&&state.nextTeam.members.some(id=>sel.includes(id)))state.nextTeam=null;state.matchNo++;state.score={A:0,B:0};closeModal();save()};
 }
-function substitute(outId){if(!canEdit())return;let team=state.teams.A.includes(outId)?'A':'B';let c=state.queue.map(player).filter(Boolean);if(!c.length){toast('Fila vazia.');return}openModal(`<h2>Substituir</h2><p class="sub">Sai: <b>${esc(player(outId)?.name)}</b></p>${c.map((p,i)=>`<label class="checkrow"><input type="radio" name="rep" value="${p.id}"> ${esc(p.name)} <span class="meta">${isChamp(p.id)?metaChamp(p):i===0?'⭐ próximo da fila':(i+1)+'º da fila'}</span></label>`).join('')}<div class="section inline"><button id="doSub">Confirmar</button><button class="ghost" id="cancelSub">Cancelar</button></div>`);$('cancelSub').onclick=closeModal;$('doSub').onclick=()=>{let ch=document.querySelector('[name="rep"]:checked')?.value;if(!ch)return toast('Escolha alguém.');state.teams[team]=state.teams[team].map(id=>id===outId?ch:id);state.queue=state.queue.filter(id=>id!==ch);state.queue.push(outId);closeModal();save()}}
-function finishMatch(){if(!canEdit()||!confirm('Encerrar partida?'))return;if(!state.teams.A.length||!state.teams.B.length)return toast('Monte os times.');
+function substitute(outId){if(!canEdit())return;let team=state.teams.A.includes(outId)?'A':'B',c=state.queue.map(player).filter(Boolean);if(!c.length){toast('Fila vazia.');return}
+openModal('<h2>Substituir</h2><p class="sub">Sai: <b>'+esc(player(outId).name)+'</b></p>'+c.map((p,i)=>'<label class="checkrow"><input type="radio" name="rep" value="'+p.id+'"> '+esc(p.name)+' <span class="meta">'+(isChamp(p.id)?metaChamp(p):i===0?'⭐ próximo da fila':(i+1)+'º da fila')+'</span></label>').join('')+'<div class="section inline"><button id="doSub">Confirmar</button><button class="ghost" id="cancelSub">Cancelar</button></div>');
+$('cancelSub').onclick=closeModal;
+$('doSub').onclick=()=>{let ch=document.querySelector('[name="rep"]:checked');if(!ch)return toast('Escolha alguém.');ch=ch.value;state.teams[team]=state.teams[team].map(id=>id===outId?ch:id);state.queue=state.queue.filter(id=>id!==ch);state.queue.push(outId);closeModal();save()}}
+function finishMatch(){
+if(!canEdit()||!confirm('Encerrar partida?'))return;if(!state.teams.A.length||!state.teams.B.length)return toast('Monte os times.');
 let w=state.score.A===state.score.B?null:state.score.A>state.score.B?'A':'B';
-registrarTime(state.teams.A,w==='A');
-registrarTime(state.teams.B,w==='B');
-state.history.push({match:state.matchNo,score:{...state.score},winner:w,date:Date.now()});
-let msg='Empate. Os dois times vão pro final da fila.';
-let champAnterior=state.nextTeam;
-state.nextTeam=null;
+registrarTime(state.teams.A,w==='A');registrarTime(state.teams.B,w==='B');
+state.history.push({match:state.matchNo,score:{A:state.score.A,B:state.score.B},winner:w,date:Date.now()});
+let msg='Empate. Os dois times vão pro final da fila.',champAnterior=state.nextTeam;state.nextTeam=null;
 if(state.rotation==='loser'&&w){
-  let loser=w==='A'?'B':'A';
-  let chave=[...state.teams[w]].sort().join(',');
-  state.streak=(state.streakKey===chave)?(state.streak||0)+1:1;
-  state.streakKey=chave;
-  let vencedorSai=false;
-  let capitao=player(state.teams[w][0])?.name||('Time '+w);
-  if(state.winLimit===2&&state.streak>=2){
-    let nomes=state.teams[w].map(id=>player(id)?.name).filter(Boolean).join(', ');
-    vencedorSai=confirm('🏆 O time de '+capitao+' ganhou 2 seguidas!\n('+nomes+')\n\nEle sai pra marcar e vira o PRÓXIMO a entrar?\n\nOK = sai de quadra, fica roxo no topo da lista\nCancelar = continua em quadra');
-    msg=vencedorSai
-      ?'🏆 Time de '+capitao+' saiu pra marcar e é o próximo.'
-      :'Time de '+capitao+' continua em quadra. Contagem zerada.';
-    state.streak=0;state.streakKey='';
-  }else{
-    msg='Time '+w+' venceu ('+state.streak+'ª seguida). Perdedor pro final da fila.';
-  }
-  let idsVencedor=[...state.teams[w]];
-  let idsPerdedor=[...state.teams[loser]];
-  idsPerdedor.forEach(id=>{if(!state.queue.includes(id))state.queue.push(id)});
-  state.teams[loser]=[];
-  if(vencedorSai){
-    state.queue=[...idsVencedor.filter(id=>!state.queue.includes(id)),...state.queue];
-    state.teams[w]=[];
-    state.nextTeam={captainId:idsVencedor[0],captainName:capitao,members:idsVencedor,originais:[...idsVencedor],trocas:{}};
-  }
-}else{
-  state.streak=0;state.streakKey='';
-  [...state.teams.A,...state.teams.B].forEach(id=>{if(!state.queue.includes(id))state.queue.push(id)});
-  state.teams={A:[],B:[]};
+let loser=w==='A'?'B':'A',chave=[...state.teams[w]].sort().join(',');
+state.streak=(state.streakKey===chave)?(state.streak||0)+1:1;state.streakKey=chave;
+let vencedorSai=false,capitao=(player(state.teams[w][0])||{}).name||('Time '+w);
+if(state.winLimit===2&&state.streak>=2){
+let nomes=state.teams[w].map(id=>(player(id)||{}).name).filter(Boolean).join(', ');
+vencedorSai=confirm('🏆 O time de '+capitao+' ganhou 2 seguidas!\n('+nomes+')\n\nEle sai pra marcar e vira o PRÓXIMO?\n\nOK = sai, fica roxo no topo\nCancelar = continua em quadra');
+msg=vencedorSai?'🏆 Time de '+capitao+' saiu pra marcar e é o próximo.':'Time de '+capitao+' continua em quadra.';
+state.streak=0;state.streakKey='';
+}else msg='Time '+w+' venceu ('+state.streak+'ª seguida). Perdedor pro final da fila.';
+let idsV=[...state.teams[w]],idsP=[...state.teams[loser]];
+idsP.forEach(id=>{if(!state.queue.includes(id))state.queue.push(id)});state.teams[loser]=[];
+if(vencedorSai){state.queue=idsV.filter(id=>!state.queue.includes(id)).concat(state.queue);state.teams[w]=[];state.nextTeam={captainId:idsV[0],captainName:capitao,members:idsV,originais:[...idsV],trocas:{}}}
+}else{state.streak=0;state.streakKey='';state.teams.A.concat(state.teams.B).forEach(id=>{if(!state.queue.includes(id))state.queue.push(id)});state.teams={A:[],B:[]}}
+if(!state.nextTeam&&champAnterior&&champAnterior.members.every(id=>state.queue.includes(id))){state.nextTeam=champAnterior;state.queue=champAnterior.members.concat(state.queue.filter(id=>!champAnterior.members.includes(id)))}
+state.score={A:0,B:0};save();toast(msg);
 }
-if(!state.nextTeam&&champAnterior&&champAnterior.members.every(id=>state.queue.includes(id))){
-  state.nextTeam=champAnterior;
-  state.queue=[...champAnterior.members,...state.queue.filter(id=>!champAnterior.members.includes(id))];
-}
-state.score={A:0,B:0};
-let proximo=state.queue.length?player(state.queue[0])?.name:null;
-save();
-toast(msg+(proximo&&!state.nextTeam?' ⭐ Próximo a montar o time: '+proximo:''))}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['live','ranking','share','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));document.body.classList.toggle('only-clock',b.dataset.tab!=='live')});
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('volei-dark',document.body.classList.contains('dark'))};
+if(localStorage.getItem('volei-dark')==='true')document.body.classList.add('dark');
+$('addPlayer').onclick=()=>{if(!canEdit())return;let nome=$('newName').value;if(addOne(nome)){$('newName').value='';save();toast(nome.trim()+' entrou no final da fila.')}else toast('Nome vazio ou repetido.')};
+$('newName').onkeydown=e=>{if(e.key==='Enter')$('addPlayer').click()};
+$('importBtn').onclick=()=>{if(!canEdit())return;
+openModal('<h2>Importar lista</h2><textarea id="importText" placeholder="Cole a lista do WhatsApp"></textarea><div class="section inline"><button id="previewImport" class="secondary">Identificar nomes</button><button class="ghost" id="closeImport">Cancelar</button></div><div id="previewArea" class="section"></div>');
+$('closeImport').onclick=closeModal;
+$('previewImport').onclick=()=>{let n=parseNames($('importText').value);$('previewArea').innerHTML=n.length?'<p><b>'+n.length+' nomes</b></p>'+n.map(x=>'<label class="checkrow"><input type="checkbox" checked value="'+esc(x)+'" data-import> '+esc(x)+'</label>').join('')+'<button class="section" id="confirmImport">Adicionar</button>':'<div class="empty">Nenhum nome.</div>';
+let btn=$('confirmImport');if(btn)btn.onclick=()=>{let c=0;document.querySelectorAll('[data-import]:checked').forEach(x=>{if(addOne(x.value))c++});closeModal();save();toast(c+' adicionados.')}}};
+let statTimer=null,statDesfez=false;
+document.addEventListener('pointerdown',e=>{let b=e.target.closest('[data-stat]');if(!b||!isAdmin)return;statDesfez=false;
+statTimer=setTimeout(()=>{statDesfez=true;let id=b.dataset.player,cat=b.dataset.stat;if(!state.stats)state.stats={};if(!state.stats[id])state.stats[id]={ataque:0,passe:0,block:0,ace:0};state.stats[id][cat]=Math.max(0,state.stats[id][cat]-1);if(navigator.vibrate)navigator.vibrate(50);save();toast('Desfez 1 '+cat+' de '+player(id).name)},500)});
+document.addEventListener('pointerup',()=>clearTimeout(statTimer));
+document.addEventListener('click',e=>{
+let cat=e.target.closest('[data-cat]');if(cat){rankCat=cat.dataset.cat;renderPodium();return}
+let gen=e.target.closest('[data-gen]');if(gen){rankGen=gen.dataset.gen;renderPodium();return}
+let voto=e.target.closest('[data-vote]');
+if(voto){if(!mvpAberto())return toast('A votação ainda não abriu.');if(!state.mvpVotes)state.mvpVotes={};state.mvpVotes[deviceId]=voto.dataset.vote;localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render();toast('⭐ Voto em '+player(voto.dataset.vote).name);if(cloudReady)cloud.vote(deviceId,voto.dataset.vote).catch(()=>toast('Voto ficou só neste celular. Veja a regra do Firebase.'));return}
+let st=e.target.closest('[data-stat]');
+if(st){if(!canEdit()||statDesfez)return;let id=st.dataset.player,c=st.dataset.stat;if(!state.stats)state.stats={};if(!state.stats[id])state.stats[id]={ataque:0,passe:0,block:0,ace:0};state.stats[id][c]++;save();return}
+let b=e.target.closest('[data-remove],[data-edit],[data-genero],[data-subout],[data-plus],[data-minus]');if(!b)return;
+if(b.dataset.plus){if(canEdit()){state.score[b.dataset.plus]++;save()}return}
+if(b.dataset.minus){if(canEdit()){state.score[b.dataset.minus]=Math.max(0,state.score[b.dataset.minus]-1);save()}return}
+if(b.dataset.genero){if(!canEdit())return;let p=player(b.dataset.genero);p.genero=genero(p)==='F'?'M':'F';save();toast(p.name+': '+(p.genero==='F'?'♀ feminino':'♂ masculino'));return}
+if(b.dataset.remove){if(!canEdit()||!confirm('Excluir '+player(b.dataset.remove).name+'?'))return;let id=b.dataset.remove;state.players=state.players.filter(x=>x.id!==id);state.queue=state.queue.filter(x=>x!==id);state.teams.A=state.teams.A.filter(x=>x!==id);state.teams.B=state.teams.B.filter(x=>x!==id);if(state.stats)delete state.stats[id];if(state.nextTeam){state.nextTeam.members=state.nextTeam.members.filter(x=>x!==id);if(state.nextTeam.trocas)delete state.nextTeam.trocas[id];if(state.nextTeam.originais)state.nextTeam.originais=state.nextTeam.originais.filter(x=>x!==id)}save();return}
+if(b.dataset.edit){if(!canEdit())return;let p=player(b.dataset.edit),n=prompt('Editar nome:',p.name);if(n&&n.trim()){p.name=n.trim();if(state.nextTeam&&state.nextTeam.captainId===p.id)state.nextTeam.captainName=p.name;save()}return}
+if(b.dataset.subout)substitute(b.dataset.subout);
+});
+$('setupTeams').onclick=teamSetup;$('callNext').onclick=teamSetup;$('finishMatch').onclick=finishMatch;
+$('saveSettings').onclick=()=>{if(!canEdit())return;state.eventName=$('eventName').value.trim()||'VÔLEI';state.teamSize=Number($('teamSize').value);state.rotation=$('rotation').value;state.winLimit=Number($('winLimit').value);state.duracao=Number($('duracao').value);save();toast('Salvo.')};
+$('startSession').onclick=()=>{if(!canEdit())return;state.duracao=Number($('duracao').value);state.inicioSessao=Date.now();state.mvpVotes={};mvpAbertoAntes=false;save();toast('▶ Contagem começou.')};
+$('resetStats').onclick=()=>{if(canEdit()&&confirm('Zerar ranking, estatísticas e votos?')){state.teamStats={};state.stats={};state.mvpVotes={};state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;save()}};
+$('clearAll').onclick=()=>{if(canEdit()&&confirm('Apagar tudo?')){state=emptyState();save()}};
+$('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='backup-volei.json';a.click()};
+const copyLink=()=>{if(navigator.clipboard)navigator.clipboard.writeText(eventLink()).then(()=>toast('Link copiado.'));else prompt('Copie:',eventLink())};
+$('shareBtn').onclick=copyLink;$('copyShareLink').onclick=copyLink;
+$('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'VÔLEI',text:'Acompanhe o placar.',url:eventLink()})}catch(e){}}else copyLink()};
+$('adminBtn').onclick=async()=>{if(isAdmin){isAdmin=false;render();return}try{let email=prompt('E-mail do organizador:');if(!email)return;let password=prompt('Senha:');if(!password)return;await cloud.signIn(email,password);isAdmin=true;render()}catch(e){toast('Erro ao entrar: '+e.message)}};
+clock();setInterval(clock,1000);render();
+try{
+const mods=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')]);
+const app=mods[0].initializeApp(firebaseConfig),db=mods[1].getFirestore(app),auth=mods[2].getAuth(app);
+const ref=mods[1].doc(db,'events',EVENT_ID),refVotos=mods[1].doc(db,'events',EVENT_ID+'-mvp');
+cloud={signIn:(e,p)=>mods[2].signInWithEmailAndPassword(auth,e,p),save:d=>mods[1].setDoc(ref,d),vote:(dev,pid)=>mods[1].setDoc(refVotos,{[dev]:pid},{merge:true})};
+cloudReady=true;
+mods[2].onAuthStateChanged(auth,async u=>{isAdmin=!!u;if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else{let votos=state.mvpVotes;state=Object.assign(emptyState(),snap.data());state.mvpVotes=votos}}render()});
+mods[1].onSnapshot(ref,s=>{if(s.exists()&&!isAdmin){let votos=state.mvpVotes;state=Object.assign(emptyState(),s.data());state.mvpVotes=votos;localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
+mods[1].onSnapshot(refVotos,s=>{if(s.exists()){state.mvpVotes=s.data();renderPodium();renderMvp()}});
+}catch(e){console.warn('Firebase:',e);toast('Sem conexão com o Firebase.')}
+</script>
+</body></html>
