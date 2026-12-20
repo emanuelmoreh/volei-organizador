@@ -26,8 +26,8 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .drag-source{opacity:.3}
 .drag-clone{position:fixed;z-index:50;pointer-events:none;margin:0;box-shadow:0 18px 40px #0006;transform:scale(1.04) rotate(-1deg);background:var(--panel);color:var(--ink)}
 .drop-swap{outline:3px solid #22c55e;outline-offset:2px}
-.drop-before{box-shadow:0 -4px 0 0 #22c55e}
-.drop-after{box-shadow:0 4px 0 0 #22c55e}
+.drop-before{box-shadow:0 -5px 0 0 #22c55e}
+.drop-after{box-shadow:0 5px 0 0 #22c55e}
 body.dragging{overflow:hidden}
 #tab-live .panel:first-child{background:linear-gradient(145deg,#0b1220,#172554 55%,#1d4ed8);border:0;border-radius:24px;padding:22px 18px;color:#fff;box-shadow:0 18px 45px #1d4ed855}
 #tab-live .panel:first-child h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#bfdbfe;margin:0}#tab-live .panel:first-child .sub{color:#dbeafe}
@@ -137,7 +137,7 @@ else{
   if(state.nextTeam){
     $('queueHint').innerHTML='🏆 <b>Time de '+esc(state.nextTeam.captainName)+'</b> ganhou 2, saiu pra marcar e é o próximo a entrar';
     html+='<div class="queue-divider">🏆 Próximo time a entrar</div>';
-  }else $('queueHint').textContent='Só o primeiro monta o time. Segure um nome por 0,5s pra mudar de posição.';
+  }else $('queueHint').textContent='Só o primeiro monta o time. Segure um nome por 0,5s e arraste pra trocar.';
   fila.forEach((p,i)=>{
     let champ=isChamp(p.id);
     let capitao=champ&&state.nextTeam.captainId===p.id;
@@ -220,8 +220,11 @@ document.addEventListener('pointermove',e=>{
   if(!de||!para)return;
   drag.alvo=alvoId;
   if(de.tipo==='fila'&&para.tipo==='fila'){
-    let r=sob.getBoundingClientRect();
-    drag.depois=e.clientY>r.top+r.height/2;
+    /* Pelo SENTIDO do arrasto, não pela metade do bloco:
+       arrastou pra cima = entra ANTES de quem tá embaixo do dedo
+       (Paulo sobre o Daniel = Paulo vira o próximo)
+       arrastou pra baixo = entra DEPOIS */
+    drag.depois=de.i<para.i;
     sob.classList.add(drag.depois?'drop-after':'drop-before');
   }else{
     drag.depois=false;
@@ -244,7 +247,7 @@ function fimDrag(e){
     let destino=state.queue.indexOf(d.alvo)+(d.depois?1:0);
     state.queue.splice(destino,0,d.id);
     save();
-    toast(destino===0?('⭐ '+player(d.id)?.name+' agora é o próximo da fila'):(player(d.id)?.name+' foi pra '+(destino+1)+'ª posição da fila'));
+    toast(destino===0?('⭐ '+player(d.id)?.name+' agora é o próximo a montar o time'):(player(d.id)?.name+' foi pra '+(destino+1)+'ª posição da fila'));
   }else{
     de.lista[de.i]=d.alvo;
     para.lista[para.i]=d.id;
