@@ -234,6 +234,29 @@ function nomeTime(t){let ids=state.teams[t];if(state.mode==='times'&&ids.length)
 function addOne(name){name=name.trim().replace(/^[-•\d.\s]+/,'').replace(/[🏐✅💸]+/gu,'').trim();if(!name||state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return false;let p={id:uid(),name,genero:'M'};state.players.push(p);state.queue.push(p.id);return true}
 function garantirJogador(name){name=name.trim().replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/\s*(✅|💸|🏐)+.*$/u,'').trim();if(!name)return null;let p=state.players.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!p){p={id:uid(),name:name,genero:'M'};state.players.push(p)}return p}
 function parseNames(raw){const out=[];for(let line of raw.split(/\n+/)){let s=line.trim();if(!s)continue;if(/lista de convidados/i.test(s))continue;if(/^(local|horário|horario|valor|pix|nome:|banco:|enviar|lista de domingo|📍|🕗|💰|📌|🏦)/i.test(s)||/\d+\s*pessoas/i.test(s))continue;s=s.replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/\s*(✅|💸|🏐|☑️|✔️)+.*$/u,'').replace(/^[•\-\s]+/,'').trim();if(s&&s.length<=45&&!/[📍🕗💰📌🏦]/u.test(s))out.push(s)}return[...new Set(out)]}
+function parseTimesDefinidos(raw){
+let times=[],atual=null;
+for(let linhaBruta of raw.split(/\n+/)){
+let linha=linhaBruta.trim();if(!linha)continue;
+let cabecalho=linha.match(/\btime\s*([0-9]+|[a-z])\b/i);
+let ehCabecalho=cabecalho&&!/^\d+\s*[.)]/.test(linha)&&linha.replace(/[^\p{L}\p{N}]/gu,'').length<=12;
+if(ehCabecalho){atual={nome:'Time '+cabecalho[1].toUpperCase(),nomes:[]};times.push(atual);continue}
+if(!atual)continue;
+if(/local\s*:|hor[aá]rio\s*:|sorteio|bom jogo|valor\s*:|pix\s*:/i.test(linha))continue;
+let nome=linha.replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/^[•🔹🔸\-–—\s]+/u,'').replace(/\s*(✅|💸|🏐|🩵|💙)+.*$/u,'').trim();
+if(!nome||nome.length>45)continue;
+if(!/\p{L}/u.test(nome))continue;
+if(/^(local|hor[aá]rio|sorteio|bom jogo)/i.test(nome))continue;
+atual.nomes.push(nome);
+}
+times=times.filter(t=>t.nomes.length);
+if(times.length)return times;
+return raw.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(bloco=>{
+let linhas=bloco.split(/\n+/).map(l=>l.trim()).filter(Boolean),nome=null;
+if(linhas.length>1&&(/^(time|equipe)\b/i.test(linhas[0])||/:$/.test(linhas[0]))){nome=linhas[0].replace(/:$/,'').trim();linhas=linhas.slice(1)}
+return{nome:nome,nomes:linhas};
+}).filter(t=>t.nomes.length);
+}
 function canEdit(){if(!isAdmin){toast('Entre como organizador em Configuração.');return false}return true}
 function botoes(p){return isAdmin?'<button class="ghost small" data-genero="'+p.id+'">'+(genero(p)==='F'?'♀':'♂')+'</button><button class="ghost small" data-edit="'+p.id+'">✎</button><button class="danger small" data-remove="'+p.id+'">×</button>':''}
 function eventLink(){const u=new URL(location.href);u.searchParams.set('evento',EVENT_ID);u.hash='';return u.href}
@@ -416,6 +439,7 @@ document.addEventListener('pointerdown',e=>{
 if(!isAdmin||drag)return;if(e.target.closest('button,input,textarea,select,a'))return;
 let el=e.target.closest('[data-drag-id]');if(!el||el.closest('.modal'))return;
 let id=el.dataset.dragId;if(!localDe(id))return;
+try{el.setPointerCapture(e.pointerId)}catch(err){}
 let g=state.mode==='times'&&state.queue.includes(id)?grupoDe(id):null;
 let ehGrupo=isChamp(id)||selRed.includes(id)||selBlue.includes(id)||!!g;
 drag={id:id,el:el,x0:e.clientX,y0:e.clientY,ativo:false,clone:null,alvo:null,destino:null,trocaRoxo:false,timeDrop:null,
@@ -450,6 +474,7 @@ if(drag.grupo)drag.linhas.forEach(l=>{if(drag.membros.includes(l.id))l.el.classL
 el.classList.add('drag-source');document.body.classList.add('dragging');
 },500);
 });
+document.addEventListener('touchmove',e=>{if(drag&&drag.ativo)e.preventDefault()},{passive:false});
 document.addEventListener('pointermove',e=>{
 if(!drag||e.pointerId!==drag.pointerId)return;
 if(!drag.ativo){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>12){clearTimeout(drag.timer);drag=null}return}
@@ -530,25 +555,22 @@ document.addEventListener('pointerup',fimDrag);document.addEventListener('pointe
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-id]'))e.preventDefault()});
 function importarTimes(){
 if(!canEdit())return;
-openModal('<h2>Times definidos</h2><p class="sub">Cola os quartetos separados por uma <b>linha em branco</b>. A primeira linha de cada bloco pode ser o nome do time.</p><textarea id="timesText" style="min-height:220px" placeholder="Time Azul&#10;João&#10;Pedro&#10;Maria&#10;Ana&#10;&#10;Time Vermelho&#10;Carlos&#10;..."></textarea><div class="section inline"><button id="confirmTimes">Criar times</button><button class="ghost" id="closeTimes">Cancelar</button></div>');
+openModal('<h2>Times definidos</h2><p class="sub">Cola a lista do sorteio do jeitinho que veio. Ele reconhece <b>TIME 1, TIME 2...</b> e ignora local, horário e recado.</p><textarea id="timesText" style="min-height:220px" placeholder="🔹 TIME 1&#10;1. Manuel&#10;2. Emanuel&#10;3. BG&#10;4. Lucas&#10;&#10;🔹 TIME 2&#10;1. Kauã&#10;..."></textarea><div class="section inline"><button id="confirmTimes">Criar times</button><button class="ghost" id="closeTimes">Cancelar</button></div>');
 $('closeTimes').onclick=closeModal;
 $('confirmTimes').onclick=()=>{
-let blocos=$('timesText').value.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);
-if(!blocos.length)return toast('Cola os times primeiro.');
+let blocos=parseTimesDefinidos($('timesText').value);
+if(!blocos.length)return toast('Não achei nenhum time aí. Confere se tem TIME 1, TIME 2...');
 if(!state.grupos)state.grupos=[];
 let criados=0;
 blocos.forEach(bloco=>{
-let linhas=bloco.split(/\n+/).map(l=>l.trim()).filter(Boolean);
-let nome=null;
-if(linhas.length>1&&(/^(time|equipe)\b/i.test(linhas[0])||/:$/.test(linhas[0]))){nome=linhas[0].replace(/:$/,'').trim();linhas=linhas.slice(1)}
-let membros=linhas.map(garantirJogador).filter(Boolean).map(p=>p.id);
+let membros=bloco.nomes.map(garantirJogador).filter(Boolean).map(p=>p.id);
 if(!membros.length)return;
 let corInfo=PALETA[state.grupos.length%PALETA.length];
-let grupo={id:uid(),nome:nome||('Time '+corInfo[1]),cor:corInfo[0],membros:membros};
+let grupo={id:uid(),nome:bloco.nome||('Time '+corInfo[1]),cor:corInfo[0],membros:membros};
 state.grupos.push(grupo);criados++;
 membros.forEach(id=>{if(!state.queue.includes(id)&&!state.teams.A.includes(id)&&!state.teams.B.includes(id))state.queue.push(id)});
 });
-closeModal();save();toast(criados+' times criados com cor própria.');
+closeModal();save();toast(criados+' times criados, cada um com sua cor.');
 };
 }
 function teamSetup(){
