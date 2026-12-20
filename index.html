@@ -57,9 +57,9 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .stat-name small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:2px}
 .stat-name.sel{border-color:var(--accent);background:var(--accent2)}
 .stat-name.time-a{border-left:6px solid #0ea5e9}.stat-name.time-b{border-left:6px solid #f43f5e}
-.stat-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
-.stat-action{background:var(--accent2);color:var(--ink);padding:13px 4px;font-size:12.5px;line-height:1.25;border-radius:13px}
-.stat-action b{display:block;font-size:20px}.stat-action.erro{background:#fee2e2;color:#991b1b}.stat-action:active{transform:scale(.94)}
+.stat-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat-action{background:var(--accent2);color:var(--ink);padding:16px 4px;font-size:13px;line-height:1.25;border-radius:14px}
+.stat-action b{display:block;font-size:24px}.stat-action:active{transform:scale(.94)}
 #fsScore{position:fixed;inset:0;z-index:55;display:none;background:#000}#fsScore.open{display:flex}
 .fs-half{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;user-select:none;-webkit-user-select:none;overflow:hidden}
 .fs-half.azul{background:linear-gradient(160deg,#0284c7,#1d4ed8 60%,#172554)}.fs-half.vermelho{background:linear-gradient(160deg,#f43f5e,#dc2626 60%,#7f1d1d)}
@@ -187,7 +187,7 @@ const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',players:[]
 let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvp',rankGen='M',selStat=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live';
 const CATS=[['mvp','MVP da noite'],['passe','Melhor passe'],['ataque','Melhor ataque'],['levantador','Melhor levantador'],['defesa','Melhor defesa'],['block','Melhor block'],['ace','Melhor sacador']];
 const ICO_POS=['0% 0%','33.333% 0%','66.666% 0%','100% 0%','0% 100%','33.333% 100%','66.666% 100%'];
-const ACTIONS=[['ataque','🏐','Ataque ponto'],['ataqueDef','🛡️','Atq defendido'],['ataqueErro','❌','Erro ataque'],['passeA','🤲','Passe A'],['passeB','🤲','Passe B'],['passeErro','❌','Erro passe'],['lev','🎯','Levantamento'],['levErro','❌','Erro levant.'],['defesa','💪','Defesa difícil'],['block','🧱','Block ponto'],['ace','⭐','Ace'],['saqueErro','❌','Erro saque']];
+const ACTIONS=[['ataque','🏐','Ataque ponto'],['passeA','🤲','Passe bom'],['lev','🎯','Levantamento bom'],['defesa','💪','Defesa difícil'],['block','🧱','Block ponto'],['ace','⭐','Ace']];
 let deviceId=localStorage.getItem('volei-device');if(!deviceId){deviceId=uid()+uid();localStorage.setItem('volei-device',deviceId)}
 function load(){try{return{...emptyState(),...JSON.parse(localStorage.getItem('volei:'+EVENT_ID)||'{}')}}catch{return emptyState()}}
 function save(){state.updatedAt=Date.now();localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render();if(cloudReady&&isAdmin)cloud.save(state).catch(e=>toast(e.message))}
@@ -199,19 +199,19 @@ function initials(n){return n.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').jo
 function isChamp(id){return !!(state.nextTeam&&state.nextTeam.members.includes(id))}
 function isCaptain(id){return !!(state.nextTeam&&state.nextTeam.captainId===id)}
 function genero(p){return p.genero==='F'?'F':'M'}
-function statDe(id){let s=(state.stats&&state.stats[id])||{};return{ataque:s.ataque||0,ataqueDef:s.ataqueDef||0,ataqueErro:s.ataqueErro||0,passeA:s.passeA||0,passeB:(s.passeB!=null?s.passeB:(s.passe||0)),passeErro:s.passeErro||0,lev:s.lev||0,levErro:s.levErro||0,defesa:s.defesa||0,block:s.block||0,ace:s.ace||0,saqueErro:s.saqueErro||0,vitorias:s.vitorias||0,sets:s.sets||0}}
+function statDe(id){let s=(state.stats&&state.stats[id])||{};return{ataque:s.ataque||0,passeA:s.passeA||0,passeB:(s.passeB!=null?s.passeB:(s.passe||0)),lev:s.lev||0,defesa:s.defesa||0,block:s.block||0,ace:s.ace||0,vitorias:s.vitorias||0,sets:s.sets||0}}
 function votosDe(id){return Object.values(state.mvpVotes||{}).filter(v=>v===id).length}
-function pontosMvp(s){return s.block*3+s.ace*3+s.ataque*2+s.vitorias*2+s.passeA*1.5+s.defesa*1.5+s.lev*1-(s.ataqueErro+s.passeErro+s.saqueErro+s.levErro)}
+function pontosMvp(s){return s.block*3+s.ace*3+s.ataque*2+s.vitorias*2+(s.passeA+s.passeB)*1.5+s.defesa*1.5+s.lev*1}
 function fmtPts(v){return (Math.round(v*10)/10).toString().replace('.',',')+' pts'}
 function metrica(p,cat){
 let s=statDe(p.id);
 if(cat==='mvp'){let v=votosDe(p.id);return v?{v:v,desempate:0,texto:v+' votos'}:null}
-if(cat==='passe'){let total=s.passeA+s.passeB+s.passeErro;if(total<5)return null;let v=(s.passeA+s.passeB)/total;return{v:v,desempate:s.passeA,texto:Math.round(v*100)+'% de acerto'}}
-if(cat==='ataque'){let total=s.ataque+s.ataqueDef+s.ataqueErro;if(total<6)return null;let v=(s.ataque-s.ataqueErro)/total;return{v:v,desempate:s.ataque,texto:Math.round(v*100)+'% eficiência'}}
-if(cat==='levantador'){let total=s.lev+s.levErro;if(total<5)return null;let v=s.lev/total;return{v:v,desempate:s.lev,texto:Math.round(v*100)+'% de acerto'}}
+if(cat==='passe'){let v=s.passeA+s.passeB;return v?{v:v,desempate:s.vitorias,texto:v+' passes bons'}:null}
+if(cat==='ataque')return s.ataque?{v:s.ataque,desempate:s.vitorias,texto:s.ataque+' pontos'}:null;
+if(cat==='levantador')return s.lev?{v:s.lev,desempate:s.vitorias,texto:s.lev+' levantamentos'}:null;
 if(cat==='defesa')return s.defesa?{v:s.defesa,desempate:s.vitorias,texto:s.defesa+' defesas'}:null;
 if(cat==='block')return s.block?{v:s.block,desempate:-s.sets,texto:s.block+' blocks'}:null;
-if(cat==='ace')return s.ace?{v:s.ace,desempate:-s.saqueErro,texto:s.ace+' aces'}:null;
+if(cat==='ace')return s.ace?{v:s.ace,desempate:-s.sets,texto:s.ace+' aces'}:null;
 return null;
 }
 function listaRanking(cat,gen){cat=cat||rankCat;gen=gen||rankGen;let semSexo=(cat==='mvp');return state.players.filter(p=>semSexo||genero(p)===gen).map(p=>({p:p,m:metrica(p,cat)})).filter(x=>x.m).sort((a,b)=>b.m.v-a.m.v||b.m.desempate-a.m.desempate)}
@@ -238,12 +238,12 @@ let contagem={};votos.forEach(id=>contagem[id]=(contagem[id]||0)+1);
 let maior=Math.max(...Object.values(contagem));
 let lideres=Object.keys(contagem).filter(id=>contagem[id]===maior).map(id=>player(id)).filter(Boolean);
 if(lideres.length>1){titulo.textContent='Empate!';sub.textContent=lideres.map(p=>p.name).join(' e ')+' com '+maior+' votos';return}
-let p=lideres[0],s=statDe(p.id),erros=s.ataqueErro+s.passeErro+s.saqueErro+s.levErro;
+let p=lideres[0],s=statDe(p.id),passe=s.passeA+s.passeB;
 titulo.textContent=p.name;
 pill.textContent=fmtPts(pontosMvp(s)).toUpperCase()+' ACUMULADOS • '+maior+(maior===1?' VOTO':' VOTOS');
 pill.classList.remove('hidden');
-let itens=[['🏐 Ataque',s.ataque*2,s.ataque],['🧱 Block',s.block*3,s.block],['⭐ Ace',s.ace*3,s.ace],['🤲 Passe A',s.passeA*1.5,s.passeA],['💪 Defesa',s.defesa*1.5,s.defesa],['🎯 Levant.',s.lev,s.lev],['🏆 Vitórias',s.vitorias*2,s.vitorias],['❌ Erros',-erros,erros]];
-grid.innerHTML=itens.map(i=>'<div class="banner-chip"><span>'+i[0]+'</span><b>'+(i[1]<0?'−'+Math.abs(i[1]):fmtPts(i[1]).replace(' pts',''))+' pts ('+i[2]+')</b></div>').join('');
+let itens=[['🏐 Ataque',s.ataque*2,s.ataque],['🧱 Block',s.block*3,s.block],['⭐ Ace',s.ace*3,s.ace],['🤲 Passe bom',passe*1.5,passe],['💪 Defesa',s.defesa*1.5,s.defesa],['🎯 Levant.',s.lev,s.lev],['🏆 Vitórias',s.vitorias*2,s.vitorias]];
+grid.innerHTML=itens.map(i=>'<div class="banner-chip"><span>'+i[0]+'</span><b>'+fmtPts(i[1]).replace(' pts','')+' pts ('+i[2]+')</b></div>').join('');
 }
 function clock(){let partes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());let v={};partes.forEach(p=>v[p.type]=Number(p.value));let h=v.hour%24,m=v.minute,s=v.second;$('manausClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('fsClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');$('handH').style.transform='rotate('+(((h%12)+m/60)*30)+'deg)';$('handM').style.transform='rotate('+((m+s/60)*6)+'deg)';$('handS').style.transform='rotate('+(s*6)+'deg)';let dia=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',weekday:'long'}).format(new Date());let el=$('diaSemana');if(el&&el.textContent!=='de '+dia)el.textContent='de '+dia}
 function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)state.teamStats={};let chave=[...ids].sort().join(',');if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||'Time',members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].played++;if(venceu)state.teamStats[chave].wins++}
@@ -275,10 +275,10 @@ let celulas=CATS.map(c=>{
 if(c[0]==='mvp'&&!mvpAberto())return'<div class="detail-cell"><b>🔒</b><span>'+c[1]+'</span><small>indisponível</small></div>';
 let m=metrica(p,c[0]);
 let posCat=listaRanking(c[0],genero(p)).findIndex(x=>x.p.id===id);
-return'<div class="detail-cell"><b>'+(m?esc(m.texto):'—')+'</b><span>'+c[1]+'</span><small>'+(posCat>=0?(posCat+1)+'º lugar':'fora do corte')+'</small></div>';
+return'<div class="detail-cell"><b>'+(m?esc(m.texto):'—')+'</b><span>'+c[1]+'</span><small>'+(posCat>=0?(posCat+1)+'º lugar':'ainda sem registro')+'</small></div>';
 }).join('');
 let porTime={};
-(state.statLog||[]).filter(r=>r.player===id).forEach(r=>{
+(state.statLog||[]).filter(r=>r.player===id&&ACTIONS.some(a=>a[0]===r.cat)).forEach(r=>{
 let chave=r.teamKey||r.teamName;
 if(!porTime[chave])porTime[chave]={nome:r.teamName,membros:r.members||[],counts:{}};
 porTime[chave].counts[r.cat]=(porTime[chave].counts[r.cat]||0)+1;
@@ -308,8 +308,8 @@ let sel=player(selStat);
 $('statHint').innerHTML='Marcando pra <b>'+esc(sel.name)+'</b>';
 $('statMark').innerHTML='<div class="stat-names">'+emQuadra.map(x=>{
 let st=statDe(x.p.id);
-return'<button class="stat-name time-'+x.t+' '+(x.p.id===selStat?'sel':'')+'" data-statplayer="'+x.p.id+'">'+esc(x.p.name)+'<small>🏐'+st.ataque+' 🤲'+st.passeA+'/'+st.passeB+' 🎯'+st.lev+' 💪'+st.defesa+' 🧱'+st.block+' ⭐'+st.ace+'</small></button>';
-}).join('')+'</div><div class="stat-actions">'+ACTIONS.map(a=>'<button class="stat-action '+(a[0].includes('Erro')?'erro':'')+'" data-action="'+a[0]+'"><b>'+a[1]+'</b>'+a[2]+'</button>').join('')+'</div>';
+return'<button class="stat-name time-'+x.t+' '+(x.p.id===selStat?'sel':'')+'" data-statplayer="'+x.p.id+'">'+esc(x.p.name)+'<small>🏐'+st.ataque+' 🤲'+(st.passeA+st.passeB)+' 🎯'+st.lev+' 💪'+st.defesa+' 🧱'+st.block+' ⭐'+st.ace+'</small></button>';
+}).join('')+'</div><div class="stat-actions">'+ACTIONS.map(a=>'<button class="stat-action" data-action="'+a[0]+'"><b>'+a[1]+'</b>'+a[2]+'</button>').join('')+'</div>';
 }
 function render(){
 document.body.classList.toggle('admin-mode',isAdmin);
