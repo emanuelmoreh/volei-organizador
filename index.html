@@ -75,7 +75,14 @@ body.only-clock .top{justify-content:flex-end;margin-bottom:10px}
 </main><div class="footer">VÔLEI</div></div>
 <div id="modalRoot"></div><div id="toastRoot"></div>
 <script type="module">
-const firebaseConfig={apiKey:"COLOQUE_SUA_API_KEY",authDomain:"SEU-PROJETO.firebaseapp.com",projectId:"SEU-PROJETO",storageBucket:"SEU-PROJETO.appspot.com",messagingSenderId:"SEU_SENDER_ID",appId:"SEU_APP_ID"};
+const firebaseConfig={apiKey:"const firebaseConfig = {
+  apiKey: "AIzaSyALcfwCtcZtnHioCU-rHgMJg_OahyRKx8U",
+  authDomain: "volei-organizador.firebaseapp.com",
+  projectId: "volei-organizador",
+  storageBucket: "volei-organizador.firebasestorage.app",
+  messagingSenderId: "101927973409",
+  appId: "1:101927973409:web:26392d270a62ff7539e960"
+};",authDomain:"SEU-PROJETO.firebaseapp.com",projectId:"SEU-PROJETO",storageBucket:"SEU-PROJETO.appspot.com",messagingSenderId:"SEU_SENDER_ID",appId:"SEU_APP_ID"};
 const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-volei';
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'Vôlei de domingo',teamSize:4,rotation:'loser',players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],matchNo:0,organizers:[],updatedAt:Date.now()});
