@@ -74,6 +74,12 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .cat-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cat-btn{background:var(--accent2);color:var(--ink);border:2px solid var(--accent);padding:14px 8px;font-size:14px;font-weight:800;border-radius:14px}
 .cat-btn.active{background:var(--accent);color:#fff;box-shadow:0 6px 18px #2563eb55}
+.cat-btn.locked{background:#e5e7eb;color:#9ca3af;border-color:#d1d5db;opacity:.7;box-shadow:none}
+.cat-btn.locked.active{background:#d1d5db;color:#6b7280;border-color:#9ca3af}
+.locked-box{margin-top:18px;padding:42px 20px;text-align:center;border-radius:18px;background:#9ca3af2e;border:2px dashed #9ca3af;color:#6b7280}
+.locked-box .cadeado{font-size:44px;line-height:1}
+.locked-box b{display:block;font-size:19px;margin-top:10px;color:#4b5563}
+.locked-box span{font-size:13px;font-weight:600}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:26px 0 8px}.pod{flex:1;max-width:150px;text-align:center;cursor:pointer}
 .pod .star{font-size:34px;line-height:1;color:#f59e0b;text-shadow:0 3px 10px #f59e0b66}
 .pod.p2 .star{color:#94a3b8;text-shadow:0 3px 10px #94a3b866}
@@ -172,7 +178,7 @@ const firebaseConfig={apiKey:"AIzaSyALcfwCtcZtnHioCU-rHgMJg_OahyRKx8U",authDomai
 const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-volei';
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},stats:{},statLog:[],mvpVotes:{},mvpManual:false,matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
-let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvp',rankGen='M',selStat=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0;
+let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvp',rankGen='M',selStat=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live';
 const CATS=[['mvp','⭐ MVP da noite'],['passe','🤲 Melhor passe'],['ataque','🏐 Melhor ataque'],['levantador','🎯 Melhor levantador'],['defesa','💪 Melhor defesa'],['block','🧱 Melhor block'],['ace','⭐ Maior sacador']];
 const ACTIONS=[['ataque','🏐','Ataque ponto'],['ataqueDef','🛡️','Atq defendido'],['ataqueErro','❌','Erro ataque'],['passeA','🤲','Passe A'],['passeB','🤲','Passe B'],['passeErro','❌','Erro passe'],['lev','🎯','Levantamento'],['levErro','❌','Erro levant.'],['defesa','💪','Defesa difícil'],['block','🧱','Block ponto'],['ace','⭐','Ace'],['saqueErro','❌','Erro saque']];
 let deviceId=localStorage.getItem('volei-device');if(!deviceId){deviceId=uid()+uid();localStorage.setItem('volei-device',deviceId)}
@@ -236,10 +242,17 @@ function clock(){let partes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/M
 function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)state.teamStats={};let chave=[...ids].sort().join(',');if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||'Time',members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].played++;if(venceu)state.teamStats[chave].wins++}
 function renderFs(){let esq=fsTrocado?'B':'A',dir=fsTrocado?'A':'B';$('fsLeft').className='fs-half '+(esq==='A'?'azul':'vermelho');$('fsRight').className='fs-half '+(dir==='A'?'azul':'vermelho');$('fsLeftName').textContent=nomeTime(esq);$('fsRightName').textContent=nomeTime(dir);$('fsLeftScore').textContent=state.score[esq];$('fsRightScore').textContent=state.score[dir]}
 function renderPodium(){
-$('catBar').innerHTML=CATS.map(c=>'<button class="cat-btn '+(rankCat===c[0]?'active':'')+'" data-cat="'+c[0]+'">'+c[1]+'</button>').join('');
+$('catBar').innerHTML=CATS.map(c=>{
+let travado=c[0]==='mvp'&&!mvpAberto();
+return'<button class="cat-btn '+(rankCat===c[0]?'active ':'')+(travado?'locked':'')+'" data-cat="'+c[0]+'">'+(travado?'🔒 MVP da noite':c[1])+'</button>';
+}).join('');
 let ehMvp=(rankCat==='mvp');
 $('genBar').style.display=ehMvp?'none':'grid';
 $('genBar').innerHTML=[['M','♂ Masculino'],['F','♀ Feminino']].map(g=>'<button class="cat-btn '+(rankGen===g[0]?'active':'')+'" data-gen="'+g[0]+'">'+g[1]+'</button>').join('');
+if(ehMvp&&!mvpAberto()){
+$('podiumArea').innerHTML='<div class="locked-box"><div class="cadeado">🔒</div><b>Indisponível por enquanto</b><span>O organizador ainda não liberou a votação do MVP da noite.</span></div>';
+$('rankingList').innerHTML='';return;
+}
 let lista=listaRanking(),catNome=CATS.find(c=>c[0]===rankCat)[1];
 if(!lista.length){$('podiumArea').innerHTML='<div class="empty section">Ainda ninguém entrou em '+esc(catNome)+(ehMvp?'':rankGen==='M'?' masculino':' feminino')+'.</div>';$('rankingList').innerHTML='';return}
 let ordem=[lista[1],lista[0],lista[2]],classes=['p2','p1','p3'],pos=['2','1','3'];
@@ -252,6 +265,7 @@ let lista=listaRanking(),idx=lista.findIndex(x=>x.p.id===id),pos=idx>=0?idx+1:nu
 let cor=pos===1?'gold':pos===2?'silver':pos===3?'bronze':'normal';
 let catNome=CATS.find(c=>c[0]===rankCat)[1],s=statDe(id);
 let celulas=CATS.map(c=>{
+if(c[0]==='mvp'&&!mvpAberto())return'<div class="detail-cell"><b>🔒</b><span>'+c[1]+'</span><small>indisponível</small></div>';
 let m=metrica(p,c[0]);
 let posCat=listaRanking(c[0],genero(p)).findIndex(x=>x.p.id===id);
 return'<div class="detail-cell"><b>'+(m?esc(m.texto):'—')+'</b><span>'+c[1]+'</span><small>'+(posCat>=0?(posCat+1)+'º lugar':'fora do corte')+'</small></div>';
@@ -517,7 +531,33 @@ if(vencedorSai){state.queue=idsV.filter(id=>!state.queue.includes(id)).concat(st
 if(!state.nextTeam&&champAnterior&&champAnterior.members.every(id=>state.queue.includes(id))){state.nextTeam=champAnterior;state.queue=champAnterior.members.concat(state.queue.filter(id=>!champAnterior.members.includes(id)))}
 state.score={A:0,B:0};save();toast(msg);
 }
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['live','ranking','share','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));document.body.classList.toggle('only-clock',b.dataset.tab!=='live')});
+const ABAS=['live','ranking','share','settings'];
+function irParaAba(nome){
+if(!ABAS.includes(nome))return;
+abaAtual=nome;
+document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===nome));
+ABAS.forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==nome));
+document.body.classList.toggle('only-clock',nome!=='live');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>irParaAba(b.dataset.tab));
+let toqueX=null,toqueY=null;
+document.addEventListener('touchstart',e=>{
+if(e.touches.length!==1||$('modalRoot').innerHTML||$('fsScore').classList.contains('open')){toqueX=null;return}
+if(e.target.closest('input,textarea,select')){toqueX=null;return}
+toqueX=e.touches[0].clientX;toqueY=e.touches[0].clientY;
+},{passive:true});
+document.addEventListener('touchend',e=>{
+if(toqueX===null)return;
+let dx=e.changedTouches[0].clientX-toqueX,dy=e.changedTouches[0].clientY-toqueY;
+let inicioX=toqueX;toqueX=null;
+if(Math.abs(dx)<70||Math.abs(dy)>60)return;
+if(inicioX<25||inicioX>innerWidth-25)return;
+if(drag&&drag.ativo)return;
+let i=ABAS.indexOf(abaAtual);
+if(dx<0&&i<ABAS.length-1)irParaAba(ABAS[i+1]);
+else if(dx>0&&i>0)irParaAba(ABAS[i-1]);
+},{passive:true});
 $('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('volei-dark',document.body.classList.contains('dark'))};
 if(localStorage.getItem('volei-dark')==='true')document.body.classList.add('dark');
 $('addPlayer').onclick=()=>{if(!canEdit())return;let nome=$('newName').value;if(addOne(nome)){$('newName').value='';save();toast(nome.trim()+' entrou no final da fila.')}else toast('Nome vazio ou repetido.')};
