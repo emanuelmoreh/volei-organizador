@@ -126,8 +126,28 @@ body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .to
 </style>
 </head>
 <body>
-<div class=
-  <section id="tab-ranking">
+<div class="wrap">
+<header class="top"><div class="brand"><img src="https://emanuelmoreh.github.io/volei-organizador/capa.jpg" alt="Vôlei Ao Vivo"><div id="modeLabel">Modo Organizador Ativo</div></div><div class="clockwrap"><div class="clockrow"><div class="analog"><div class="tick" style="transform:rotate(0deg)"></div><div class="tick" style="transform:rotate(90deg)"></div><div class="tick" style="transform:rotate(180deg)"></div><div class="tick" style="transform:rotate(270deg)"></div><div class="hand h" id="handH"></div><div class="hand m" id="handM"></div><div class="hand s" id="handS"></div><div class="dot"></div></div><div class="clock" id="manausClock">--:--:--</div></div><div class="brand-sub" id="diaSemana">de hoje</div></div><div class="actions"><button class="ghost small" id="themeBtn">☾ Tema</button><button class="secondary small" id="shareBtn">↗ Compartilhar</button></div></header>
+<nav class="tabs"><button class="tab active" data-tab="live">🏐 Ao vivo</button><button class="tab" data-tab="ranking">🏆 Ranking</button><button class="tab" data-tab="share">▦ QR Code</button><button class="tab" data-tab="settings">⚙ Configuração</button></nav>
+<main id="carrossel">
+<section id="tab-live"><div class="grid"><div>
+<div class="panel"><div class="row between"><div><h2>Placar ao vivo</h2><div class="sub" id="matchLabel"></div></div><div class="row"><span class="pill" id="liveStatus">Aguardando</span><button id="fsBtn">⛶</button></div></div>
+<div class="scoreline">
+<div class="score-side" data-drop-team="A"><div id="teamAName">Time A</div><div class="score" id="scoreA">0</div><div class="score-btns"><button data-minus="A">−</button><button data-plus="A">+</button></div><div id="courtA" class="score-roster"></div></div>
+<div class="score-vs">×</div>
+<div class="score-side" data-drop-team="B"><div id="teamBName">Time B</div><div class="score" id="scoreB">0</div><div class="score-btns"><button data-minus="B">−</button><button data-plus="B">+</button></div><div id="courtB" class="score-roster"></div></div>
+</div>
+<div class="section row admin-only"><button id="finishMatch">Encerrar partida</button></div></div>
+<div class="panel section admin-only block oculto" id="statPanel"><div class="row between"><div><h2>Marcar estatística</h2><div class="sub" id="statHint">Toca no nome, depois na ação.</div></div><button class="ghost small" id="undoStat">↩ Desfazer</button></div><div id="statMark" class="section"></div></div>
+</div>
+<div class="panel">
+<div class="row between"><div><h2>Lista <span id="listCount" style="color:var(--accent)"></span></h2><div class="sub" id="queueHint">Na ordem da fila</div></div><button id="importBtn" class="small admin-only">Colar lista</button></div>
+<div class="section inline admin-only"><input id="newName" placeholder="Quem acabou de chegar?"><button id="addPlayer">Adicionar</button></div>
+<div id="unifiedList" class="player-list section"></div>
+<div class="section admin-only"><button class="secondary" id="callNext" style="width:100%">Montar times</button></div>
+<div class="section admin-only"><button class="ghost" id="setupTeams" style="width:100%">＋ Montar / ajustar times manualmente</button></div>
+</div></div></section>
+<section id="tab-ranking">
 <div class="mvp-banner" style="margin-bottom:16px">
 <div class="mvp-top">
 <div class="mvp-photo"><img src="https://emanuelmoreh.github.io/volei-organizador/mvp.jpg" alt="MVP"></div>
