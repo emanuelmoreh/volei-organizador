@@ -602,4 +602,4 @@ mods[1].onSnapshot(ref,s=>{if(s.exists()&&!isAdmin){let votos=state.mvpVotes;sta
 mods[1].onSnapshot(refVotos,s=>{if(s.exists()){state.mvpVotes=s.data();renderPodium();renderMvp();renderBanner()}});
 }catch(e){console.warn('Firebase:',e);toast('Sem conexão com o Firebase.')}
 </script>
-</body></html>  
+</body></html>
