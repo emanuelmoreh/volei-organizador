@@ -90,15 +90,20 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .detail-teams h3{margin:0 0 8px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
 .detail-teams .linha{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff2b;font-size:14px}
 .detail-teams .linha:last-child{border-bottom:0}
-.mvp-banner{border-radius:22px;padding:20px 22px;color:#451a03;background:linear-gradient(120deg,#fef9e7,#fde68a 38%,#fbbf24 72%,#f59e0b);display:flex;align-items:center;gap:18px;overflow:hidden}
-.mvp-banner h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.3px;color:#451a03}
-.mvp-banner .sub{color:#92400e;font-weight:600;margin-top:3px}
-.banner-list{display:block;margin-top:6px;font-size:13.5px;line-height:1.75;font-weight:600}
-.banner-total{display:block;font-size:17px;font-weight:900;margin-top:2px}
-.mvp-svg{width:108px;height:108px;flex:none;object-fit:contain}
+.mvp-banner{border-radius:24px;padding:18px;color:#451a03;background:linear-gradient(120deg,#fef9e7,#fde68a 38%,#fbbf24 72%,#f59e0b)}
+.mvp-top{display:flex;align-items:center;gap:16px}
+.mvp-photo{width:96px;height:96px;border-radius:50%;overflow:hidden;flex:none;border:3px solid #ffffffaa;background:#000;box-shadow:0 8px 22px #92400e55}
+.mvp-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.mvp-kicker{font-size:12px;font-weight:800;letter-spacing:2.5px;color:#92400e}
+.mvp-banner h2{margin:2px 0 8px;font-size:30px;font-weight:900;letter-spacing:-.5px;color:#451a03;line-height:1.05}
+.banner-pill{display:inline-block;background:#1c1005;color:#fde68a;font-size:12px;font-weight:800;letter-spacing:1px;border-radius:99px;padding:7px 14px}
+.mvp-banner .sub{color:#92400e;font-weight:600}
+.banner-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.banner-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff59;border-radius:13px;padding:10px 13px;font-size:13.5px;font-weight:600}
+.banner-chip b{font-weight:900;white-space:nowrap}
 body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{display:none}body.only-clock .top{justify-content:flex-end;margin-bottom:10px}
 @media(max-width:800px){.wrap{padding:14px}.grid{grid-template-columns:1fr}}
-@media(max-width:440px){.wrap{padding:12px}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.actions #shareBtn{display:none}.clock{display:none}.mvp-banner h2{font-size:22px}.mvp-svg{width:84px;height:84px}}
+@media(max-width:440px){.wrap{padding:12px}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.actions #shareBtn{display:none}.clock{display:none}.mvp-banner{padding:16px}.mvp-photo{width:82px;height:82px}.mvp-banner h2{font-size:26px}.banner-chip{font-size:12.5px;padding:9px 11px}}
 </style>
 </head>
 <body>
@@ -127,8 +132,11 @@ body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{displ
 
 <section id="tab-ranking" class="hidden">
 <div class="mvp-banner" style="margin-bottom:16px">
-<img class="mvp-svg" src="https://emanuelmoreh.github.io/volei-organizador/mvp.jpg" alt="MVP" style="mix-blend-mode:multiply">
-<div><h2 id="bannerTitle">⭐ MVP da noite</h2><div class="sub" id="bannerSub">A votação ainda não abriu.</div></div>
+<div class="mvp-top">
+<div class="mvp-photo"><img src="https://emanuelmoreh.github.io/volei-organizador/mvp.jpg" alt="MVP"></div>
+<div><div class="mvp-kicker">⭐ MVP DA NOITE</div><h2 id="bannerTitle">Aguardando votos</h2><span class="banner-pill hidden" id="bannerPill"></span><div class="sub" id="bannerSub">A votação ainda não abriu.</div></div>
+</div>
+<div class="banner-grid" id="bannerGrid"></div>
 </div>
 <div class="panel" style="margin-bottom:16px"><h2>⭐ MVP por votação</h2><div class="sub" id="mvpInfo">A votação ainda não foi programada.</div><div class="section admin-only"><button id="openMvpNow" class="secondary">🗳️ Abrir votação agora</button></div><div id="mvpArea" class="section"></div></div>
 <div class="panel"><div class="row between"><div><h2>🏆 Pódio</h2><div class="sub" id="podiumHint">Toca no nome pra ver os detalhes 📸</div></div><button class="ghost small admin-only" id="resetStats">Zerar</button></div>
@@ -206,26 +214,20 @@ function mvpAberto(){if(state.mvpManual)return true;let t=abreMvpEm();return t&&
 function fmtFalta(ms){let seg=Math.max(0,Math.floor(ms/1000)),h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return(h?h+'h ':'')+String(m).padStart(2,'0')+'min '+String(s).padStart(2,'0')+'s'}
 function atualizarCronometroMvp(){let el=$('mvpInfo');if(!el)return;let aberto=mvpAberto();if(aberto&&!mvpAbertoAntes){mvpAbertoAntes=true;render();return}if(!aberto)mvpAbertoAntes=false;if(state.mvpManual)el.innerHTML='🗳️ <b>Votação aberta pelo organizador!</b> Escolhe o MVP.';else if(!state.inicioSessao)el.textContent='O organizador ainda não começou a contagem. Ele pode abrir a votação na hora pelo botão.';else if(aberto)el.innerHTML='🗳️ <b>Votação aberta!</b> Um voto por celular, pode trocar.';else el.innerHTML='⏳ Faltam <b>'+fmtFalta(abreMvpEm()-Date.now())+'</b> pra abrir a votação.';let si=$('sessionInfo');if(si)si.textContent=state.inicioSessao?('Contagem começou. MVP abre em '+fmtFalta(abreMvpEm()-Date.now())+'.'):''}
 function renderBanner(){
-let titulo=$('bannerTitle'),sub=$('bannerSub');if(!titulo)return;
+let titulo=$('bannerTitle'),sub=$('bannerSub'),pill=$('bannerPill'),grid=$('bannerGrid');if(!titulo)return;
 let votos=Object.values(state.mvpVotes||{});
-if(!votos.length){titulo.textContent='⭐ MVP da noite';sub.textContent=mvpAberto()?'A votação tá aberta. Toca no nome e vota!':'A votação ainda não abriu.';return}
+pill.classList.add('hidden');grid.innerHTML='';sub.textContent='';
+if(!votos.length){titulo.textContent='Aguardando votos';sub.textContent=mvpAberto()?'A votação tá aberta. Toca no nome e vota!':'A votação ainda não abriu.';return}
 let contagem={};votos.forEach(id=>contagem[id]=(contagem[id]||0)+1);
 let maior=Math.max(...Object.values(contagem));
 let lideres=Object.keys(contagem).filter(id=>contagem[id]===maior).map(id=>player(id)).filter(Boolean);
-if(lideres.length>1){titulo.textContent='⭐ Empate pelo MVP da noite';sub.textContent=lideres.map(p=>p.name).join(' e ')+' com '+maior+' votos';return}
+if(lideres.length>1){titulo.textContent='Empate!';sub.textContent=lideres.map(p=>p.name).join(' e ')+' com '+maior+' votos';return}
 let p=lideres[0],s=statDe(p.id),erros=s.ataqueErro+s.passeErro+s.saqueErro+s.levErro;
-titulo.textContent='⭐ MVP da noite é '+(genero(p)==='F'?'a ':'o ')+p.name;
-sub.innerHTML='<span class="banner-total">'+fmtPts(pontosMvp(s))+' acumulados • '+maior+' votos</span>'+
-'<span class="banner-list">'+
-'🏐 Ataque: '+fmtPts(s.ataque*2)+' ('+s.ataque+')<br>'+
-'🧱 Block: '+fmtPts(s.block*3)+' ('+s.block+')<br>'+
-'⭐ Ace: '+fmtPts(s.ace*3)+' ('+s.ace+')<br>'+
-'🤲 Passe A: '+fmtPts(s.passeA*1.5)+' ('+s.passeA+')<br>'+
-'💪 Defesa: '+fmtPts(s.defesa*1.5)+' ('+s.defesa+')<br>'+
-'🎯 Levantamento: '+fmtPts(s.lev)+' ('+s.lev+')<br>'+
-'🏆 Vitórias: '+fmtPts(s.vitorias*2)+' ('+s.vitorias+')<br>'+
-'❌ Erros: −'+erros+' pts ('+erros+')'+
-'</span>';
+titulo.textContent='é '+(genero(p)==='F'?'a ':'o ')+p.name;
+pill.textContent=fmtPts(pontosMvp(s)).toUpperCase()+' ACUMULADOS • '+maior+(maior===1?' VOTO':' VOTOS');
+pill.classList.remove('hidden');
+let itens=[['🏐 Ataque',s.ataque*2,s.ataque],['🧱 Block',s.block*3,s.block],['⭐ Ace',s.ace*3,s.ace],['🤲 Passe A',s.passeA*1.5,s.passeA],['💪 Defesa',s.defesa*1.5,s.defesa],['🎯 Levant.',s.lev,s.lev],['🏆 Vitórias',s.vitorias*2,s.vitorias],['❌ Erros',-erros,erros]];
+grid.innerHTML=itens.map(i=>'<div class="banner-chip"><span>'+i[0]+'</span><b>'+(i[1]<0?'−'+Math.abs(i[1]):fmtPts(i[1]).replace(' pts',''))+' pts ('+i[2]+')</b></div>').join('');
 }
 function clock(){let partes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());let v={};partes.forEach(p=>v[p.type]=Number(p.value));let h=v.hour%24,m=v.minute,s=v.second;$('manausClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('fsClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');$('handH').style.transform='rotate('+(((h%12)+m/60)*30)+'deg)';$('handM').style.transform='rotate('+((m+s/60)*6)+'deg)';$('handS').style.transform='rotate('+(s*6)+'deg)';atualizarCronometroMvp()}
 function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)state.teamStats={};let chave=[...ids].sort().join(',');if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||'Time',members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].played++;if(venceu)state.teamStats[chave].wins++}
