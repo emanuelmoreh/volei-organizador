@@ -89,22 +89,24 @@ function playerRow(p,opts={}){let st=statusOf(p.id);let pos=state.queue.indexOf(
 function eventLink(){const u=new URL(location.href);u.searchParams.set('evento',EVENT_ID);u.hash='';return u.href}
 function updateShareQr(){const url=eventLink();$('shareUrl').textContent=url;if(location.protocol==='file:'){$('shareQr').classList.add('hidden');return}$('shareQr').classList.remove('hidden');const src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(url);if($('shareQr').src!==src)$('shareQr').src=src;$('qrStatus').textContent='QR Code pronto.'}
 function clock(){$('manausClock').textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}
-/* Ranking por TIME: a chave é a combinação exata dos jogadores.
-   Trocou um jogador = time novo. O nome é o de quem montou (1º escolhido). */
 function registrarTime(ids,venceu){
   if(!ids.length)return;
   if(!state.teamStats)state.teamStats={};
   let chave=[...ids].sort().join(',');
-  if(!state.teamStats[chave]){
-    state.teamStats[chave]={captain:player(ids[0])?.name||'Time',members:ids.map(id=>player(id)?.name||'?'),wins:0,played:0};
-  }
+  if(!state.teamStats[chave])state.teamStats[chave]={captain:player(ids[0])?.name||'Time',members:ids.map(id=>player(id)?.name||'?'),wins:0,played:0};
   state.teamStats[chave].played++;
   if(venceu)state.teamStats[chave].wins++;
 }
 function render(){document.body.classList.toggle('admin-mode',isAdmin);$('modeLabel').textContent=isAdmin?'Modo Organizador Ativo':'Acompanhamento ao vivo';$('adminBtn').textContent=isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';$('adminStatus').textContent=isAdmin?'Você pode editar placar, fila e times.':'Você está como espectador.';$('eventSubtitle').textContent=state.eventName;$('countPlayers').textContent=state.players.length;$('countCourt').textContent=state.teams.A.length+state.teams.B.length;$('countQueue').textContent=state.queue.length;$('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=state.winLimit||0;$('eventId').value=EVENT_ID;updateShareQr();
 $('allPlayers').innerHTML=state.players.length?state.players.map(p=>playerRow(p)).join(''):'<div class="empty">Nenhum convidado.</div>';$('playerSummary').textContent=state.players.length+' pessoas';$('queueList').innerHTML=state.queue.map(player).filter(Boolean).map(p=>playerRow(p,{actions:false})).join('')||'<div class="empty">Fila vazia.</div>';$('nextQueue').innerHTML=state.queue.slice(0,4).map(player).filter(Boolean).map(p=>`<div class="player"><div class="avatar">${esc(initials(p.name))}</div><div class="grow"><b>${esc(p.name)}</b><div class="meta">Próximo da fila</div></div></div>`).join('')||'<div class="empty">Ninguém aguardando.</div>';
 for(let t of['A','B'])$('court'+t).innerHTML=state.teams[t].map(player).filter(Boolean).map(p=>`<div class="player"><span class="pname">${esc(p.name)}</span>${isAdmin?`<button class="ghost small" data-subout="${p.id}">⇄</button>`:''}</div>`).join('')||'<div class="empty">Nenhum jogador</div>';
-$('scoreA').textContent=state.score.A;$('scoreB').textContent=state.score.B;$('matchLabel').textContent=state.matchNo?'Partida #'+state.matchNo:'Nenhuma partida iniciada';$('liveStatus').textContent=(state.teams.A.length&&state.teams.B.length)?'Em andamento':'Aguardando';$('callNext').disabled=!isAdmin||!state.queue.length;
+$('scoreA').textContent=state.score.A;$('scoreB').textContent=state.score.B;
+let aviso='';
+if(state.winLimit>0&&state.streak>0){
+  for(let t of['A','B']){if([...state.teams[t]].sort().join(',')===state.streakKey)aviso=' • 🔥 Time '+t+': '+state.streak+' vitória seguida, se ganhar a próxima sai'}
+}
+$('matchLabel').textContent=(state.matchNo?'Partida #'+state.matchNo:'Nenhuma partida iniciada')+aviso;
+$('liveStatus').textContent=(state.teams.A.length&&state.teams.B.length)?'Em andamento':'Aguardando';$('callNext').disabled=!isAdmin||!state.queue.length;
 let times=Object.values(state.teamStats||{}).sort((a,b)=>b.wins-a.wins||a.played-b.played);
 $('rankingList').innerHTML=times.map((t,i)=>`<div class="player rank-team"><div class="rank-pos">${i===0?'🏆':(i+1)+'º'}</div><div class="grow"><b>Time de ${esc(t.captain)}</b><div class="rank-members">${t.members.map(esc).join(' • ')}</div><div class="meta">${t.played} partida${t.played!==1?'s':''} • ${t.played-t.wins} derrota${t.played-t.wins!==1?'s':''}</div></div><span class="pill green">${t.wins} vitória${t.wins!==1?'s':''}</span></div>`).join('')||'<div class="empty">O ranking aparece depois da primeira partida encerrada.</div>'}
 function openModal(h){$('modalRoot').innerHTML=`<div class="modalback" id="modalBack"><div class="modal">${h}</div></div>`;$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()}}
@@ -128,8 +130,17 @@ if(state.rotation==='loser'&&w){
   state.streak=(state.streakKey===chave)?(state.streak||0)+1:1;
   state.streakKey=chave;
   let sair=[loser];
-  if(state.winLimit>0&&state.streak>=state.winLimit){sair.push(w);msg='Time '+w+' ganhou '+state.winLimit+' seguidas e sai também.';state.streak=0;state.streakKey=''}
-  else msg='Time '+w+' venceu ('+state.streak+'ª seguida). Perdedor pro final da fila.';
+  if(state.winLimit>0&&state.streak>=state.winLimit){
+    let capitao=player(state.teams[w][0])?.name||('Time '+w);
+    if(confirm('🏆 O time de '+capitao+' ganhou '+state.winLimit+' seguidas.\n\nColocar os dois times no final da fila?\n\nOK = os dois saem\nCancelar = o vencedor fica em quadra')){
+      sair.push(w);msg='Os dois times foram pro final da fila.';
+    }else{
+      msg='Time de '+capitao+' fica em quadra. Contagem zerada.';
+    }
+    state.streak=0;state.streakKey='';
+  }else{
+    msg='Time '+w+' venceu ('+state.streak+'ª seguida). Perdedor pro final da fila.';
+  }
   sair.forEach(t=>{state.teams[t].forEach(id=>{if(!state.queue.includes(id))state.queue.push(id)});state.teams[t]=[]});
 }else{
   state.streak=0;state.streakKey='';
