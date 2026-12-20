@@ -22,6 +22,13 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .champ-up .meta{color:#7e22ce;font-weight:700}
 .champ-badge{background:#9333ea;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:4px 9px;white-space:nowrap}
 .queue-divider{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:12px 0 2px}
+.admin-mode [data-drag-id]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.drag-source{opacity:.3}
+.drag-clone{position:fixed;z-index:50;pointer-events:none;margin:0;box-shadow:0 18px 40px #0006;transform:scale(1.04) rotate(-1deg);background:var(--panel);color:var(--ink)}
+.drop-swap{outline:3px solid #22c55e;outline-offset:2px}
+.drop-before{box-shadow:0 -4px 0 0 #22c55e}
+.drop-after{box-shadow:0 4px 0 0 #22c55e}
+body.dragging{overflow:hidden}
 #tab-live .panel:first-child{background:linear-gradient(145deg,#0b1220,#172554 55%,#1d4ed8);border:0;border-radius:24px;padding:22px 18px;color:#fff;box-shadow:0 18px 45px #1d4ed855}
 #tab-live .panel:first-child h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#bfdbfe;margin:0}#tab-live .panel:first-child .sub{color:#dbeafe}
 #liveStatus{background:#dc2626;color:#fff;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:7px 12px;animation:pulsar 1.4s infinite}@keyframes pulsar{50%{opacity:.55}}
@@ -64,7 +71,7 @@ body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{displ
 <div class="section admin-only"><button class="ghost" id="setupTeams" style="width:100%">＋ Montar / ajustar times manualmente</button></div></div>
 </div>
 
-<div class="panel section admin-only block"><div class="row between"><div><h2>Lista de convidados</h2><div class="sub">Importe nomes ou cadastre.</div></div><button id="importBtn" class="small">Colar lista</button></div>
+<div class="panel section admin-only block"><div class="row between"><div><h2>Lista de convidados</h2><div class="sub">Importe nomes ou cadastre. Segure um nome por 0,5s pra arrastar.</div></div><button id="importBtn" class="small">Colar lista</button></div>
 <div class="section inline"><input id="newName" placeholder="Nome do jogador"><button id="addPlayer">Adicionar</button></div>
 <div class="section row between"><span class="sub" id="playerSummary"></span><button class="ghost small" id="sortPlayers">Ordenar A–Z</button></div>
 <div id="allPlayers" class="player-list section"></div></div>
@@ -109,7 +116,7 @@ let meta=capitao?'⭐ Monta o time • 🏆 Time de '+state.nextTeam.captainName
   :champ?'🏆 Time de '+state.nextTeam.captainName+' • próximo a entrar'
   :pos===0?'⭐ Próximo a montar o time'
   :pos>0?(pos+1)+'º da fila':st;
-return`<div class="player ${champ?'champ-up':pos===0?'next-up':''}"><div class="avatar">${esc(initials(p.name))}</div><div class="grow"><div class="pname">${esc(p.name)}</div><div class="meta">${esc(meta)}</div></div>${capitao?'<span class="champ-badge">⭐ MONTA</span>':champ?'<span class="champ-badge">🏆 TIME</span>':pos===0?'<span class="next-badge">PRÓXIMO</span>':`<span class="pill ${st==='Em quadra'?'green':st==='Na fila'?'amber':'gray'}">${st}</span>`}<button class="ghost small" data-edit="${p.id}">✎</button><button class="ghost small" data-move="${p.id}">↔</button><button class="danger small" data-remove="${p.id}">×</button></div>`}
+return`<div class="player ${champ?'champ-up':pos===0?'next-up':''}" data-drag-id="${p.id}"><div class="avatar">${esc(initials(p.name))}</div><div class="grow"><div class="pname">${esc(p.name)}</div><div class="meta">${esc(meta)}</div></div>${capitao?'<span class="champ-badge">⭐ MONTA</span>':champ?'<span class="champ-badge">🏆 TIME</span>':pos===0?'<span class="next-badge">PRÓXIMO</span>':`<span class="pill ${st==='Em quadra'?'green':st==='Na fila'?'amber':'gray'}">${st}</span>`}<button class="ghost small" data-edit="${p.id}">✎</button><button class="ghost small" data-move="${p.id}">↔</button><button class="danger small" data-remove="${p.id}">×</button></div>`}
 function eventLink(){const u=new URL(location.href);u.searchParams.set('evento',EVENT_ID);u.hash='';return u.href}
 function updateShareQr(){const url=eventLink();$('shareUrl').textContent=url;if(location.protocol==='file:'){$('shareQr').classList.add('hidden');return}$('shareQr').classList.remove('hidden');const src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(url);if($('shareQr').src!==src)$('shareQr').src=src;$('qrStatus').textContent='QR Code pronto.'}
 function clock(){$('manausClock').textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}
@@ -121,7 +128,7 @@ function registrarTime(ids,venceu){
   state.teamStats[chave].played++;
   if(venceu)state.teamStats[chave].wins++;
 }
-function render(){document.body.classList.toggle('admin-mode',isAdmin);$('modeLabel').textContent=isAdmin?'Modo Organizador Ativo':'Acompanhamento ao vivo';$('adminBtn').textContent=isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';$('adminStatus').textContent=isAdmin?'Você pode editar placar, fila e times.':'Você está como espectador.';$('eventSubtitle').textContent=state.eventName;$('countPlayers').textContent=state.players.length;$('countCourt').textContent=state.teams.A.length+state.teams.B.length;$('countQueue').textContent=state.queue.length;$('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('eventId').value=EVENT_ID;updateShareQr();
+function render(){document.body.classList.toggle('admin-mode',isAdmin);$('modeLabel').textContent=isAdmin?'Modo Organizador Ativo':'Acompanhamento ao vivo';$('adminBtn').textContent=isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';$('adminStatus').textContent=isAdmin?'Você pode editar placar, fila e times. Segure um nome por 0,5s pra arrastar.':'Você está como espectador.';$('eventSubtitle').textContent=state.eventName;$('countPlayers').textContent=state.players.length;$('countCourt').textContent=state.teams.A.length+state.teams.B.length;$('countQueue').textContent=state.queue.length;$('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('eventId').value=EVENT_ID;updateShareQr();
 $('allPlayers').innerHTML=state.players.length?state.players.map(playerRow).join(''):'<div class="empty">Nenhum convidado.</div>';$('playerSummary').textContent=state.players.length+' pessoas';
 let fila=state.queue.map(id=>player(id)).filter(Boolean);
 if(!fila.length){$('nextQueue').innerHTML='<div class="empty">Ninguém aguardando.</div>';$('queueHint').textContent='Todo mundo que está esperando, na ordem'}
@@ -130,7 +137,7 @@ else{
   if(state.nextTeam){
     $('queueHint').innerHTML='🏆 <b>Time de '+esc(state.nextTeam.captainName)+'</b> ganhou 2, saiu pra marcar e é o próximo a entrar';
     html+='<div class="queue-divider">🏆 Próximo time a entrar</div>';
-  }else $('queueHint').textContent='Só o primeiro monta o time. O resto é a ordem da fila.';
+  }else $('queueHint').textContent='Só o primeiro monta o time. Segure um nome por 0,5s pra mudar de posição.';
   fila.forEach((p,i)=>{
     let champ=isChamp(p.id);
     let capitao=champ&&state.nextTeam.captainId===p.id;
@@ -143,11 +150,11 @@ else{
     let selo=capitao?'<span class="champ-badge">⭐ MONTA</span>'
       :champ?'<span class="champ-badge">🏆 TIME</span>'
       :i===0?'<span class="next-badge">PRÓXIMO</span>':'';
-    html+=`<div class="player ${champ?'champ-up':i===0?'next-up':''}"><div class="avatar">${esc(initials(p.name))}</div><div class="grow"><b>${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div>${selo}</div>`;
+    html+=`<div class="player ${champ?'champ-up':i===0?'next-up':''}" data-drag-id="${p.id}"><div class="avatar">${esc(initials(p.name))}</div><div class="grow"><b>${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div>${selo}</div>`;
   });
   $('nextQueue').innerHTML=html;
 }
-for(let t of['A','B'])$('court'+t).innerHTML=state.teams[t].map(player).filter(Boolean).map(p=>`<div class="player"><span class="pname">${esc(p.name)}</span>${isAdmin?`<button class="ghost small" data-subout="${p.id}">⇄</button>`:''}</div>`).join('')||'<div class="empty">Nenhum jogador</div>';
+for(let t of['A','B'])$('court'+t).innerHTML=state.teams[t].map(player).filter(Boolean).map(p=>`<div class="player" data-drag-id="${p.id}"><span class="pname grow">${esc(p.name)}</span>${isAdmin?`<button class="ghost small" data-subout="${p.id}">⇄</button>`:''}</div>`).join('')||'<div class="empty">Nenhum jogador</div>';
 $('scoreA').textContent=state.score.A;$('scoreB').textContent=state.score.B;
 let aviso='';
 if(state.winLimit===2&&state.streak===1){for(let t of['A','B']){if([...state.teams[t]].sort().join(',')===state.streakKey)aviso=' • 🔥 Time '+t+' ganhou 1, se ganhar a próxima sai pra marcar'}}
@@ -161,6 +168,94 @@ let times=Object.values(state.teamStats||{}).sort((a,b)=>b.wins-a.wins||a.played
 $('rankingList').innerHTML=times.map((t,i)=>`<div class="player rank-team"><div class="rank-pos">${i===0?'🏆':(i+1)+'º'}</div><div class="grow"><b>Time de ${esc(t.captain)}</b><div class="rank-members">${t.members.map(esc).join(' • ')}</div><div class="meta">${t.played} partida${t.played!==1?'s':''} • ${t.played-t.wins} derrota${t.played-t.wins!==1?'s':''}</div></div><span class="pill green">${t.wins} vitória${t.wins!==1?'s':''}</span></div>`).join('')||'<div class="empty">O ranking aparece depois da primeira partida encerrada.</div>'}
 function openModal(h){$('modalRoot').innerHTML=`<div class="modalback" id="modalBack"><div class="modal">${h}</div></div>`;$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()}}
 function closeModal(){$('modalRoot').innerHTML=''}
+
+/* ARRASTAR SEGURANDO 0,5s */
+function localDe(id){
+  let i=state.queue.indexOf(id); if(i>=0)return{lista:state.queue,i,tipo:'fila'};
+  i=state.teams.A.indexOf(id); if(i>=0)return{lista:state.teams.A,i,tipo:'A'};
+  i=state.teams.B.indexOf(id); if(i>=0)return{lista:state.teams.B,i,tipo:'B'};
+  return null;
+}
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  if(!isAdmin||drag)return;
+  if(e.target.closest('button,input,textarea,select,a'))return;
+  let el=e.target.closest('[data-drag-id]');
+  if(!el||el.closest('.modal'))return;
+  let id=el.dataset.dragId;
+  if(!localDe(id))return;
+  drag={id,el,x0:e.clientX,y0:e.clientY,ativo:false,clone:null,alvo:null,depois:false,pointerId:e.pointerId};
+  drag.timer=setTimeout(()=>{
+    if(!drag)return;
+    drag.ativo=true;
+    navigator.vibrate?.(40);
+    let r=el.getBoundingClientRect();
+    let c=el.cloneNode(true);
+    c.className=el.className+' drag-clone';
+    c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';
+    c.querySelectorAll('button').forEach(b=>b.remove());
+    document.body.appendChild(c);
+    drag.clone=c;drag.dx=drag.x0-r.left;drag.dy=drag.y0-r.top;
+    el.classList.add('drag-source');
+    document.body.classList.add('dragging');
+  },500);
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.pointerId)return;
+  if(!drag.ativo){
+    if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>12){clearTimeout(drag.timer);drag=null}
+    return;
+  }
+  e.preventDefault();
+  drag.clone.style.left=(e.clientX-drag.dx)+'px';
+  drag.clone.style.top=(e.clientY-drag.dy)+'px';
+  if(e.clientY<90)window.scrollBy(0,-12);
+  else if(e.clientY>innerHeight-110)window.scrollBy(0,12);
+  document.querySelectorAll('.drop-swap,.drop-before,.drop-after').forEach(x=>x.classList.remove('drop-swap','drop-before','drop-after'));
+  drag.alvo=null;
+  let sob=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drag-id]');
+  if(!sob||sob.dataset.dragId===drag.id)return;
+  let alvoId=sob.dataset.dragId;
+  let de=localDe(drag.id),para=localDe(alvoId);
+  if(!de||!para)return;
+  drag.alvo=alvoId;
+  if(de.tipo==='fila'&&para.tipo==='fila'){
+    let r=sob.getBoundingClientRect();
+    drag.depois=e.clientY>r.top+r.height/2;
+    sob.classList.add(drag.depois?'drop-after':'drop-before');
+  }else{
+    drag.depois=false;
+    sob.classList.add('drop-swap');
+  }
+},{passive:false});
+function fimDrag(e){
+  if(!drag||e.pointerId!==drag.pointerId)return;
+  clearTimeout(drag.timer);
+  let d=drag;drag=null;
+  if(!d.ativo)return;
+  d.clone?.remove();
+  document.body.classList.remove('dragging');
+  document.querySelectorAll('.drop-swap,.drop-before,.drop-after,.drag-source').forEach(x=>x.classList.remove('drop-swap','drop-before','drop-after','drag-source'));
+  if(!d.alvo||d.alvo===d.id){render();return}
+  let de=localDe(d.id),para=localDe(d.alvo);
+  if(!de||!para){render();return}
+  if(de.tipo==='fila'&&para.tipo==='fila'){
+    state.queue.splice(de.i,1);
+    let destino=state.queue.indexOf(d.alvo)+(d.depois?1:0);
+    state.queue.splice(destino,0,d.id);
+    save();
+    toast(destino===0?('⭐ '+player(d.id)?.name+' agora é o próximo da fila'):(player(d.id)?.name+' foi pra '+(destino+1)+'ª posição da fila'));
+  }else{
+    de.lista[de.i]=d.alvo;
+    para.lista[para.i]=d.id;
+    save();
+    toast(player(d.id)?.name+' trocou de lugar com '+player(d.alvo)?.name);
+  }
+}
+document.addEventListener('pointerup',fimDrag);
+document.addEventListener('pointercancel',fimDrag);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-id]'))e.preventDefault()});
+
 function teamSetup(captainId=null){
   if(!canEdit())return;
   let size=Number(state.teamSize);
