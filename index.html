@@ -29,7 +29,6 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .admin-mode [data-drag-id]{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 .drag-clone{position:fixed;z-index:50;pointer-events:none;margin:0;box-shadow:0 18px 40px #0006;transform:scale(1.03);background:var(--panel);color:var(--ink);will-change:left,top}
 .drop-swap{outline:3px solid #9333ea;outline-offset:2px}
-/* arrastar fluido: os nomes deslizam, o espaço abre de verdade */
 #unifiedList.arrastando .player{transition:transform .18s ease;will-change:transform}
 #unifiedList.arrastando .drag-source{opacity:0}
 @keyframes encaixou{0%{background:#22c55e;border-color:#16a34a;color:#fff;box-shadow:0 8px 24px #22c55e66}55%{background:#86efac;border-color:#22c55e;color:#14532d}100%{background:transparent;box-shadow:none}}
@@ -74,7 +73,6 @@ body.dragging{overflow:hidden}
 @keyframes brilha{0%,100%{transform:scale(1) rotate(-6deg);filter:drop-shadow(0 0 2px #f59e0b)}50%{transform:scale(1.25) rotate(6deg);filter:drop-shadow(0 0 14px #fbbf24)}}
 .star.gold{animation:brilha 1.2s ease-in-out infinite;display:inline-block}.star.silver{filter:drop-shadow(0 0 6px #94a3b8)}.star.bronze{filter:drop-shadow(0 0 6px #c2703d)}
 .vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vote-btn{background:var(--panel);color:var(--ink);border:2px solid var(--line);padding:13px 10px;text-align:left}.vote-btn.meu{border-color:#f59e0b;background:#fffbeb;color:#78350f}
-/* tela de detalhe do jogador */
 .detail{border-radius:20px;padding:22px;color:#fff;text-align:center;position:relative;overflow:hidden}
 .detail.gold{background:linear-gradient(160deg,#fde68a,#f59e0b 45%,#b45309)}
 .detail.silver{background:linear-gradient(160deg,#f1f5f9,#94a3b8 45%,#475569)}
@@ -92,9 +90,20 @@ body.dragging{overflow:hidden}
 .detail-teams h3{margin:0 0 8px;font-size:14px;letter-spacing:1px;text-transform:uppercase}
 .detail-teams .linha{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff2b;font-size:14px}
 .detail-teams .linha:last-child{border-bottom:0}
+/* bloco dourado do MVP */
+.mvp-banner{border-radius:20px;padding:18px;color:#451a03;background:linear-gradient(135deg,#fef3c7,#fbbf24 45%,#d97706);box-shadow:0 14px 34px #f59e0b55;display:flex;align-items:center;gap:14px;overflow:hidden}
+.mvp-banner h2{margin:0;font-size:27px;font-weight:900;letter-spacing:.5px;color:#451a03;text-shadow:0 2px 0 #ffffff66}
+.mvp-banner .sub{color:#78350f;font-weight:700}
+.mvp-svg{width:104px;height:104px;flex:none}
+@keyframes pula{0%,100%{transform:translateY(8px)}45%{transform:translateY(-10px)}60%{transform:translateY(-12px)}}
+@keyframes bate{0%,35%{transform:rotate(-55deg)}55%{transform:rotate(38deg)}100%{transform:rotate(-55deg)}}
+@keyframes bola{0%,45%{transform:translate(0,0);opacity:1}70%{transform:translate(34px,30px);opacity:1}85%,100%{transform:translate(44px,44px);opacity:0}}
+.atacante{animation:pula 1.6s ease-in-out infinite;transform-origin:50px 70px}
+.braco{animation:bate 1.6s ease-in-out infinite;transform-origin:52px 38px}
+.bola{animation:bola 1.6s ease-in-out infinite}
 body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{display:none}body.only-clock .top{justify-content:flex-end;margin-bottom:10px}
 @media(max-width:800px){.wrap{padding:14px}.grid{grid-template-columns:1fr}}
-@media(max-width:440px){.wrap{padding:12px}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.actions #shareBtn{display:none}.clock{display:none}}
+@media(max-width:440px){.wrap{padding:12px}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.actions #shareBtn{display:none}.clock{display:none}.mvp-banner h2{font-size:22px}.mvp-svg{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -125,7 +134,19 @@ body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{displ
 </div>
 </section>
 <section id="tab-ranking" class="hidden">
-<div class="panel" style="margin-bottom:16px"><h2>⭐ MVP por votação</h2><div class="sub" id="mvpInfo">A votação ainda não foi programada.</div><div id="mvpArea" class="section"></div></div>
+<div class="mvp-banner" style="margin-bottom:16px">
+<svg class="mvp-svg" viewBox="0 0 110 110">
+<g class="atacante" stroke="#451a03" stroke-width="7" stroke-linecap="round" fill="none">
+<circle cx="50" cy="26" r="8" fill="#451a03" stroke="none"/>
+<path d="M50 34 L46 58"/><path d="M46 58 L34 76 L28 92"/><path d="M46 58 L58 72 L70 78"/><path d="M49 40 L36 52"/>
+<g class="braco"><path d="M49 40 L66 28"/></g>
+</g>
+<g class="bola"><circle cx="74" cy="22" r="9" fill="#fff7ed" stroke="#451a03" stroke-width="3"/><path d="M66 17 Q74 22 82 17 M69 29 Q74 22 79 29" stroke="#d97706" stroke-width="2" fill="none"/></g>
+<path d="M8 100 L102 100" stroke="#451a03" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+</svg>
+<div><h2 id="bannerTitle">Quem será o MVP? ⭐</h2><div class="sub" id="bannerSub">A votação decide. Toca no nome e vota!</div></div>
+</div>
+<div class="panel" style="margin-bottom:16px"><h2>⭐ MVP por votação</h2><div class="sub" id="mvpInfo">A votação ainda não foi programada.</div><div class="section admin-only"><button id="openMvpNow" class="secondary">🗳️ Abrir votação agora</button></div><div id="mvpArea" class="section"></div></div>
 <div class="panel"><div class="row between"><div><h2>🏆 Pódio</h2><div class="sub">Toca no nome pra ver os detalhes 📸</div></div><button class="ghost small admin-only" id="resetStats">Zerar</button></div>
 <div class="cat-bar section" id="catBar"></div><div class="cat-bar section" id="genBar"></div>
 <div id="podiumArea"></div><div id="rankingList" class="player-list section"></div></div>
@@ -150,7 +171,7 @@ body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{displ
 const firebaseConfig={apiKey:"AIzaSyALcfwCtcZtnHioCU-rHgMJg_OahyRKx8U",authDomain:"volei-organizador.firebaseapp.com",projectId:"volei-organizador",storageBucket:"volei-organizador.firebasestorage.app",messagingSenderId:"101927973409",appId:"1:101927973409:web:26392d270a62ff7539e960"};
 const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-volei';
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
-const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},stats:{},statLog:[],mvpVotes:{},duracao:3,inicioSessao:0,matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
+const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},stats:{},statLog:[],mvpVotes:{},duracao:3,inicioSessao:0,mvpManual:false,matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
 let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvp',rankGen='M',mvpAbertoAntes=false;
 const CATS=[['mvp','⭐ MVP'],['ataque','🏐 Ataque'],['passe','🤲 Passe'],['defesa','🛡️ Defesa'],['block','🧱 Block'],['ace','🎯 Ace']];
 const STAT_CATS=[['ataque','🏐'],['passe','🤲'],['defesa','🛡️'],['block','🧱'],['ace','🎯']];
@@ -180,9 +201,21 @@ function botoes(p){return isAdmin?'<button class="ghost small" data-genero="'+p.
 function eventLink(){const u=new URL(location.href);u.searchParams.set('evento',EVENT_ID);u.hash='';return u.href}
 function updateShareQr(){const url=eventLink();$('shareUrl').textContent=url;if(location.protocol==='file:'){$('shareQr').classList.add('hidden');return}$('shareQr').classList.remove('hidden');const src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(url);if($('shareQr').src!==src)$('shareQr').src=src;$('qrStatus').textContent='QR Code pronto.'}
 function abreMvpEm(){if(!state.inicioSessao)return 0;return state.inicioSessao+(Number(state.duracao)===4?2.5:2)*3600000}
-function mvpAberto(){let t=abreMvpEm();return t&&Date.now()>=t}
+function mvpAberto(){if(state.mvpManual)return true;let t=abreMvpEm();return t&&Date.now()>=t}
 function fmtFalta(ms){let seg=Math.max(0,Math.floor(ms/1000)),h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return(h?h+'h ':'')+String(m).padStart(2,'0')+'min '+String(s).padStart(2,'0')+'s'}
-function atualizarCronometroMvp(){let el=$('mvpInfo');if(!el)return;let aberto=mvpAberto();if(aberto&&!mvpAbertoAntes){mvpAbertoAntes=true;render();return}if(!aberto)mvpAbertoAntes=false;if(!state.inicioSessao)el.textContent='O organizador ainda não começou a contagem do tempo de vôlei.';else if(aberto)el.innerHTML='🗳️ <b>Votação aberta!</b> Escolhe o MVP. Um voto por celular, pode trocar.';else el.innerHTML='⏳ Faltam <b>'+fmtFalta(abreMvpEm()-Date.now())+'</b> pra abrir a votação do MVP.';let si=$('sessionInfo');if(si)si.textContent=state.inicioSessao?('Contagem começou. MVP abre em '+fmtFalta(abreMvpEm()-Date.now())+'.'):''}
+function atualizarCronometroMvp(){let el=$('mvpInfo');if(!el)return;let aberto=mvpAberto();if(aberto&&!mvpAbertoAntes){mvpAbertoAntes=true;render();return}if(!aberto)mvpAbertoAntes=false;if(state.mvpManual)el.innerHTML='🗳️ <b>Votação aberta pelo organizador!</b> Escolhe o MVP.';else if(!state.inicioSessao)el.textContent='O organizador ainda não começou a contagem. Ele pode abrir a votação na hora pelo botão.';else if(aberto)el.innerHTML='🗳️ <b>Votação aberta!</b> Escolhe o MVP. Um voto por celular, pode trocar.';else el.innerHTML='⏳ Faltam <b>'+fmtFalta(abreMvpEm()-Date.now())+'</b> pra abrir a votação do MVP.';let si=$('sessionInfo');if(si)si.textContent=state.inicioSessao?('Contagem começou. MVP abre em '+fmtFalta(abreMvpEm()-Date.now())+'.'):''}
+function renderBanner(){
+let titulo=$('bannerTitle'),sub=$('bannerSub');if(!titulo)return;
+let votos=Object.values(state.mvpVotes||{});
+if(!votos.length){titulo.textContent='Quem será o MVP? ⭐';sub.textContent=mvpAberto()?'A votação tá aberta. Toca no nome e vota!':'A votação decide. Fica de olho no cronômetro!';return}
+let contagem={};votos.forEach(id=>contagem[id]=(contagem[id]||0)+1);
+let maior=Math.max(...Object.values(contagem));
+let lideres=Object.keys(contagem).filter(id=>contagem[id]===maior).map(id=>player(id)).filter(Boolean);
+if(lideres.length>1){titulo.textContent='Empate pelo MVP! ⭐';sub.textContent=lideres.map(p=>p.name).join(' e ')+' com '+maior+' votos';return}
+let p=lideres[0],s=statDe(p.id);
+titulo.textContent='⭐ MVP: '+p.name;
+sub.textContent=maior+' votos • 🏐 '+s.ataque+' ataques • 🤲 '+s.passe+' passes • 🛡️ '+s.defesa+' defesas • 🧱 '+s.block+' blocks • 🎯 '+s.ace+' aces';
+}
 function clock(){let partes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());let v={};partes.forEach(p=>v[p.type]=Number(p.value));let h=v.hour%24,m=v.minute,s=v.second;$('manausClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('fsClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');$('handH').style.transform='rotate('+(((h%12)+m/60)*30)+'deg)';$('handM').style.transform='rotate('+((m+s/60)*6)+'deg)';$('handS').style.transform='rotate('+(s*6)+'deg)';atualizarCronometroMvp()}
 function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)state.teamStats={};let chave=[...ids].sort().join(',');if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||'Time',members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].played++;if(venceu)state.teamStats[chave].wins++}
 function renderFs(){let esq=fsTrocado?'B':'A',dir=fsTrocado?'A':'B';$('fsLeft').className='fs-half '+(esq==='A'?'azul':'vermelho');$('fsRight').className='fs-half '+(dir==='A'?'azul':'vermelho');$('fsLeftName').textContent=nomeTime(esq);$('fsRightName').textContent=nomeTime(dir);$('fsLeftScore').textContent=state.score[esq];$('fsRightScore').textContent=state.score[dir]}
@@ -198,14 +231,12 @@ let ordem=[lista[1],lista[0],lista[2]],classes=['p2','p1','p3'],cores=['silver',
 $('podiumArea').innerHTML='<div style="text-align:center;font-weight:900;font-size:18px;margin-top:18px">'+esc(catNome)+' '+(rankGen==='M'?'♂ Masculino':'♀ Feminino')+'</div><div class="podium">'+ordem.map((x,i)=>x?'<div class="pod '+classes[i]+'" data-detail="'+x.p.id+'"><div class="star '+cores[i]+'">⭐</div><div class="who">'+esc(x.p.name)+'</div><div class="qty">'+x.v+' '+unidade+'</div><div class="base">'+pos[i]+'</div></div>':'<div class="pod"></div>').join('')+'</div>';
 $('rankingList').innerHTML=lista.slice(3).map((x,i)=>'<div class="player" data-detail="'+x.p.id+'" style="cursor:pointer"><b style="min-width:34px">'+(i+4)+'º</b><div class="grow"><b>'+esc(x.p.name)+'</b></div><span class="pill">'+x.v+' '+unidade+'</span></div>').join('');
 }
-/* tela grande do jogador, cor da posição dele na categoria aberta */
 function abrirDetalhe(id){
 let p=player(id);if(!p)return;
 let lista=listaRanking(),idx=lista.findIndex(x=>x.p.id===id);
 let pos=idx>=0?idx+1:null;
 let cor=pos===1?'gold':pos===2?'silver':pos===3?'bronze':'normal';
 let catNome=CATS.find(c=>c[0]===rankCat)[1];
-let s=statDe(id);
 let celulas=CATS.map(c=>{
 let v=valorCat(p,c[0]);
 let total=state.players.filter(x=>genero(x)===genero(p)).reduce((acc,x)=>acc+valorCat(x,c[0]),0);
@@ -231,14 +262,13 @@ openModal('<div class="detail '+cor+'"><div class="big-star '+(cor==='gold'?'sta
 '</div><div class="section"><button class="ghost" id="closeDetail" style="width:100%">Fechar</button></div>');
 $('closeDetail').onclick=closeModal;
 }
-function renderMvp(){atualizarCronometroMvp();if(!mvpAberto()){$('mvpArea').innerHTML='';return}let meu=state.mvpVotes?state.mvpVotes[deviceId]:null;$('mvpArea').innerHTML='<div class="vote-grid">'+state.players.map(p=>'<button class="vote-btn '+(meu===p.id?'meu':'')+'" data-vote="'+p.id+'">'+(meu===p.id?'⭐ ':'')+'<b>'+esc(p.name)+'</b><div class="meta">'+votosDe(p.id)+' votos</div></button>').join('')+'</div>'}
-  function render(){
+function render(){
 document.body.classList.toggle('admin-mode',isAdmin);
 $('adminBtn').textContent=isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';
 $('adminStatus').textContent=isAdmin?'Você pode editar placar, lista, times e estatísticas.':'Você está como espectador.';
 $('countPlayers').textContent=state.players.length;$('countCourt').textContent=state.teams.A.length+state.teams.B.length;$('countQueue').textContent=state.queue.length;
 $('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('duracao').value=Number(state.duracao)===4?4:3;$('eventId').value=EVENT_ID;
-updateShareQr();renderFs();renderPodium();renderMvp();
+updateShareQr();renderFs();renderPodium();renderMvp();renderBanner();
 let fila=state.queue.map(id=>player(id)).filter(Boolean);
 let emQuadraA=state.teams.A.map(player).filter(Boolean),emQuadraB=state.teams.B.map(player).filter(Boolean);
 let descansando=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
@@ -283,9 +313,6 @@ $('fsRightMinus').onclick=e=>{e.stopPropagation();fsPonto('dir',-1)};
 function localDe(id){let i=state.queue.indexOf(id);if(i>=0)return{lista:state.queue,i:i,tipo:'fila'};i=state.teams.A.indexOf(id);if(i>=0)return{lista:state.teams.A,i:i,tipo:'A'};i=state.teams.B.indexOf(id);if(i>=0)return{lista:state.teams.B,i:i,tipo:'B'};return null}
 function trocarComRoxo(idA,idB){let roxoId=isChamp(idA)?idA:idB,foraId=roxoId===idA?idB:idA,nt=state.nextTeam;if(!nt.trocas)nt.trocas={};if(!nt.originais||!nt.originais.length)nt.originais=originais();let dono=trocouCom(roxoId)||(player(roxoId)||{}).name||'?';nt.members=nt.members.map(id=>id===roxoId?foraId:id);if(ehOriginal(foraId))delete nt.trocas[foraId];else nt.trocas[foraId]=dono;delete nt.trocas[roxoId];if(nt.captainId===roxoId)nt.captainId=foraId;return{roxoId:roxoId,foraId:foraId}}
 function destacar(id){destaqueId=id;setTimeout(()=>{if(destaqueId===id)destaqueId=null},1150)}
-/* ===== ARRASTAR FLUIDO =====
-   O nome original some e vira o espaço. Os outros deslizam com
-   transform, então nada trava e nenhum bloco aparece. */
 let drag=null;
 function limparArrasto(){
 document.querySelectorAll('#unifiedList .player').forEach(el=>{el.style.transform='';el.classList.remove('drag-source','drop-swap')});
@@ -328,7 +355,6 @@ drag.clone.style.top=(e.clientY-drag.dy)+'px';
 if(e.clientY<90)window.scrollBy(0,-12);else if(e.clientY>innerHeight-110)window.scrollBy(0,12);
 let ajuste=window.scrollY-drag.scroll0;
 if(drag.linhas.length){
-/* troca com o roxo: dedo bem no meio do nome roxo */
 let sobre=drag.linhas.find(l=>l.id!==drag.id&&e.clientY>l.topo-ajuste+l.altura*0.25&&e.clientY<l.topo-ajuste+l.altura*0.75);
 if(sobre&&isChamp(drag.id)!==isChamp(sobre.id)){
 drag.trocaRoxo=true;drag.alvo=sobre.id;
@@ -337,11 +363,9 @@ return;
 }
 drag.trocaRoxo=false;drag.alvo=null;
 document.querySelectorAll('.drop-swap').forEach(x=>x.classList.remove('drop-swap'));
-/* onde o espaço abre: quantos nomes ficaram acima do dedo */
 let destino=0;
 drag.linhas.forEach(l=>{if(l.id!==drag.id&&e.clientY>l.centro-ajuste)destino++});
 drag.destino=destino;
-/* quem desliza pra abrir o espaço */
 drag.linhas.forEach(l=>{
 if(l.id===drag.id)return;
 let dy=0;
@@ -351,7 +375,6 @@ l.el.style.transform=dy?'translateY('+dy+'px)':'';
 });
 return;
 }
-/* fora da fila (quadra): troca de lugar */
 let sobEl=document.elementFromPoint(e.clientX,e.clientY);
 let sob=sobEl?sobEl.closest('[data-drag-id]'):null;
 document.querySelectorAll('.drop-swap').forEach(x=>x.classList.remove('drop-swap'));
@@ -470,8 +493,9 @@ if(b.dataset.subout)substitute(b.dataset.subout);
 });
 $('setupTeams').onclick=teamSetup;$('callNext').onclick=teamSetup;$('finishMatch').onclick=finishMatch;
 $('saveSettings').onclick=()=>{if(!canEdit())return;state.eventName=$('eventName').value.trim()||'VÔLEI';state.teamSize=Number($('teamSize').value);state.rotation=$('rotation').value;state.winLimit=Number($('winLimit').value);state.duracao=Number($('duracao').value);save();toast('Salvo.')};
-$('startSession').onclick=()=>{if(!canEdit())return;state.duracao=Number($('duracao').value);state.inicioSessao=Date.now();state.mvpVotes={};mvpAbertoAntes=false;save();toast('▶ Contagem começou.')};
-$('resetStats').onclick=()=>{if(canEdit()&&confirm('Zerar ranking, estatísticas e votos?')){state.teamStats={};state.stats={};state.statLog=[];state.mvpVotes={};state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;save()}};
+$('startSession').onclick=()=>{if(!canEdit())return;state.duracao=Number($('duracao').value);state.inicioSessao=Date.now();state.mvpVotes={};state.mvpManual=false;mvpAbertoAntes=false;save();toast('▶ Contagem começou.')};
+$('openMvpNow').onclick=()=>{if(!canEdit())return;state.mvpManual=true;mvpAbertoAntes=true;save();toast('🗳️ Votação do MVP aberta!')};
+$('resetStats').onclick=()=>{if(canEdit()&&confirm('Zerar ranking, estatísticas e votos?')){state.teamStats={};state.stats={};state.statLog=[];state.mvpVotes={};state.mvpManual=false;state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;save()}};
 $('clearAll').onclick=()=>{if(canEdit()&&confirm('Apagar tudo?')){state=emptyState();save()}};
 $('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='backup-volei.json';a.click()};
 const copyLink=()=>{if(navigator.clipboard)navigator.clipboard.writeText(eventLink()).then(()=>toast('Link copiado.'));else prompt('Copie:',eventLink())};
@@ -487,7 +511,8 @@ cloud={signIn:(e,p)=>mods[2].signInWithEmailAndPassword(auth,e,p),save:d=>mods[1
 cloudReady=true;
 mods[2].onAuthStateChanged(auth,async u=>{isAdmin=!!u;if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else{let votos=state.mvpVotes;state=Object.assign(emptyState(),snap.data());state.mvpVotes=votos}}render()});
 mods[1].onSnapshot(ref,s=>{if(s.exists()&&!isAdmin){let votos=state.mvpVotes;state=Object.assign(emptyState(),s.data());state.mvpVotes=votos;localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
-mods[1].onSnapshot(refVotos,s=>{if(s.exists()){state.mvpVotes=s.data();renderPodium();renderMvp()}});
+mods[1].onSnapshot(refVotos,s=>{if(s.exists()){state.mvpVotes=s.data();renderPodium();renderMvp();renderBanner()}});
 }catch(e){console.warn('Firebase:',e);toast('Sem conexão com o Firebase.')}
 </script>
 </body></html>
+function renderMvp(){atualizarCronometroMvp();if(!mvpAberto()){$('mvpArea').innerHTML='';return}let meu=state.mvpVotes?state.mvpVotes[deviceId]:null;$('mvpArea').innerHTML='<div class="vote-grid">'+state.players.map(p=>'<button class="vote-btn '+(meu===p.id?'meu':'')+'" data-vote="'+p.id+'">'+(meu===p.id?'⭐ ':'')+'<b>'+esc(p.name)+'</b><div class="meta">'+votosDe(p.id)+' votos</div></button>').join('')+'</div>'}
