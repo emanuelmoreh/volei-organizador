@@ -145,11 +145,11 @@ body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .to
 <div class="mvp-banner" style="margin-bottom:16px">
 <div class="mvp-top">
 <div class="mvp-photo"><img src="https://emanuelmoreh.github.io/volei-organizador/mvp.jpg" alt="MVP"></div>
-<div><div class="mvp-kicker">⭐ MVP DA NOITE</div><h2 id="bannerTitle">Aguardando votos</h2><span class="banner-pill hidden" id="bannerPill"></span><div class="sub" id="bannerSub">A votação ainda não abriu.</div></div>
+<div><div class="mvp-kicker">⭐ MVP DA NOITE</div><h2 id="bannerTitle">Aguardando votos</h2><span class="banner-pill hidden" id="bannerPill"></span><div class="sub" id="bannerSub">A votação ainda não foi liberada pelos organizadores.</div></div>
 </div>
 <div class="banner-grid" id="bannerGrid"></div>
 </div>
-<div class="panel" style="margin-bottom:16px"><h2>⭐ MVP da noite</h2><div class="sub" id="mvpInfo">A votação está fechada.</div><div class="section admin-only"><button id="openMvpNow" class="secondary">🗳️ Abrir votação</button></div><div id="mvpArea" class="section"></div></div>
+<div class="panel" id="mvpPanel" style="margin-bottom:16px"><div class="admin-only"><button id="openMvpNow" class="secondary">🗳️ Abrir votação</button></div><div id="mvpArea"></div></div>
 <div class="panel"><div class="row between"><div><h2>🏆 Pódio</h2></div><button class="ghost small admin-only" id="resetStats">Zerar</button></div>
 <div class="cat-bar section" id="catBar"></div><div class="cat-bar section" id="genBar"></div>
 <div id="podiumArea"></div><div id="rankingList" class="player-list section"></div></div>
@@ -220,12 +220,12 @@ function botoes(p){return isAdmin?'<button class="ghost small" data-genero="'+p.
 function eventLink(){const u=new URL(location.href);u.searchParams.set('evento',EVENT_ID);u.hash='';return u.href}
 function updateShareQr(){const url=eventLink();$('shareUrl').textContent=url;if(location.protocol==='file:'){$('shareQr').classList.add('hidden');return}$('shareQr').classList.remove('hidden');const src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(url);if($('shareQr').src!==src)$('shareQr').src=src;$('qrStatus').textContent='QR Code pronto.'}
 function mvpAberto(){return !!state.mvpManual}
-function atualizarInfoMvp(){let el=$('mvpInfo');if(!el)return;el.innerHTML=mvpAberto()?'🗳️ <b>Votação aberta!</b> Um voto por celular, pode trocar.':'A votação está fechada. O organizador abre quando quiser.';$('openMvpNow').textContent=mvpAberto()?'↩ Fechar votação (desfazer)':'🗳️ Abrir votação'}
+function atualizarInfoMvp(){$('openMvpNow').textContent=mvpAberto()?'↩ Fechar votação (desfazer)':'🗳️ Abrir votação';$('mvpPanel').style.display=(!mvpAberto()&&!isAdmin)?'none':'';$('mvpArea').style.marginTop=mvpAberto()?'14px':'0'}
 function renderBanner(){
 let titulo=$('bannerTitle'),sub=$('bannerSub'),pill=$('bannerPill'),grid=$('bannerGrid');if(!titulo)return;
 let votos=Object.values(state.mvpVotes||{});
 pill.classList.add('hidden');grid.innerHTML='';sub.textContent='';
-if(!mvpAberto()){titulo.textContent='Aguardando votos';sub.textContent='A votação ainda não abriu.';return}
+if(!mvpAberto()){titulo.textContent='Aguardando votos';sub.textContent='A votação ainda não foi liberada pelos organizadores.';return}
 if(!votos.length){titulo.textContent='Aguardando votos';sub.textContent='A votação tá aberta. Toca no nome e vota!';return}
 let contagem={};votos.forEach(id=>contagem[id]=(contagem[id]||0)+1);
 let maior=Math.max(...Object.values(contagem));
