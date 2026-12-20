@@ -76,10 +76,12 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .pick-group{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
 .rank-team{align-items:flex-start;padding:14px}.rank-pos{font-size:20px;font-weight:900;min-width:38px}.rank-members{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
 .cat-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cat-btn{background:var(--accent2);color:var(--ink);border:0;padding:14px 8px;font-size:14px;font-weight:800;border-radius:14px}
+.cat-btn{background:var(--accent2);color:var(--ink);border:0;padding:10px 8px;font-size:14px;font-weight:800;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px}
 .cat-btn.active{background:var(--accent);color:#fff;box-shadow:0 6px 18px #2563eb55}
 .cat-btn.locked{background:#e5e7eb;color:#9ca3af;opacity:.7;box-shadow:none}
 .cat-btn.locked.active{background:#d1d5db;color:#6b7280}
+.cat-ico{width:32px;height:32px;border-radius:50%;flex:none;background-image:url(https://emanuelmoreh.github.io/volei-organizador/icones.jpg);background-size:400% 200%}
+.cat-btn.locked .cat-ico{filter:grayscale(1);opacity:.55}
 .locked-box{margin-top:18px;padding:42px 20px;text-align:center;border-radius:18px;background:#e5e7eb;color:#6b7280}
 .locked-box .cadeado{font-size:44px;line-height:1}
 .locked-box b{display:block;font-size:19px;margin-top:10px;color:#4b5563}
@@ -120,7 +122,7 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .top{justify-content:center}
 @media(max-width:800px){.wrap{padding:14px 14px 0}.grid{grid-template-columns:1fr}main{height:calc(100dvh - 102px)}}
 @media(max-width:560px){.actions #shareBtn{display:none}.brand h1{font-size:20px}.logo{width:38px;height:38px}.analog{width:42px;height:42px}.clock{font-size:15px}}
-@media(max-width:440px){.wrap{padding:12px 12px 0}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.mvp-banner{padding:16px}.mvp-photo{width:82px;height:82px}.mvp-banner h2{font-size:26px}.banner-chip{font-size:12.5px;padding:9px 11px}.cat-btn{font-size:13px;padding:13px 5px}#modeLabel{display:none!important}main{height:calc(100dvh - 98px)}}
+@media(max-width:440px){.wrap{padding:12px 12px 0}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.mvp-banner{padding:16px}.mvp-photo{width:82px;height:82px}.mvp-banner h2{font-size:26px}.banner-chip{font-size:12.5px;padding:9px 11px}.cat-btn{font-size:13px;padding:9px 5px}#modeLabel{display:none!important}main{height:calc(100dvh - 98px)}}
 </style>
 </head>
 <body>
@@ -183,7 +185,8 @@ const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-vole
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},stats:{},statLog:[],mvpVotes:{},mvpManual:false,matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
 let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvp',rankGen='M',selStat=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live';
-const CATS=[['mvp','⭐ MVP da noite'],['passe','🤲 Melhor passe'],['ataque','🏐 Melhor ataque'],['levantador','🎯 Melhor levantador'],['defesa','💪 Melhor defesa'],['block','🧱 Melhor block'],['ace','⭐ Maior sacador']];
+const CATS=[['mvp','MVP da noite'],['passe','Melhor passe'],['ataque','Melhor ataque'],['levantador','Melhor levantador'],['defesa','Melhor defesa'],['block','Melhor block'],['ace','Maior sacador']];
+const ICO_POS=['0% 0%','33.333% 0%','66.666% 0%','100% 0%','0% 100%','33.333% 100%','66.666% 100%'];
 const ACTIONS=[['ataque','🏐','Ataque ponto'],['ataqueDef','🛡️','Atq defendido'],['ataqueErro','❌','Erro ataque'],['passeA','🤲','Passe A'],['passeB','🤲','Passe B'],['passeErro','❌','Erro passe'],['lev','🎯','Levantamento'],['levErro','❌','Erro levant.'],['defesa','💪','Defesa difícil'],['block','🧱','Block ponto'],['ace','⭐','Ace'],['saqueErro','❌','Erro saque']];
 let deviceId=localStorage.getItem('volei-device');if(!deviceId){deviceId=uid()+uid();localStorage.setItem('volei-device',deviceId)}
 function load(){try{return{...emptyState(),...JSON.parse(localStorage.getItem('volei:'+EVENT_ID)||'{}')}}catch{return emptyState()}}
@@ -246,9 +249,9 @@ function clock(){let partes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/M
 function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)state.teamStats={};let chave=[...ids].sort().join(',');if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||'Time',members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].played++;if(venceu)state.teamStats[chave].wins++}
 function renderFs(){let esq=fsTrocado?'B':'A',dir=fsTrocado?'A':'B';$('fsLeft').className='fs-half '+(esq==='A'?'azul':'vermelho');$('fsRight').className='fs-half '+(dir==='A'?'azul':'vermelho');$('fsLeftName').textContent=nomeTime(esq);$('fsRightName').textContent=nomeTime(dir);$('fsLeftScore').textContent=state.score[esq];$('fsRightScore').textContent=state.score[dir]}
 function renderPodium(){
-$('catBar').innerHTML=CATS.map(c=>{
+$('catBar').innerHTML=CATS.map((c,i)=>{
 let travado=c[0]==='mvp'&&!mvpAberto();
-return'<button class="cat-btn '+(rankCat===c[0]?'active ':'')+(travado?'locked':'')+'" data-cat="'+c[0]+'">'+(travado?'🔒 MVP da noite':c[1])+'</button>';
+return'<button class="cat-btn '+(rankCat===c[0]?'active ':'')+(travado?'locked':'')+'" data-cat="'+c[0]+'"><span class="cat-ico" style="background-position:'+ICO_POS[i]+'"></span>'+c[1]+'</button>';
 }).join('');
 let ehMvp=(rankCat==='mvp');
 $('genBar').style.display=ehMvp?'none':'grid';
@@ -393,7 +396,7 @@ c.querySelectorAll('button').forEach(b=>b.remove());
 }
 c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';
 document.body.appendChild(c);
-drag.clone=c;drag.dx=drag.x0-r.left;drag.dy=drag.y0-r.top;drag.altura=r.height+7;drag.scroll0=window.scrollY;
+drag.clone=c;drag.dx=drag.x0-r.left;drag.dy=drag.y0-r.top;drag.altura=r.height+7;drag.scroll0=$('tab-live').scrollTop;
 if(el.dataset.fila){
 drag.linhas=[...document.querySelectorAll('#unifiedList [data-fila]')].map((linha,i)=>{let lr=linha.getBoundingClientRect();return{el:linha,id:linha.dataset.dragId,i:i,centro:lr.top+lr.height/2,topo:lr.top,altura:lr.height}});
 drag.origem=drag.linhas.findIndex(l=>l.id===id);drag.destino=drag.origem;
