@@ -76,11 +76,11 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .pick-group{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
 .rank-team{align-items:flex-start;padding:14px}.rank-pos{font-size:20px;font-weight:900;min-width:38px}.rank-members{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
 .cat-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cat-btn{background:var(--accent2);color:var(--ink);border:0;padding:10px 8px;font-size:14px;font-weight:800;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.cat-btn{background:var(--accent2);color:var(--ink);border:0;padding:8px 8px 8px 14px;font-size:14px;font-weight:800;border-radius:14px;display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left}
 .cat-btn.active{background:var(--accent);color:#fff;box-shadow:0 6px 18px #2563eb55}
 .cat-btn.locked{background:#e5e7eb;color:#9ca3af;opacity:.7;box-shadow:none}
 .cat-btn.locked.active{background:#d1d5db;color:#6b7280}
-.cat-ico{width:32px;height:32px;border-radius:50%;flex:none;background-image:url(https://emanuelmoreh.github.io/volei-organizador/icones.jpg);background-size:400% 200%}
+.cat-ico{width:42px;height:42px;border-radius:50%;flex:none;background-image:url(https://emanuelmoreh.github.io/volei-organizador/icones.jpg);background-size:400% 200%}
 .cat-btn.locked .cat-ico{filter:grayscale(1);opacity:.55}
 .locked-box{margin-top:18px;padding:42px 20px;text-align:center;border-radius:18px;background:#e5e7eb;color:#6b7280}
 .locked-box .cadeado{font-size:44px;line-height:1}
@@ -122,7 +122,7 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .top{justify-content:center}
 @media(max-width:800px){.wrap{padding:14px 14px 0}.grid{grid-template-columns:1fr}main{height:calc(100dvh - 102px)}}
 @media(max-width:560px){.actions #shareBtn{display:none}.brand h1{font-size:20px}.logo{width:38px;height:38px}.analog{width:42px;height:42px}.clock{font-size:15px}}
-@media(max-width:440px){.wrap{padding:12px 12px 0}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.mvp-banner{padding:16px}.mvp-photo{width:82px;height:82px}.mvp-banner h2{font-size:26px}.banner-chip{font-size:12.5px;padding:9px 11px}.cat-btn{font-size:13px;padding:9px 5px}#modeLabel{display:none!important}main{height:calc(100dvh - 98px)}}
+@media(max-width:440px){.wrap{padding:12px 12px 0}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.mvp-banner{padding:16px}.mvp-photo{width:82px;height:82px}.mvp-banner h2{font-size:26px}.banner-chip{font-size:12.5px;padding:9px 11px}.cat-btn{font-size:13px;padding:7px 5px 7px 10px}#modeLabel{display:none!important}main{height:calc(100dvh - 98px)}}
 </style>
 </head>
 <body>
@@ -131,7 +131,7 @@ body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .to
 <nav class="tabs"><button class="tab active" data-tab="live">🏐 Ao vivo</button><button class="tab" data-tab="ranking">🏆 Ranking</button><button class="tab" data-tab="share">▦ QR Code</button><button class="tab" data-tab="settings">⚙ Configuração</button></nav>
 <main id="carrossel">
 <section id="tab-live"><div class="grid"><div>
-<div class="panel"><div class="row between"><div><h2>Placar ao vivo</h2><div class="sub" id="matchLabel">Nenhuma partida iniciada</div></div><div class="row"><span class="pill" id="liveStatus">Aguardando</span><button id="fsBtn">⛶</button></div></div>
+<div class="panel"><div class="row between"><div><h2>Placar ao vivo</h2><div class="sub" id="matchLabel"></div></div><div class="row"><span class="pill" id="liveStatus">Aguardando</span><button id="fsBtn">⛶</button></div></div>
 <div class="scoreline">
 <div class="score-side" data-drop-team="A"><div id="teamAName">Time A</div><div class="score" id="scoreA">0</div><div class="score-btns"><button data-minus="A">−</button><button data-plus="A">+</button></div><div id="courtA" class="score-roster"></div></div>
 <div class="score-vs">×</div>
@@ -185,7 +185,7 @@ const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-vole
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},stats:{},statLog:[],mvpVotes:{},mvpManual:false,matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
 let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,rankCat='mvp',rankGen='M',selStat=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live';
-const CATS=[['mvp','MVP da noite'],['passe','Melhor passe'],['ataque','Melhor ataque'],['levantador','Melhor levantador'],['defesa','Melhor defesa'],['block','Melhor block'],['ace','Maior sacador']];
+const CATS=[['mvp','MVP da noite'],['passe','Melhor passe'],['ataque','Melhor ataque'],['levantador','Melhor levantador'],['defesa','Melhor defesa'],['block','Melhor block'],['ace','Melhor sacador']];
 const ICO_POS=['0% 0%','33.333% 0%','66.666% 0%','100% 0%','0% 100%','33.333% 100%','66.666% 100%'];
 const ACTIONS=[['ataque','🏐','Ataque ponto'],['ataqueDef','🛡️','Atq defendido'],['ataqueErro','❌','Erro ataque'],['passeA','🤲','Passe A'],['passeB','🤲','Passe B'],['passeErro','❌','Erro passe'],['lev','🎯','Levantamento'],['levErro','❌','Erro levant.'],['defesa','💪','Defesa difícil'],['block','🧱','Block ponto'],['ace','⭐','Ace'],['saqueErro','❌','Erro saque']];
 let deviceId=localStorage.getItem('volei-device');if(!deviceId){deviceId=uid()+uid();localStorage.setItem('volei-device',deviceId)}
@@ -325,7 +325,7 @@ let emQuadraA=state.teams.A.map(player).filter(Boolean),emQuadraB=state.teams.B.
 let descansando=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
 let html='';
 $('queueHint').innerHTML=isAdmin?'Dois toques marca 🔴 vermelho, depois 🔵 azul. Segura e arrasta o bloco pro placar.':'Na ordem da fila. O primeiro monta o time.';
-if(state.nextTeam)html+='<div class="queue-divider">🏆 Ganhou 2, arrasta o bloco roxo pro placar</div>';else if(fila.length)html+='<div class="queue-divider">⏭ Fila ('+fila.length+')</div>';
+if(state.nextTeam)html+='<div class="queue-divider">'+(isAdmin?'🏆 Ganhou 2, arrasta o bloco roxo pro placar':'🏆 Time da volta')+'</div>';else if(fila.length)html+='<div class="queue-divider">⏭ Fila ('+fila.length+')</div>';
 if(!fila.length)html+='<div class="empty">Ninguém na fila.</div>';
 fila.forEach((p,i)=>{
 let champ=isChamp(p.id),cap=isCaptain(p.id),troca=trocouCom(p.id);
@@ -342,10 +342,10 @@ if(emQuadraA.length||emQuadraB.length){html+='<div class="queue-divider">🏐 Em
 if(descansando.length){html+='<div class="queue-divider">Descansando ('+descansando.length+')</div>';descansando.forEach(p=>{html+='<div class="player"><div class="avatar">'+esc(initials(p.name))+'</div><div class="grow"><b>'+esc(p.name)+'</b><div class="meta">Fora da fila</div></div>'+botoes(p)+'</div>'})}
 $('unifiedList').innerHTML=html;
 renderStatMark(emQuadraA,emQuadraB);
-['A','B'].forEach(t=>{$('court'+t).innerHTML=state.teams[t].map(player).filter(Boolean).map(p=>'<div class="player" data-drag-id="'+p.id+'"><span class="pname grow">'+esc(p.name)+'</span>'+(isAdmin?'<button class="ghost small" data-subout="'+p.id+'">⇄</button>':'')+'</div>').join('')||'<div class="empty">Nenhum jogador<br><small>Arrasta um time ou um nome pra cá</small></div>'});
+['A','B'].forEach(t=>{$('court'+t).innerHTML=state.teams[t].map(player).filter(Boolean).map(p=>'<div class="player" data-drag-id="'+p.id+'"><span class="pname grow">'+esc(p.name)+'</span>'+(isAdmin?'<button class="ghost small" data-subout="'+p.id+'">⇄</button>':'')+'</div>').join('')||'<div class="empty">Sem time ainda</div>'});
 $('scoreA').textContent=state.score.A;$('scoreB').textContent=state.score.B;
-let aviso='';if(state.winLimit===2&&state.streak===1){['A','B'].forEach(t=>{if([...state.teams[t]].sort().join(',')===state.streakKey)aviso=' • 🔥 Time '+t+' ganhou 1'})}
-$('matchLabel').textContent=(state.matchNo?'Partida #'+state.matchNo:'Nenhuma partida iniciada')+aviso;
+let aviso='';if(state.winLimit===2&&state.streak===1){['A','B'].forEach(t=>{if([...state.teams[t]].sort().join(',')===state.streakKey)aviso='🔥 Time '+t+' ganhou 1, se ganhar de novo sai pra marcar'})}
+$('matchLabel').textContent=aviso;
 $('liveStatus').textContent=(state.teams.A.length&&state.teams.B.length)?'Em andamento':'Aguardando';
 $('callNext').disabled=!isAdmin||!state.players.length;
 let times=Object.values(state.teamStats||{}).sort((a,b)=>b.wins-a.wins||a.played-b.played);
