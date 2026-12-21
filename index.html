@@ -384,12 +384,12 @@ let fila=state.queue.map(id=>player(id)).filter(Boolean);
 let emQuadraA=state.teams.A.map(player).filter(Boolean),emQuadraB=state.teams.B.map(player).filter(Boolean);
 let descansando=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
 let html='';
-$('queueHint').innerHTML=state.mode==='times'?(isAdmin?'Segura um jogador e arrasta o time inteiro pro placar.':'Times na ordem da fila.'):(isAdmin?'Dois toques marca 🔴 vermelho, depois 🔵 azul. Segura e arrasta o bloco pro placar.':'Na ordem da fila. O primeiro monta o time.');
+$('queueHint').innerHTML=state.mode==='times'?(isAdmin?'Segura um jogador e arrasta o time inteiro pro placar. Toca no 🏆 pra lançar vitórias.':'Times na ordem da fila.'):(isAdmin?'Dois toques marca 🔴 vermelho, depois 🔵 azul. Segura e arrasta o bloco pro placar.':'Na ordem da fila. O primeiro monta o time.');
 if(state.nextTeam)html+='<div class="queue-divider">'+(isAdmin?'🏆 Ganhou 2, arrasta o bloco roxo pro placar':'🏆 Time da volta')+'</div>';else if(fila.length&&state.mode!=='times')html+='<div class="queue-divider">⏭ Fila ('+fila.length+')</div>';
 if(!fila.length)html+='<div class="empty">Ninguém na fila.</div>';
 fila.forEach((p,i)=>{
 let champ=isChamp(p.id),cap=isCaptain(p.id),troca=trocouCom(p.id),g=state.mode==='times'?grupoDe(p.id):null;
-if(g&&!champ&&(i===0||grupoDe(fila[i-1].id)!==g||isChamp(fila[i-1].id)))html+='<div class="grupo-divider" style="color:'+g.cor+'"><span class="grupo-dot" style="background:'+g.cor+'"></span>'+esc(g.nome)+'</div>';
+if(g&&!champ&&(i===0||grupoDe(fila[i-1].id)!==g||isChamp(fila[i-1].id)))html+='<div class="grupo-divider" style="color:'+g.cor+'"><span class="grupo-dot" style="background:'+g.cor+'"></span><span class="grow">'+esc(g.nome)+'</span>'+(isAdmin?'<button class="ghost small" data-setwins="'+g.id+'">🏆 '+vitoriasGrupo(g)+'</button>':'<span>🏆 '+vitoriasGrupo(g)+'</span>')+'</div>';
 if(state.nextTeam&&!champ&&fila[i-1]&&isChamp(fila[i-1].id)&&!g)html+='<div class="queue-divider">Restante da fila</div>';
 if(!state.nextTeam&&i===1&&state.mode!=='times')html+='<div class="queue-divider">Restante da fila</div>';
 let meta=champ?metaChamp(p):g?g.nome:i===0?'⭐ Próximo a montar o time':(i+1)+'º da fila';
@@ -553,6 +553,27 @@ de.lista[de.i]=d.alvo;para.lista[para.i]=d.id;save();toast(player(d.id).name+' t
 }
 document.addEventListener('pointerup',fimDrag);document.addEventListener('pointercancel',fimDrag);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-id]'))e.preventDefault()});
+function chaveGrupo(g){return [...g.membros].sort().join(',')}
+function vitoriasGrupo(g){let t=(state.teamStats||{})[chaveGrupo(g)];return t?t.wins:0}
+function abrirVitorias(gid){
+if(!canEdit())return;
+let g=(state.grupos||[]).find(x=>x.id===gid);if(!g)return;
+let atual=vitoriasGrupo(g);
+openModal('<h2>🏆 Vitórias do '+esc(g.nome)+'</h2><p class="sub">'+g.membros.map(id=>esc((player(id)||{}).name||'?')).join(' • ')+'<br>Quantas partidas esse time já ganhou hoje?</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px">'+
+Array.from({length:13},(_,n)=>'<button data-winnum="'+n+'" style="padding:16px 0;font-size:18px;'+(n===atual?'background:#f59e0b;color:#fff':'background:var(--accent2);color:var(--ink)')+'">'+n+'</button>').join('')+
+'</div><div class="section"><button class="ghost" id="closeWins" style="width:100%">Cancelar</button></div>');
+$('closeWins').onclick=closeModal;
+document.querySelectorAll('[data-winnum]').forEach(b=>b.onclick=()=>{
+let novo=Number(b.dataset.winnum),chave=chaveGrupo(g);
+if(!state.teamStats)state.teamStats={};
+if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(g.membros[0])||{}).name||g.nome,members:g.membros.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};
+let delta=novo-state.teamStats[chave].wins;
+state.teamStats[chave].wins=novo;
+state.teamStats[chave].played=Math.max(state.teamStats[chave].played,novo);
+g.membros.forEach(id=>somarStat(id,'vitorias',delta));
+closeModal();save();toast('🏆 '+g.nome+': '+novo+(novo===1?' vitória':' vitórias')+' registradas.');
+});
+}
 function importarTimes(){
 if(!canEdit())return;
 openModal('<h2>Times definidos</h2><p class="sub">Cola a lista do sorteio do jeitinho que veio. Ele reconhece <b>TIME 1, TIME 2...</b> e ignora local, horário e recado.</p><textarea id="timesText" style="min-height:220px" placeholder="🔹 TIME 1&#10;1. Manuel&#10;2. Emanuel&#10;3. BG&#10;4. Lucas&#10;&#10;🔹 TIME 2&#10;1. Kauã&#10;..."></textarea><div class="section inline"><button id="confirmTimes">Criar times</button><button class="ghost" id="closeTimes">Cancelar</button></div>');
@@ -684,6 +705,7 @@ return;
 }
 ultimoToque={id:id,t:agora};
 }
+let vw=e.target.closest('[data-setwins]');if(vw){abrirVitorias(vw.dataset.setwins);return}
 let det=e.target.closest('[data-detail]');if(det){abrirDetalhe(det.dataset.detail);return}
 let cat=e.target.closest('[data-cat]');if(cat){rankCat=cat.dataset.cat;renderPodium();return}
 let gen=e.target.closest('[data-gen]');if(gen){rankGen=gen.dataset.gen;renderPodium();return}
@@ -717,21 +739,4 @@ $('saveSettings').onclick=()=>{if(!canEdit())return;state.eventName=$('eventName
 $('openMvpNow').onclick=()=>{if(!canEdit())return;state.mvpManual=!state.mvpManual;save();toast(state.mvpManual?'🗳️ Votação do MVP aberta!':'↩ Votação fechada.')};
 $('resetStats').onclick=()=>{if(canEdit()&&confirm('Zerar ranking, estatísticas e votos?')){state.teamStats={};state.stats={};state.statLog=[];state.mvpVotes={};state.mvpManual=false;state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;selRed=[];selBlue=[];save()}};
 $('clearAll').onclick=()=>{if(canEdit()&&confirm('Apagar tudo?')){state=emptyState();selRed=[];selBlue=[];save()}};
-$('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='backup-volei.json';a.click()};
-const copyLink=()=>{if(navigator.clipboard)navigator.clipboard.writeText(eventLink()).then(()=>toast('Link copiado.'));else prompt('Copie:',eventLink())};
-$('shareBtn').onclick=copyLink;$('copyShareLink').onclick=copyLink;
-$('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'VÔLEI',text:'Acompanhe o placar.',url:eventLink()})}catch(e){}}else copyLink()};
-$('adminBtn').onclick=async()=>{if(isAdmin){isAdmin=false;render();return}try{let email=prompt('E-mail do organizador:');if(!email)return;let password=prompt('Senha:');if(!password)return;await cloud.signIn(email,password);isAdmin=true;render()}catch(e){toast('Erro ao entrar: '+e.message)}};
-clock();setInterval(clock,1000);render();
-try{
-const mods=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')]);
-const app=mods[0].initializeApp(firebaseConfig),db=mods[1].getFirestore(app),auth=mods[2].getAuth(app);
-const ref=mods[1].doc(db,'events',EVENT_ID),refVotos=mods[1].doc(db,'events',EVENT_ID+'-mvp');
-cloud={signIn:(e,p)=>mods[2].signInWithEmailAndPassword(auth,e,p),save:d=>mods[1].setDoc(ref,d),vote:(dev,pid)=>mods[1].setDoc(refVotos,{[dev]:pid},{merge:true})};
-cloudReady=true;
-mods[2].onAuthStateChanged(auth,async u=>{isAdmin=!!u;if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else{let votos=state.mvpVotes;state=Object.assign(emptyState(),snap.data());state.mvpVotes=votos}}render()});
-mods[1].onSnapshot(ref,s=>{if(s.exists()&&!isAdmin){let votos=state.mvpVotes;state=Object.assign(emptyState(),s.data());state.mvpVotes=votos;localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
-mods[1].onSnapshot(refVotos,s=>{if(s.exists()){state.mvpVotes=s.data();renderPodium();renderMvp();renderBanner()}});
-}catch(e){console.warn('Firebase:',e);toast('Sem conexão com o Firebase.')}
-</script>
-</body></html>
+$('exportData').onclick=()=>{let a=document
