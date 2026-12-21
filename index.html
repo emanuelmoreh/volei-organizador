@@ -739,4 +739,21 @@ $('saveSettings').onclick=()=>{if(!canEdit())return;state.eventName=$('eventName
 $('openMvpNow').onclick=()=>{if(!canEdit())return;state.mvpManual=!state.mvpManual;save();toast(state.mvpManual?'🗳️ Votação do MVP aberta!':'↩ Votação fechada.')};
 $('resetStats').onclick=()=>{if(canEdit()&&confirm('Zerar ranking, estatísticas e votos?')){state.teamStats={};state.stats={};state.statLog=[];state.mvpVotes={};state.mvpManual=false;state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;selRed=[];selBlue=[];save()}};
 $('clearAll').onclick=()=>{if(canEdit()&&confirm('Apagar tudo?')){state=emptyState();selRed=[];selBlue=[];save()}};
-$('exportData').onclick=()=>{let a=document
+$('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='backup-volei.json';a.click()};
+const copyLink=()=>{if(navigator.clipboard)navigator.clipboard.writeText(eventLink()).then(()=>toast('Link copiado.'));else prompt('Copie:',eventLink())};
+$('shareBtn').onclick=copyLink;$('copyShareLink').onclick=copyLink;
+$('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'VÔLEI',text:'Acompanhe o placar.',url:eventLink()})}catch(e){}}else copyLink()};
+$('adminBtn').onclick=async()=>{if(isAdmin){isAdmin=false;render();return}try{let email=prompt('E-mail do organizador:');if(!email)return;let password=prompt('Senha:');if(!password)return;await cloud.signIn(email,password);isAdmin=true;render()}catch(e){toast('Erro ao entrar: '+e.message)}};
+clock();setInterval(clock,1000);render();
+try{
+const mods=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')]);
+const app=mods[0].initializeApp(firebaseConfig),db=mods[1].getFirestore(app),auth=mods[2].getAuth(app);
+const ref=mods[1].doc(db,'events',EVENT_ID),refVotos=mods[1].doc(db,'events',EVENT_ID+'-mvp');
+cloud={signIn:(e,p)=>mods[2].signInWithEmailAndPassword(auth,e,p),save:d=>mods[1].setDoc(ref,d),vote:(dev,pid)=>mods[1].setDoc(refVotos,{[dev]:pid},{merge:true})};
+cloudReady=true;
+mods[2].onAuthStateChanged(auth,async u=>{isAdmin=!!u;if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else{let votos=state.mvpVotes;state=Object.assign(emptyState(),snap.data());state.mvpVotes=votos}}render()});
+mods[1].onSnapshot(ref,s=>{if(s.exists()&&!isAdmin){let votos=state.mvpVotes;state=Object.assign(emptyState(),s.data());state.mvpVotes=votos;localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
+mods[1].onSnapshot(refVotos,s=>{if(s.exists()){state.mvpVotes=s.data();renderPodium();renderMvp();renderBanner()}});
+}catch(e){console.warn('Firebase:',e);toast('Sem conexão com o Firebase.')}
+</script>
+</body></html>
