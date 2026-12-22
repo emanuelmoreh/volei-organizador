@@ -20,9 +20,12 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 #fsScore{position:fixed;inset:0;z-index:55;display:none;background:#000}#fsScore.open{display:flex}.fs-half{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;position:relative;user-select:none;-webkit-user-select:none;overflow:hidden}.fs-half.azul{background:linear-gradient(160deg,#0284c7,#1d4ed8 60%,#172554)}.fs-half.vermelho{background:linear-gradient(160deg,#f43f5e,#dc2626 60%,#7f1d1d)}.fs-team{font-size:clamp(16px,4.5vw,34px);font-weight:800;letter-spacing:2px;text-transform:uppercase;text-align:center;padding:0 12px}.fs-num{font-size:min(62vh,44vw);line-height:1;font-weight:900;letter-spacing:-6px}.fs-minus{position:absolute;bottom:22px;background:#00000055;color:#fff;font-size:26px;width:58px;height:58px;border-radius:50%}.fs-bar{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#00000066;border-radius:99px;padding:8px 14px;color:#fff;z-index:2}.fs-bar button{background:transparent;color:#fff;font-size:20px;padding:4px 10px}#fsClock{font-weight:800;font-size:17px}#fsClose{position:absolute;top:14px;left:14px;z-index:2;background:#00000055;color:#fff;font-size:20px;width:46px;height:46px;border-radius:50%}
 .pick-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:13px;padding:12px;margin-bottom:8px}.pick-row.sel-a{border:0!important;background:#dbeafe!important;color:#172554!important}.pick-row.sel-b{border:0!important;background:#fee2e2!important;color:#7f1d1d!important}.pick-badge{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;background:#cbd5e1;flex:none}.sel-a .pick-badge{background:#2563eb}.sel-b .pick-badge{background:#dc2626}.pick-group{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
 .rank-team{align-items:flex-start;padding:14px}.rank-pos{font-size:20px;font-weight:900;min-width:38px}.rank-members{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
-.mvp-banner{border-radius:24px;padding:18px;color:#451a03;background:linear-gradient(120deg,#fef9e7,#fde68a 38%,#fbbf24 72%,#f59e0b)}.mvp-top{display:flex;align-items:center;gap:16px}.team-photo{width:96px;height:96px;border-radius:50%;flex:none;border:3px solid #ffffffaa;background:linear-gradient(160deg,#451a03,#92400e);box-shadow:0 8px 22px #92400e55;display:grid;place-items:center;font-size:46px}.mvp-kicker{font-size:12px;font-weight:800;letter-spacing:2.5px;color:#92400e}.mvp-banner h2{margin:2px 0 8px;font-size:30px;font-weight:900;color:#451a03;line-height:1.05}.banner-pill{display:inline-block;background:#1c1005;color:#fde68a;font-size:12px;font-weight:800;letter-spacing:1px;border-radius:99px;padding:7px 14px}.mvp-banner .sub{color:#92400e;font-weight:600}.banner-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.banner-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff59;border-radius:13px;padding:10px 13px;font-size:13.5px;font-weight:600}.banner-chip b{font-weight:900;white-space:nowrap}
+.rank-1{border:0!important;background:linear-gradient(120deg,#fef9e7,#fde68a 45%,#f59e0b)!important;color:#451a03!important}.rank-1 .rank-members,.rank-1 .meta{color:#92400e!important;font-weight:600}
+.rank-2{border:0!important;background:linear-gradient(120deg,#f8fafc,#e2e8f0 45%,#94a3b8)!important;color:#1e293b!important}.rank-2 .rank-members,.rank-2 .meta{color:#475569!important;font-weight:600}
+.rank-3{border:0!important;background:linear-gradient(120deg,#fff7ed,#fdba74 45%,#c2703d)!important;color:#431407!important}.rank-3 .rank-members,.rank-3 .meta{color:#7c2d12!important;font-weight:600}
+.cor-opcao{width:46px;height:46px;border-radius:50%;padding:0;border:3px solid transparent}.cor-opcao.sel{border-color:var(--ink);transform:scale(1.12)}
 body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .top{justify-content:center}
-@media(max-width:800px){.wrap{padding:14px 14px 0}.grid{grid-template-columns:1fr}main{height:calc(100dvh - 116px)}}@media(max-width:560px){.actions #shareBtn{display:none}.brand img{height:48px}.clock{font-size:21px}}@media(max-width:440px){.wrap{padding:12px 12px 0}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}.mvp-banner{padding:16px}.team-photo{width:82px;height:82px}.mvp-banner h2{font-size:26px}.banner-chip{font-size:12.5px;padding:9px 11px}#modeLabel{display:none!important}main{height:calc(100dvh - 112px)}}
+@media(max-width:800px){.wrap{padding:14px 14px 0}.grid{grid-template-columns:1fr}main{height:calc(100dvh - 116px)}}@media(max-width:560px){.actions #shareBtn{display:none}.brand img{height:48px}.clock{font-size:21px}}@media(max-width:440px){.wrap{padding:12px 12px 0}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}#modeLabel{display:none!important}main{height:calc(100dvh - 112px)}}
 </style></head><body>
 <div class="wrap">
 <header class="top"><div class="brand"><img src="https://emanuelmoreh.github.io/volei-organizador/capa.jpg" alt="Vôlei Ao Vivo"><div id="modeLabel">Modo Organizador Ativo</div></div><div class="clockwrap"><div class="clock" id="manausClock">--:--:--</div><div class="brand-sub" id="diaSemana">hoje</div></div><div class="actions"><button class="ghost small" id="themeBtn">☾ Tema</button><button class="secondary small" id="shareBtn">↗ Compartilhar</button></div></header>
@@ -45,8 +48,7 @@ body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .to
 <div class="section admin-only"><button class="ghost" id="setupTeams" style="width:100%">＋ Montar / ajustar times manualmente</button></div>
 </div></div></section>
 <section id="tab-ranking">
-<div class="mvp-banner" style="margin-bottom:16px"><div class="mvp-top"><div class="team-photo">🏆</div><div><div class="mvp-kicker">🏆 TIME DA NOITE</div><h2 id="teamBannerTitle">Aguardando partidas</h2><span class="banner-pill hidden" id="teamBannerPill"></span><div class="sub" id="teamBannerSub">O time que mais vencer aparece aqui.</div></div></div><div class="banner-grid" id="teamBannerGrid"></div></div>
-<div class="panel"><div class="row between"><div><h2>Ranking por time</h2><div class="sub">Cada combinação de jogadores é um time.</div></div><button class="ghost small admin-only" id="resetStats">Zerar</button></div><div id="teamRanking" class="player-list section"></div></div>
+<div class="panel"><div class="row between"><div><h2>🏆 Ranking por time</h2><div class="sub">Cada combinação de jogadores é um time.</div></div><button class="ghost small admin-only" id="resetStats">Zerar</button></div><div id="teamRanking" class="player-list section"></div></div>
 </section>
 <section id="tab-share"><div class="panel qr-panel"><h2>Compartilhar partida</h2><p class="sub">Aponte a câmera para o QR Code.</p><img id="shareQr" class="qr-image"><div id="qrStatus" class="sub"></div><div id="shareUrl" class="qr-link section"></div><div class="section inline" style="justify-content:center"><button id="copyShareLink">Copiar link</button><button class="ghost" id="nativeShare">Compartilhar</button></div></div></section>
 <section id="tab-settings">
@@ -64,7 +66,7 @@ const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-vole
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',mode:'individual',grupos:[],players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
 let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live',authConhecido=false,processandoAdmin=false;
-const PALETA=[['#2563eb','Azul'],['#dc2626','Vermelho'],['#16a34a','Verde'],['#9333ea','Roxo'],['#ea580c','Laranja'],['#0891b2','Ciano'],['#db2777','Rosa'],['#ca8a04','Amarelo']];
+const PALETA=[['#2563eb','Azul'],['#dc2626','Vermelho'],['#16a34a','Verde'],['#9333ea','Roxo'],['#ea580c','Laranja'],['#0891b2','Ciano'],['#db2777','Rosa'],['#ca8a04','Amarelo'],['#0f766e','Verde-água'],['#111827','Preto']];
 function load(){try{return{...emptyState(),...JSON.parse(localStorage.getItem('volei:'+EVENT_ID)||'{}')}}catch{return emptyState()}}
 function save(){state.updatedAt=Date.now();localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render();if(cloudReady&&isAdmin)cloud.save(state).catch(e=>toast(e.message))}
 function toast(s){$('toastRoot').innerHTML='<div class="toast">'+esc(s)+'</div>';setTimeout(()=>$('toastRoot').innerHTML='',3000)}
@@ -89,7 +91,6 @@ function botoes(p){return isAdmin?'<button class="ghost small" data-edit="'+p.id
 function eventLink(){const u=new URL(location.href);u.searchParams.set('evento',EVENT_ID);u.hash='';return u.href}
 function updateShareQr(){const url=eventLink();$('shareUrl').textContent=url;if(location.protocol==='file:'){$('shareQr').classList.add('hidden');return}$('shareQr').classList.remove('hidden');const src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(url);if($('shareQr').src!==src)$('shareQr').src=src;$('qrStatus').textContent='QR Code pronto.'}
 function nomeDoGrupoPorNomes(nomes){let g=(state.grupos||[]).find(gr=>{let n=gr.membros.map(id=>(player(id)||{}).name).filter(Boolean);return n.length===nomes.length&&nomes.every(x=>n.includes(x))});return g?g.nome:null}
-function renderTeamBanner(){let titulo=$('teamBannerTitle'),sub=$('teamBannerSub'),pill=$('teamBannerPill'),grid=$('teamBannerGrid');if(!titulo)return;pill.classList.add('hidden');grid.innerHTML='';let times=Object.values(state.teamStats||{}).filter(t=>t.wins>0).sort((a,b)=>b.wins-a.wins||a.played-b.played);if(!times.length){titulo.textContent='Aguardando partidas';sub.textContent='O time que mais vencer aparece aqui.';return}let maior=times[0].wins,lideres=times.filter(t=>t.wins===maior);if(lideres.length>1){titulo.textContent='Empate!';sub.textContent=lideres.map(t=>nomeDoGrupoPorNomes(t.members)||('Time de '+t.captain)).join(' e ')+' com '+maior+' vitórias';return}let t=times[0];titulo.textContent=nomeDoGrupoPorNomes(t.members)||('Time de '+t.captain);sub.textContent=t.members.join(' • ');pill.textContent=t.wins+(t.wins===1?' VITÓRIA':' VITÓRIAS')+' EM '+t.played+(t.played===1?' PARTIDA':' PARTIDAS');pill.classList.remove('hidden');let ap=t.played?Math.round(t.wins/t.played*100):0;grid.innerHTML=[['🏆 Vitórias',t.wins],['🏐 Partidas',t.played],['📈 Aproveitamento',ap+'%'],['👥 Jogadores',t.members.length]].map(i=>'<div class="banner-chip"><span>'+i[0]+'</span><b>'+i[1]+'</b></div>').join('')}
 function clock(){let partes=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());let v={};partes.forEach(p=>v[p.type]=Number(p.value));let h=v.hour%24,m=v.minute,s=v.second;$('manausClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('fsClock').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');let dia=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Manaus',weekday:'long'}).format(new Date());let el=$('diaSemana');if(el&&el.textContent!==dia)el.textContent=dia}
 function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)state.teamStats={};let chave=[...ids].sort().join(',');if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||'Time',members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].played++;if(venceu)state.teamStats[chave].wins++}
 function renderFs(){let esq=fsTrocado?'B':'A',dir=fsTrocado?'A':'B';$('fsLeft').className='fs-half '+(esq==='A'?'azul':'vermelho');$('fsRight').className='fs-half '+(dir==='A'?'azul':'vermelho');$('fsLeftName').textContent=nomeTime(esq);$('fsRightName').textContent=nomeTime(dir);$('fsLeftScore').textContent=state.score[esq];$('fsRightScore').textContent=state.score[dir]}
@@ -102,18 +103,18 @@ $('listCount').textContent='('+state.players.length+')';
 $('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('modoJogo').value=state.mode||'individual';$('eventId').value=EVENT_ID;
 $('callNext').textContent=state.mode==='times'?'＋ Importar times definidos':'Montar times';
 $('importBtn').textContent=state.mode==='times'?'Colar times':'Colar lista';
-updateShareQr();renderFs();renderTeamBanner();
+updateShareQr();renderFs();
 selRed=selRed.filter(id=>state.queue.includes(id));selBlue=selBlue.filter(id=>state.queue.includes(id));
 let fila=state.queue.map(id=>player(id)).filter(Boolean);
 let emQuadraA=state.teams.A.map(player).filter(Boolean),emQuadraB=state.teams.B.map(player).filter(Boolean);
 let descansando=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
 let html='';
-$('queueHint').innerHTML=state.mode==='times'?(isAdmin?'Segura um jogador e arrasta o time inteiro pro placar. Toca no 🏆 pra lançar vitórias.':'Times na ordem da fila.'):(isAdmin?'Dois toques marca 🔴 vermelho, depois 🔵 azul. Segura e arrasta o bloco pro placar.':'Na ordem da fila. O primeiro monta o time.');
+$('queueHint').innerHTML=state.mode==='times'?(isAdmin?'Segura um jogador e arrasta o time inteiro pro placar. Toca no ✎ pra editar o time e no 🏆 pra lançar vitórias.':'Times na ordem da fila.'):(isAdmin?'Dois toques marca 🔴 vermelho, depois 🔵 azul. Segura e arrasta o bloco pro placar.':'Na ordem da fila. O primeiro monta o time.');
 if(state.nextTeam)html+='<div class="grupo-divider" style="color:#9333ea"><span class="grow">'+(isAdmin?'🏆 Ganhou 2, arrasta o bloco roxo pro placar':'🏆 Time da volta')+'</span>'+(isAdmin?'<button class="ghost small" data-setwins-next="1">🏆 '+vitoriasIds(state.nextTeam.members)+'</button>':'<span>🏆 '+vitoriasIds(state.nextTeam.members)+'</span>')+'</div>';else if(fila.length&&state.mode!=='times')html+='<div class="queue-divider">⏭ Fila ('+fila.length+')</div>';
 if(!fila.length)html+='<div class="empty">Ninguém na fila.</div>';
 fila.forEach((p,i)=>{
 let champ=isChamp(p.id),cap=isCaptain(p.id),troca=trocouCom(p.id),g=state.mode==='times'?grupoDe(p.id):null;
-if(g&&!champ&&(i===0||grupoDe(fila[i-1].id)!==g||isChamp(fila[i-1].id)))html+='<div class="grupo-divider" style="color:'+g.cor+'"><span class="grupo-dot" style="background:'+g.cor+'"></span><span class="grow">'+esc(g.nome)+'</span>'+(isAdmin?'<button class="ghost small" data-setwins="'+g.id+'">🏆 '+vitoriasGrupo(g)+'</button>':'<span>🏆 '+vitoriasGrupo(g)+'</span>')+'</div>';
+if(g&&!champ&&(i===0||grupoDe(fila[i-1].id)!==g||isChamp(fila[i-1].id)))html+='<div class="grupo-divider" style="color:'+g.cor+'"><span class="grupo-dot" style="background:'+g.cor+'"></span><span class="grow">'+esc(g.nome)+'</span>'+(isAdmin?'<button class="ghost small" data-edit-team="'+g.id+'">✎</button><button class="ghost small" data-setwins="'+g.id+'">🏆 '+vitoriasGrupo(g)+'</button>':'<span>🏆 '+vitoriasGrupo(g)+'</span>')+'</div>';
 if(state.nextTeam&&!champ&&fila[i-1]&&isChamp(fila[i-1].id)&&!g)html+='<div class="queue-divider">Restante da fila</div>';
 if(!state.nextTeam&&i===1&&state.mode!=='times')html+='<div class="queue-divider">Restante da fila</div>';
 let meta=champ?metaChamp(p):g?g.nome:i===0?'⭐ Próximo a montar o time':(i+1)+'º da fila';
@@ -134,8 +135,16 @@ let aviso='';if(state.winLimit===2&&state.streak===1){['A','B'].forEach(t=>{if([
 $('matchLabel').textContent=aviso;
 $('liveStatus').textContent=(state.teams.A.length&&state.teams.B.length)?'Em andamento':'Aguardando';
 $('callNext').disabled=!isAdmin;
-let times=Object.entries(state.teamStats||{}).map(([chave,t])=>({chave:chave,...t})).sort((a,b)=>b.wins-a.wins||a.played-b.played);
-$('teamRanking').innerHTML=times.map((t,i)=>'<div class="player rank-team"><div class="rank-pos">'+(i===0?'🏆':(i+1)+'º')+'</div><div class="grow"><b>'+esc(nomeDoGrupoPorNomes(t.members)||('Time de '+t.captain))+'</b><div class="rank-members">'+t.members.map(esc).join(' • ')+'</div><div class="meta">'+t.played+' partidas</div></div>'+(isAdmin?'<button class="secondary small" data-setwins-team="'+t.chave+'">🏆 '+t.wins+' vitórias</button>':'<span class="pill green">'+t.wins+' vitórias</span>')+'</div>').join('')||'<div class="empty">Aparece depois da primeira partida encerrada.</div>';
+let mapa={};
+Object.entries(state.teamStats||{}).forEach(([chave,t])=>mapa[chave]={chave:chave,...t});
+(state.grupos||[]).forEach(g=>{let chave=chaveIds(g.membros);if(!mapa[chave])mapa[chave]={chave:chave,captain:(player(g.membros[0])||{}).name||g.nome,members:g.membros.map(id=>(player(id)||{}).name||'?'),wins:0,played:0}});
+let times=Object.values(mapa).sort((a,b)=>b.wins-a.wins||a.played-b.played);
+$('teamRanking').innerHTML=times.map((t,i)=>{
+let grupo=(state.grupos||[]).find(g=>chaveIds(g.membros)===t.chave);
+let classe=i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'';
+let pos=i===0?'🏆':i===1?'🥈':i===2?'🥉':(i+1)+'º';
+return'<div class="player rank-team '+classe+'"><div class="rank-pos">'+pos+'</div><div class="grow"><b>'+esc(grupo?grupo.nome:(nomeDoGrupoPorNomes(t.members)||('Time de '+t.captain)))+'</b><div class="rank-members">'+t.members.map(esc).join(' • ')+'</div><div class="meta">'+t.played+' partidas</div></div>'+(isAdmin&&grupo?'<button class="ghost small" data-edit-team="'+grupo.id+'">✎</button>':'')+(isAdmin?'<button class="secondary small" data-setwins-team="'+t.chave+'">🏆 '+t.wins+' vitórias</button>':'<span class="pill green">'+t.wins+' vitórias</span>')+'</div>';
+}).join('')||'<div class="empty">Aparece depois da primeira partida encerrada.</div>';
 }
 function openModal(h){$('modalRoot').innerHTML='<div class="modalback" id="modalBack"><div class="modal">'+h+'</div></div>';$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()}}
 function closeModal(){$('modalRoot').innerHTML=''}
@@ -211,11 +220,29 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-drag-id]'
 function chaveIds(ids){return [...ids].sort().join(',')}
 function vitoriasIds(ids){let t=(state.teamStats||{})[chaveIds(ids)];return t?t.wins:0}
 function vitoriasGrupo(g){return vitoriasIds(g.membros)}
+function abrirEditarTime(gid){
+if(!canEdit())return;let g=(state.grupos||[]).find(x=>x.id===gid);if(!g)return;let corSel=g.cor;
+openModal('<h2>✎ Editar time</h2><p class="sub">'+g.membros.map(id=>esc((player(id)||{}).name||'?')).join(' • ')+'</p><div class="field section"><label>Nome do time</label><input id="nomeTimeEdit" value="'+esc(g.nome)+'" placeholder="Ex: Os Brabos"></div><div class="field section"><label>Cor do time</label><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">'+PALETA.map(c=>'<button class="cor-opcao '+(c[0]===corSel?'sel':'')+'" data-cor="'+c[0]+'" title="'+c[1]+'" style="background:'+c[0]+'"></button>').join('')+'</div></div><div class="section inline"><button id="saveTeamEdit">Salvar</button><button class="ghost" id="cancelTeamEdit">Cancelar</button></div>');
+document.querySelectorAll('[data-cor]').forEach(b=>b.onclick=()=>{corSel=b.dataset.cor;document.querySelectorAll('[data-cor]').forEach(x=>x.classList.toggle('sel',x===b))});
+$('cancelTeamEdit').onclick=closeModal;
+$('saveTeamEdit').onclick=()=>{let nome=$('nomeTimeEdit').value.trim();if(!nome)return toast('Coloca um nome pro time.');g.nome=nome;g.cor=corSel;closeModal();save();toast('✎ Time agora é '+nome+'.')};
+}
 function abrirVitoriasIds(ids,nome){
-if(!canEdit()||!ids.length)return;let atual=vitoriasIds(ids);
-openModal('<h2>🏆 Vitórias do '+esc(nome)+'</h2><p class="sub">'+ids.map(id=>esc((player(id)||{}).name||'?')).join(' • ')+'<br>Quantas partidas esse time já ganhou hoje?</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px">'+Array.from({length:13},(_,n)=>'<button data-winnum="'+n+'" style="padding:16px 0;font-size:18px;'+(n===atual?'background:#f59e0b;color:#fff':'background:var(--accent2);color:var(--ink)')+'">'+n+'</button>').join('')+'</div><div class="section"><button class="ghost" id="closeWins" style="width:100%">Cancelar</button></div>');
+if(!canEdit()||!ids.length)return;
+let atual=(state.teamStats||{})[chaveIds(ids)]||{wins:0,played:0};
+let vitorias=atual.wins||0,partidas=atual.played||0;
+function botoesNum(atributo,valor){return Array.from({length:13},(_,n)=>'<button data-'+atributo+'="'+n+'" style="padding:14px 0;font-size:17px;'+(n===valor?'background:#f59e0b;color:#fff':'background:var(--accent2);color:var(--ink)')+'">'+n+'</button>').join('')}
+function desenhar(){
+openModal('<h2>🏆 '+esc(nome)+'</h2><p class="sub">'+ids.map(id=>esc((player(id)||{}).name||'?')).join(' • ')+'</p>'+
+'<div class="section"><b>Vitórias: '+vitorias+'</b><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px">'+botoesNum('winnum',vitorias)+'</div></div>'+
+'<div class="section"><b>Partidas jogadas: '+partidas+'</b><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px">'+botoesNum('playnum',partidas)+'</div></div>'+
+'<div class="section inline"><button id="saveWins">Salvar</button><button class="ghost" id="closeWins">Cancelar</button></div>');
+document.querySelectorAll('[data-winnum]').forEach(b=>b.onclick=()=>{vitorias=Number(b.dataset.winnum);if(partidas<vitorias)partidas=vitorias;desenhar()});
+document.querySelectorAll('[data-playnum]').forEach(b=>b.onclick=()=>{partidas=Number(b.dataset.playnum);if(vitorias>partidas)vitorias=partidas;desenhar()});
 $('closeWins').onclick=closeModal;
-document.querySelectorAll('[data-winnum]').forEach(b=>b.onclick=()=>{let novo=Number(b.dataset.winnum),chave=chaveIds(ids);if(!state.teamStats)state.teamStats={};if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||nome,members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].wins=novo;state.teamStats[chave].played=Math.max(state.teamStats[chave].played,novo);closeModal();save();toast('🏆 '+nome+': '+novo+(novo===1?' vitória':' vitórias')+' registradas.')});
+$('saveWins').onclick=()=>{let chave=chaveIds(ids);if(!state.teamStats)state.teamStats={};if(!state.teamStats[chave])state.teamStats[chave]={captain:(player(ids[0])||{}).name||nome,members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,played:0};state.teamStats[chave].wins=vitorias;state.teamStats[chave].played=partidas;closeModal();save();toast('🏆 '+nome+': '+vitorias+' vitórias em '+partidas+' partidas.')};
+}
+desenhar();
 }
 function abrirVitorias(gid){let g=(state.grupos||[]).find(x=>x.id===gid);if(g)abrirVitoriasIds(g.membros,g.nome)}
 function importarTimes(){
@@ -285,9 +312,10 @@ if(selBlue.length===tamanho)toast('🔵 Time azul pronto. Segura um deles e arra
 return}
 ultimoToque={id:id,t:agora};
 }
+let et=e.target.closest('[data-edit-team]');if(et){abrirEditarTime(et.dataset.editTeam);return}
 let vw=e.target.closest('[data-setwins]');if(vw){abrirVitorias(vw.dataset.setwins);return}
 let vn=e.target.closest('[data-setwins-next]');if(vn&&state.nextTeam){abrirVitoriasIds(state.nextTeam.members,'Time de '+state.nextTeam.captainName);return}
-let vt=e.target.closest('[data-setwins-team]');if(vt){let ids=vt.dataset.setwinsTeam.split(',');let t=(state.teamStats||{})[vt.dataset.setwinsTeam];abrirVitoriasIds(ids,t?(nomeDoGrupoPorNomes(t.members)||('Time de '+t.captain)):'time');return}
+let vt=e.target.closest('[data-setwins-team]');if(vt){let ids=vt.dataset.setwinsTeam.split(',');let grupo=(state.grupos||[]).find(g=>chaveIds(g.membros)===vt.dataset.setwinsTeam);let t=(state.teamStats||{})[vt.dataset.setwinsTeam];abrirVitoriasIds(ids,grupo?grupo.nome:t?(nomeDoGrupoPorNomes(t.members)||('Time de '+t.captain)):'time');return}
 let b=e.target.closest('[data-remove],[data-edit],[data-subout],[data-plus],[data-minus]');if(!b)return;
 if(b.dataset.plus){if(canEdit()){state.score[b.dataset.plus]++;save()}return}
 if(b.dataset.minus){if(canEdit()){state.score[b.dataset.minus]=Math.max(0,state.score[b.dataset.minus]-1);save()}return}
