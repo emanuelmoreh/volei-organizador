@@ -304,13 +304,13 @@ $('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.create
 const copyLink=()=>{if(navigator.clipboard)navigator.clipboard.writeText(eventLink()).then(()=>toast('Link copiado.'));else prompt('Copie:',eventLink())};
 $('shareBtn').onclick=copyLink;$('copyShareLink').onclick=copyLink;
 $('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'VÔLEI',text:'Acompanhe o placar.',url:eventLink()})}catch(e){}}else copyLink()};
-$('adminBtn').onclick=async()=>{if(isAdmin){isAdmin=false;render();return}try{let email=prompt('E-mail do organizador:');if(!email)return;let password=prompt('Senha:');if(!password)return;await cloud.signIn(email,password);isAdmin=true;render()}catch(e){toast('Erro ao entrar: '+e.message)}};
+$('adminBtn').onclick=async()=>{if(isAdmin){try{await cloud.signOut()}catch(e){}isAdmin=false;render();toast('Você saiu. Agora está como espectador.');return}try{let email=prompt('E-mail do organizador:');if(!email)return;let password=prompt('Senha:');if(!password)return;await cloud.signIn(email,password);isAdmin=true;render()}catch(e){toast('Erro ao entrar: '+e.message)}};
 clock();setInterval(clock,1000);render();
 try{
 const mods=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')]);
 const app=mods[0].initializeApp(firebaseConfig),db=mods[1].getFirestore(app),auth=mods[2].getAuth(app);
 const ref=mods[1].doc(db,'events',EVENT_ID);
-cloud={signIn:(e,p)=>mods[2].signInWithEmailAndPassword(auth,e,p),save:d=>mods[1].setDoc(ref,d)};
+cloud={signIn:(e,p)=>mods[2].signInWithEmailAndPassword(auth,e,p),signOut:()=>mods[2].signOut(auth),save:d=>mods[1].setDoc(ref,d)};
 cloudReady=true;
 mods[2].onAuthStateChanged(auth,async u=>{isAdmin=!!u;if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else state=Object.assign(emptyState(),snap.data())}render()});
 mods[1].onSnapshot(ref,s=>{if(s.exists()&&!isAdmin){state=Object.assign(emptyState(),s.data());localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
