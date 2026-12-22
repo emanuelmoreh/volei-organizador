@@ -6,7 +6,8 @@
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#6b7280;--line:#e5e9f0;--accent:#2563eb;--accent2:#dbeafe;--shadow:0 8px 28px #1720330c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}body.dark{--bg:#0c1220;--panel:#151e2f;--ink:#edf2fb;--muted:#a2aec1;--line:#2b3850;--accent:#78a8ff;--accent2:#1e355a}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:#fff;font-weight:650}button.secondary{background:var(--accent2);color:var(--accent)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#fee2e2;color:#991b1b}button.small{padding:7px 10px;font-size:13px;border-radius:9px}button:disabled{opacity:.45}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--panel);color:var(--ink)}textarea{min-height:130px}.wrap{max-width:1180px;margin:auto;padding:22px 22px 0}.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;min-height:66px}.brand{display:flex;flex-direction:column;gap:3px}.brand img{height:54px;width:auto;max-width:36vw;border-radius:14px;object-fit:cover;display:block}.brand-sub{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:800;white-space:nowrap}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;margin-left:auto}.clockwrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:17px;margin:0 0 5px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.section{margin-top:15px}.player-list{display:grid;gap:7px}.player{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;min-width:0}.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent2);color:var(--accent);display:grid;place-items:center;font-weight:750;flex:none}.pname{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta{font-size:12px;color:var(--muted)}.grow{flex:1;min-width:0}.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:var(--accent2);color:var(--accent);white-space:nowrap}.pill.green{background:#dcfce7;color:#166534}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.clock{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}.score-vs{font-weight:800;font-size:20px}.score-roster{display:grid;gap:8px;margin-top:10px;text-align:left}.score-roster .player{padding:7px 9px}.qr-panel{max-width:560px;margin:auto;text-align:center}.qr-image{display:block;width:min(280px,75vw);margin:18px auto;padding:12px;background:#fff;border-radius:16px}.qr-link{overflow-wrap:anywhere;font-size:12px;color:var(--muted);padding:10px;background:var(--bg);border-radius:10px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:650}.inline{display:flex;gap:8px}.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:10}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border-radius:18px;padding:20px}.checkrow{display:flex;align-items:center;gap:9px;padding:8px;border-bottom:1px solid var(--line)}.checkrow input{width:auto}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:11px 16px;border-radius:12px;z-index:60;max-width:92vw;text-align:center}.footer{display:none}
 main{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;height:calc(100dvh - 132px)}main::-webkit-scrollbar{display:none}main>section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;padding-bottom:96px;scrollbar-width:none}main>section::-webkit-scrollbar{display:none}
-.tabs{position:fixed;z-index:8;left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,calc(100% - 24px));padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 35px #0002;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tab{padding:10px 3px;font-size:12px;border-radius:12px;background:var(--panel);color:var(--muted);border:1px solid var(--line);white-space:nowrap}.tab.active{background:var(--accent);color:#fff}
+.tabs{position:fixed;z-index:8;left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,calc(100% - 24px));padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 35px #0002;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tab{padding:10px 3px;font-size:12px;border-radius:12px;background:var(--panel);color:var(--muted);border:1px solid var(--line);white-space:nowrap}.tab.active{background:var(--accent);color:#fff}
+#gearBtn{font-size:19px;line-height:1;padding:8px 11px}
 .admin-only{display:none!important}.admin-mode .admin-only{display:initial!important}.admin-mode .admin-only.row{display:flex!important}.admin-mode .admin-only.grid{display:grid!important}.admin-mode .admin-only.block{display:block!important}.admin-mode .admin-only.inline{display:flex!important}
 body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.admin-mode) [data-subout],body:not(.admin-mode) #callNext,body:not(.admin-mode) #finishMatch,body:not(.admin-mode) #setupTeams,body:not(.admin-mode) #resetStats,body:not(.admin-mode) #importBtn,body:not(.admin-mode) #addPlayer,body:not(.admin-mode) #saveSettings,body:not(.admin-mode) #exportData,body:not(.admin-mode) #clearAll,body:not(.admin-mode) #newName,body:not(.admin-mode) #fsBtn{display:none!important}
 #modeLabel{display:none;font-size:11px;color:var(--muted)}.admin-mode #modeLabel{display:block}
@@ -24,12 +25,12 @@ body:not(.admin-mode) [data-remove],body:not(.admin-mode) [data-edit],body:not(.
 .rank-2{border:0!important;background:linear-gradient(120deg,#f8fafc,#e2e8f0 45%,#94a3b8)!important;color:#1e293b!important}.rank-2 .rank-members,.rank-2 .meta{color:#475569!important;font-weight:600}
 .rank-3{border:0!important;background:linear-gradient(120deg,#fff7ed,#fdba74 45%,#c2703d)!important;color:#431407!important}.rank-3 .rank-members,.rank-3 .meta{color:#7c2d12!important;font-weight:600}
 .cor-opcao{width:46px;height:46px;border-radius:50%;padding:0;border:3px solid transparent}.cor-opcao.sel{border-color:var(--ink);transform:scale(1.12)}
-body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .top{justify-content:center}
+body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{display:none}
 @media(max-width:800px){.wrap{padding:14px 14px 0}.grid{grid-template-columns:1fr}main{height:calc(100dvh - 116px)}}@media(max-width:560px){.actions #shareBtn{display:none}.brand img{height:48px}.clock{font-size:21px}}@media(max-width:440px){.wrap{padding:12px 12px 0}.tab{font-size:11px;padding:10px 1px}.panel{padding:14px}#tab-live .panel:first-child{padding:18px 12px}.score-side{padding:12px 5px}#modeLabel{display:none!important}main{height:calc(100dvh - 112px)}}
 </style></head><body>
 <div class="wrap">
-<header class="top"><div class="brand"><img src="https://emanuelmoreh.github.io/volei-organizador/capa.jpg" alt="Vôlei Ao Vivo"><div id="modeLabel">Modo Organizador Ativo</div></div><div class="clockwrap"><div class="clock" id="manausClock">--:--:--</div><div class="brand-sub" id="diaSemana">hoje</div></div><div class="actions"><button class="ghost small" id="themeBtn">☾ Tema</button><button class="secondary small" id="shareBtn">↗ Compartilhar</button></div></header>
-<nav class="tabs"><button class="tab active" data-tab="live">🏐 Ao vivo</button><button class="tab" data-tab="ranking">🏆 Ranking</button><button class="tab" data-tab="share">▦ QR Code</button><button class="tab" data-tab="settings">⚙ Configuração</button></nav>
+<header class="top"><div class="brand"><img src="https://emanuelmoreh.github.io/volei-organizador/capa.jpg" alt="Vôlei Ao Vivo"><div id="modeLabel">Modo Organizador Ativo</div></div><div class="clockwrap"><div class="clock" id="manausClock">--:--:--</div><div class="brand-sub" id="diaSemana">hoje</div></div><div class="actions"><button class="ghost small" id="themeBtn">☾ Tema</button><button class="ghost small" id="gearBtn" title="Configuração">⚙</button><button class="secondary small" id="shareBtn">↗ Compartilhar</button></div></header>
+<nav class="tabs"><button class="tab active" data-tab="live">🏐 Ao vivo</button><button class="tab" data-tab="ranking">🏆 Ranking</button><button class="tab" data-tab="share">▦ QR Code</button></nav>
 <main id="carrossel">
 <section id="tab-live"><div class="grid"><div>
 <div class="panel"><div class="row between"><div><h2>Placar ao vivo</h2><div class="sub" id="matchLabel"></div></div><div class="row"><span class="pill" id="liveStatus">Aguardando</span><button id="fsBtn">⛶</button></div></div>
@@ -51,12 +52,6 @@ body.only-clock .brand,body.only-clock .actions{display:none}body.only-clock .to
 <div class="panel"><div class="row between"><div><h2>🏆 Ranking por time</h2><div class="sub">Cada combinação de jogadores é um time.</div></div><button class="ghost small admin-only" id="resetStats">Zerar</button></div><div id="teamRanking" class="player-list section"></div></div>
 </section>
 <section id="tab-share"><div class="panel qr-panel"><h2>Compartilhar partida</h2><p class="sub">Aponte a câmera para o QR Code.</p><img id="shareQr" class="qr-image"><div id="qrStatus" class="sub"></div><div id="shareUrl" class="qr-link section"></div><div class="section inline" style="justify-content:center"><button id="copyShareLink">Copiar link</button><button class="ghost" id="nativeShare">Compartilhar</button></div></div></section>
-<section id="tab-settings">
-<div class="panel" style="margin-bottom:16px"><h2>Organizador</h2><p class="sub" id="adminStatus">Você está como espectador.</p><div class="section"><button id="adminBtn">🔒 Entrar como organizador</button></div></div>
-<div class="grid admin-only">
-<div class="panel"><h2>Configuração da partida</h2><div class="field section"><label>Nome do encontro</label><input id="eventName"></div><div class="field section"><label>Modo de jogo</label><select id="modoJogo"><option value="individual">Individual: primeiro da fila monta o time</option><option value="times">Times definidos: quartetos prontos com cor</option></select></div><div class="field section"><label>Jogadores por time</label><select id="teamSize"><option value="2">2×2</option><option value="4" selected>4×4</option><option value="6">6×6</option></select></div><div class="field section"><label>Rotação</label><select id="rotation"><option value="loser">Perdedor sai, vencedor fica</option><option value="manual">Organizador decide</option></select></div><div class="field section"><label>Regra das 2 vitórias</label><select id="winLimit"><option value="0">Desligada</option><option value="2">Ligada: ganhou 2, sai pra marcar</option></select></div><div class="section"><button id="saveSettings">Salvar</button></div></div>
-<div class="panel"><h2>Dados</h2><div class="field section"><label>ID do encontro</label><input id="eventId" readonly></div><div class="section"><button class="ghost" id="exportData">Exportar backup JSON</button></div><div class="section"><button class="danger small" id="clearAll">Apagar dados deste navegador</button></div></div>
-</div></section>
 </main><div class="footer">VÔLEI</div></div>
 <div id="fsScore"><button id="fsClose">×</button><div class="fs-bar"><span id="fsClock">--:--</span><button id="fsSwap">⇄</button></div><div class="fs-half azul" id="fsLeft"><div class="fs-team" id="fsLeftName">Time A</div><div class="fs-num" id="fsLeftScore">0</div><button class="fs-minus" id="fsLeftMinus">−</button></div><div class="fs-half vermelho" id="fsRight"><div class="fs-team" id="fsRightName">Time B</div><div class="fs-num" id="fsRightScore">0</div><button class="fs-minus" id="fsRightMinus">−</button></div></div>
 <div id="modalRoot"></div><div id="toastRoot"></div>
@@ -65,7 +60,7 @@ const firebaseConfig={apiKey:"AIzaSyALcfwCtcZtnHioCU-rHgMJg_OahyRKx8U",authDomai
 const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-volei';
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',mode:'individual',grupos:[],players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
-let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live',authConhecido=false,processandoAdmin=false;
+let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live',authConhecido=false,processandoAdmin=false,configAberta=false;
 const PALETA=[['#2563eb','Azul'],['#dc2626','Vermelho'],['#16a34a','Verde'],['#9333ea','Roxo'],['#ea580c','Laranja'],['#0891b2','Ciano'],['#db2777','Rosa'],['#ca8a04','Amarelo'],['#0f766e','Verde-água'],['#111827','Preto']];
 function load(){try{return{...emptyState(),...JSON.parse(localStorage.getItem('volei:'+EVENT_ID)||'{}')}}catch{return emptyState()}}
 function save(){state.updatedAt=Date.now();localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render();if(cloudReady&&isAdmin)cloud.save(state).catch(e=>toast(e.message))}
@@ -86,7 +81,7 @@ function addOne(name){name=name.trim().replace(/^[-•\d.\s]+/,'').replace(/[�
 function garantirJogador(name){name=name.trim().replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/\s*(✅|💸|🏐)+.*$/u,'').trim();if(!name)return null;let p=state.players.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!p){p={id:uid(),name:name};state.players.push(p)}return p}
 function parseNames(raw){const out=[];for(let line of raw.split(/\n+/)){let s=line.trim();if(!s)continue;if(/lista de convidados/i.test(s))continue;if(/^(local|horário|horario|valor|pix|nome:|banco:|enviar|lista de domingo|📍|🕗|💰|📌|🏦)/i.test(s)||/\d+\s*pessoas/i.test(s))continue;s=s.replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/\s*(✅|💸|🏐|☑️|✔️)+.*$/u,'').replace(/^[•\-\s]+/,'').trim();if(s&&s.length<=45&&!/[📍🕗💰📌🏦]/u.test(s))out.push(s)}return[...new Set(out)]}
 function parseTimesDefinidos(raw){let times=[],atual=null;for(let linhaBruta of raw.split(/\n+/)){let linha=linhaBruta.trim();if(!linha)continue;let cabecalho=linha.match(/\btime\s*([0-9]+|[a-z])\b/i);let ehCabecalho=cabecalho&&!/^\d+\s*[.)]/.test(linha)&&linha.replace(/[^\p{L}\p{N}]/gu,'').length<=12;if(ehCabecalho){atual={nome:'Time '+cabecalho[1].toUpperCase(),nomes:[]};times.push(atual);continue}if(!atual)continue;if(/local\s*:|hor[aá]rio\s*:|sorteio|bom jogo|valor\s*:|pix\s*:/i.test(linha))continue;let nome=linha.replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/^[•🔹🔸\-–—\s]+/u,'').replace(/\s*(✅|💸|🏐|🩵|💙)+.*$/u,'').trim();if(!nome||nome.length>45||!/\p{L}/u.test(nome)||/^(local|hor[aá]rio|sorteio|bom jogo)/i.test(nome))continue;atual.nomes.push(nome)}times=times.filter(t=>t.nomes.length);if(times.length)return times;return raw.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(bloco=>{let linhas=bloco.split(/\n+/).map(l=>l.trim()).filter(Boolean),nome=null;if(linhas.length>1&&(/^(time|equipe)\b/i.test(linhas[0])||/:$/.test(linhas[0]))){nome=linhas[0].replace(/:$/,'').trim();linhas=linhas.slice(1)}return{nome:nome,nomes:linhas}}).filter(t=>t.nomes.length)}
-function canEdit(){if(!isAdmin){toast('Entre como organizador em Configuração.');return false}return true}
+function canEdit(){if(!isAdmin){toast('Toque na engrenagem ⚙ e entre como organizador.');return false}return true}
 function botoes(p){return isAdmin?'<button class="ghost small" data-edit="'+p.id+'">✎</button><button class="danger small" data-remove="'+p.id+'">×</button>':''}
 function eventLink(){const u=new URL(location.href);u.searchParams.set('evento',EVENT_ID);u.hash='';return u.href}
 function updateShareQr(){const url=eventLink();$('shareUrl').textContent=url;if(location.protocol==='file:'){$('shareQr').classList.add('hidden');return}$('shareQr').classList.remove('hidden');const src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(url);if($('shareQr').src!==src)$('shareQr').src=src;$('qrStatus').textContent='QR Code pronto.'}
@@ -96,13 +91,11 @@ function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)sta
 function renderFs(){let esq=fsTrocado?'B':'A',dir=fsTrocado?'A':'B';$('fsLeft').className='fs-half '+(esq==='A'?'azul':'vermelho');$('fsRight').className='fs-half '+(dir==='A'?'azul':'vermelho');$('fsLeftName').textContent=nomeTime(esq);$('fsRightName').textContent=nomeTime(dir);$('fsLeftScore').textContent=state.score[esq];$('fsRightScore').textContent=state.score[dir]}
   function render(){
 document.body.classList.toggle('admin-mode',isAdmin);
-$('adminBtn').disabled=processandoAdmin||!authConhecido;
-$('adminBtn').textContent=processandoAdmin?'⏳ Aguarde...':!authConhecido?'⏳ Verificando login...':isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';
-$('adminStatus').textContent=!authConhecido?'Verificando se você já está logado...':isAdmin?'Você pode editar placar, lista, times e vitórias.':'Você está como espectador.';
+let ab=$('adminBtn');
+if(ab){ab.disabled=processandoAdmin||!authConhecido;ab.textContent=processandoAdmin?'⏳ Aguarde...':!authConhecido?'⏳ Verificando login...':isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador'}
+let ast=$('adminStatus');
+if(ast)ast.textContent=!authConhecido?'Verificando se você já está logado...':isAdmin?'Você pode editar placar, lista, times e vitórias.':'Você está como espectador.';
 $('listCount').textContent='('+state.players.length+')';
-$('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('modoJogo').value=state.mode||'individual';$('eventId').value=EVENT_ID;
-$('callNext').textContent=state.mode==='times'?'＋ Importar times definidos':'Montar times';
-$('importBtn').textContent=state.mode==='times'?'Colar times':'Colar lista';
 updateShareQr();renderFs();
 selRed=selRed.filter(id=>state.queue.includes(id));selBlue=selBlue.filter(id=>state.queue.includes(id));
 let fila=state.queue.map(id=>player(id)).filter(Boolean);
@@ -146,8 +139,47 @@ let pos=i===0?'🏆':i===1?'🥈':i===2?'🥉':(i+1)+'º';
 return'<div class="player rank-team '+classe+'"><div class="rank-pos">'+pos+'</div><div class="grow"><b>'+esc(grupo?grupo.nome:(nomeDoGrupoPorNomes(t.members)||('Time de '+t.captain)))+'</b><div class="rank-members">'+t.members.map(esc).join(' • ')+'</div><div class="meta">'+t.played+' partidas</div></div>'+(isAdmin&&grupo?'<button class="ghost small" data-edit-team="'+grupo.id+'">✎</button>':'')+(isAdmin?'<button class="secondary small" data-setwins-team="'+t.chave+'">🏆 '+t.wins+' vitórias</button>':'<span class="pill green">'+t.wins+' vitórias</span>')+'</div>';
 }).join('')||'<div class="empty">Aparece depois da primeira partida encerrada.</div>';
 }
-function openModal(h){$('modalRoot').innerHTML='<div class="modalback" id="modalBack"><div class="modal">'+h+'</div></div>';$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()}}
-function closeModal(){$('modalRoot').innerHTML=''}
+function openModal(h){configAberta=false;$('modalRoot').innerHTML='<div class="modalback" id="modalBack"><div class="modal">'+h+'</div></div>';$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()}}
+function closeModal(){configAberta=false;$('modalRoot').innerHTML=''}
+function abrirConfig(){
+configAberta=true;
+openModal('<div class="row between"><h2 style="margin:0">⚙ Configuração</h2><button class="ghost small" id="closeConfig">×</button></div>'+
+'<div class="section"><h3 style="margin:0 0 4px">Organizador</h3><p class="sub" id="adminStatus"></p><div class="section"><button id="adminBtn"></button></div></div>'+
+(isAdmin?
+'<div class="section" style="border-top:1px solid var(--line);padding-top:15px"><h3 style="margin:0">Configuração da partida</h3>'+
+'<div class="field section"><label>Nome do encontro</label><input id="eventName"></div>'+
+'<div class="field section"><label>Modo de jogo</label><select id="modoJogo"><option value="individual">Individual: primeiro da fila monta o time</option><option value="times">Times definidos: quartetos prontos com cor</option></select></div>'+
+'<div class="field section"><label>Jogadores por time</label><select id="teamSize"><option value="2">2×2</option><option value="4">4×4</option><option value="6">6×6</option></select></div>'+
+'<div class="field section"><label>Rotação</label><select id="rotation"><option value="loser">Perdedor sai, vencedor fica</option><option value="manual">Organizador decide</option></select></div>'+
+'<div class="field section"><label>Regra das 2 vitórias</label><select id="winLimit"><option value="0">Desligada</option><option value="2">Ligada: ganhou 2, sai pra marcar</option></select></div>'+
+'<div class="section"><button id="saveSettings">Salvar</button></div></div>'+
+'<div class="section" style="border-top:1px solid var(--line);padding-top:15px"><h3 style="margin:0">Dados</h3>'+
+'<div class="field section"><label>ID do encontro</label><input id="eventId" readonly></div>'+
+'<div class="section"><button class="ghost" id="exportData">Exportar backup JSON</button></div>'+
+'<div class="section"><button class="danger small" id="clearAll">Apagar dados deste navegador</button></div></div>'
+:'<p class="sub section">Entre como organizador pra ver as configurações da partida.</p>'));
+configAberta=true;
+$('closeConfig').onclick=closeModal;
+$('adminBtn').onclick=entrarSairAdmin;
+if(isAdmin){
+$('eventName').value=state.eventName;$('modoJogo').value=state.mode||'individual';$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('eventId').value=EVENT_ID;
+$('saveSettings').onclick=()=>{if(!canEdit())return;state.eventName=$('eventName').value.trim()||'VÔLEI';state.mode=$('modoJogo').value;state.teamSize=Number($('teamSize').value);state.rotation=$('rotation').value;state.winLimit=Number($('winLimit').value);save();toast(state.mode==='times'?'Modo times definidos ativado. Cola os quartetos na Lista.':'Modo individual ativado.')};
+$('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='backup-volei.json';a.click()};
+$('clearAll').onclick=()=>{if(canEdit()&&confirm('Apagar tudo?')){state=emptyState();selRed=[];selBlue=[];closeModal();save()}};
+}
+render();
+}
+async function entrarSairAdmin(){
+if(processandoAdmin||!authConhecido||!cloud)return;
+processandoAdmin=true;render();
+try{
+if(isAdmin){await cloud.signOut();isAdmin=false;toast('Você saiu. Agora está como espectador.')}
+else{let email=prompt('E-mail do organizador:');if(email){let password=prompt('Senha:');if(password){await cloud.signIn(email,password);isAdmin=true;authConhecido=true}}}
+}catch(e){toast('Erro: '+e.message)}
+processandoAdmin=false;
+if(configAberta)abrirConfig();else render();
+}
+$('gearBtn').onclick=abrirConfig;
 $('fsBtn').onclick=async()=>{if(!canEdit())return;$('fsScore').classList.add('open');renderFs();try{await document.documentElement.requestFullscreen()}catch(e){}try{await screen.orientation.lock('landscape')}catch(e){}};
 async function fecharFs(){$('fsScore').classList.remove('open');try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)try{await document.exitFullscreen()}catch(e){}}
 $('fsClose').onclick=fecharFs;
@@ -286,12 +318,14 @@ if(vencedorSai){state.queue=idsV.filter(id=>!state.queue.includes(id)).concat(st
 if(!state.nextTeam&&champAnterior&&champAnterior.members.every(id=>state.queue.includes(id))){state.nextTeam=champAnterior;state.queue=champAnterior.members.concat(state.queue.filter(id=>!champAnterior.members.includes(id)))}
 state.score={A:0,B:0};save();toast(msg);
 }
-const ABAS=['live','ranking','share','settings'];
-function marcarAba(nome){abaAtual=nome;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===nome));document.body.classList.toggle('only-clock',nome!=='live')}
+const ABAS=['live','ranking','share'];
+function marcarAba(nome){abaAtual=nome;try{sessionStorage.setItem('volei-aba:'+EVENT_ID,nome)}catch(e){}document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===nome));document.body.classList.toggle('only-clock',nome!=='live')}
 function irParaAba(nome){let i=ABAS.indexOf(nome);if(i<0)return;marcarAba(nome);let c=$('carrossel');c.scrollTo({left:i*c.clientWidth,behavior:'smooth'})}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>irParaAba(b.dataset.tab));
 let rolando=null;
 $('carrossel').addEventListener('scroll',()=>{clearTimeout(rolando);rolando=setTimeout(()=>{let c=$('carrossel'),i=Math.round(c.scrollLeft/c.clientWidth);if(ABAS[i]&&ABAS[i]!==abaAtual)marcarAba(ABAS[i])},60)},{passive:true});
+let abaSalva=null;try{abaSalva=sessionStorage.getItem('volei-aba:'+EVENT_ID)}catch(e){}
+if(ABAS.includes(abaSalva)&&abaSalva!=='live'){marcarAba(abaSalva);requestAnimationFrame(()=>{let c=$('carrossel');c.scrollLeft=ABAS.indexOf(abaSalva)*c.clientWidth})}
 $('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('volei-dark',document.body.classList.contains('dark'))};
 if(localStorage.getItem('volei-dark')==='true')document.body.classList.add('dark');
 $('addPlayer').onclick=()=>{if(!canEdit())return;let nome=$('newName').value;if(addOne(nome)){$('newName').value='';save();toast(nome.trim()+' entrou no final da fila.')}else toast('Nome vazio ou repetido.')};
@@ -326,22 +360,10 @@ if(b.dataset.subout)substitute(b.dataset.subout);
 $('setupTeams').onclick=teamSetup;
 $('callNext').onclick=()=>{if(state.mode==='times')importarTimes();else teamSetup()};
 $('finishMatch').onclick=finishMatch;
-$('saveSettings').onclick=()=>{if(!canEdit())return;state.eventName=$('eventName').value.trim()||'VÔLEI';state.mode=$('modoJogo').value;state.teamSize=Number($('teamSize').value);state.rotation=$('rotation').value;state.winLimit=Number($('winLimit').value);save();toast(state.mode==='times'?'Modo times definidos ativado. Cola os quartetos na Lista.':'Modo individual ativado.')};
 $('resetStats').onclick=()=>{if(canEdit()&&confirm('Zerar o ranking por time?')){state.teamStats={};state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;selRed=[];selBlue=[];save()}};
-$('clearAll').onclick=()=>{if(canEdit()&&confirm('Apagar tudo?')){state=emptyState();selRed=[];selBlue=[];save()}};
-$('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='backup-volei.json';a.click()};
 const copyLink=()=>{if(navigator.clipboard)navigator.clipboard.writeText(eventLink()).then(()=>toast('Link copiado.'));else prompt('Copie:',eventLink())};
 $('shareBtn').onclick=copyLink;$('copyShareLink').onclick=copyLink;
 $('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'VÔLEI',text:'Acompanhe o placar.',url:eventLink()})}catch(e){}}else copyLink()};
-$('adminBtn').onclick=async()=>{
-if(processandoAdmin||!authConhecido||!cloud)return;
-processandoAdmin=true;render();
-try{
-if(isAdmin){await cloud.signOut();isAdmin=false;toast('Você saiu. Agora está como espectador.')}
-else{let email=prompt('E-mail do organizador:');if(email){let password=prompt('Senha:');if(password){await cloud.signIn(email,password);isAdmin=true;authConhecido=true}}}
-}catch(e){toast('Erro: '+e.message)}
-processandoAdmin=false;render();
-};
 clock();setInterval(clock,1000);render();
 try{
 const mods=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')]);
@@ -352,7 +374,7 @@ cloudReady=true;
 mods[2].onAuthStateChanged(auth,async u=>{
 authConhecido=true;isAdmin=!!u;render();
 if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else state=Object.assign(emptyState(),snap.data())}
-render();
+if(configAberta)abrirConfig();else render();
 });
 mods[1].onSnapshot(ref,s=>{if(s.exists()&&authConhecido&&!isAdmin&&!processandoAdmin){state=Object.assign(emptyState(),s.data());localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
 }catch(e){console.warn('Firebase:',e);authConhecido=true;render();toast('Sem conexão com o Firebase.')}
