@@ -63,7 +63,7 @@ const firebaseConfig={apiKey:"AIzaSyALcfwCtcZtnHioCU-rHgMJg_OahyRKx8U",authDomai
 const EVENT_ID=new URLSearchParams(location.search).get('evento')||'domingo-volei';
 const $=id=>document.getElementById(id),uid=()=>Math.random().toString(36).slice(2,10);
 const emptyState=()=>({eventName:'VÔLEI',teamSize:4,rotation:'loser',mode:'individual',grupos:[],players:[],teams:{A:[],B:[]},queue:[],score:{A:0,B:0},history:[],teamStats:{},matchNo:0,winLimit:0,streakKey:'',streak:0,nextTeam:null,organizers:[],updatedAt:Date.now()});
-let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live';
+let state=load(),isAdmin=false,cloud=null,cloudReady=false,fsTrocado=false,destaqueId=null,selRed=[],selBlue=[],ultimoToque={id:null,t:0},acabouDeArrastar=0,abaAtual='live',authConhecido=false,processandoAdmin=false;
 const PALETA=[['#2563eb','Azul'],['#dc2626','Vermelho'],['#16a34a','Verde'],['#9333ea','Roxo'],['#ea580c','Laranja'],['#0891b2','Ciano'],['#db2777','Rosa'],['#ca8a04','Amarelo']];
 function load(){try{return{...emptyState(),...JSON.parse(localStorage.getItem('volei:'+EVENT_ID)||'{}')}}catch{return emptyState()}}
 function save(){state.updatedAt=Date.now();localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render();if(cloudReady&&isAdmin)cloud.save(state).catch(e=>toast(e.message))}
@@ -95,8 +95,9 @@ function registrarTime(ids,venceu){if(!ids.length)return;if(!state.teamStats)sta
 function renderFs(){let esq=fsTrocado?'B':'A',dir=fsTrocado?'A':'B';$('fsLeft').className='fs-half '+(esq==='A'?'azul':'vermelho');$('fsRight').className='fs-half '+(dir==='A'?'azul':'vermelho');$('fsLeftName').textContent=nomeTime(esq);$('fsRightName').textContent=nomeTime(dir);$('fsLeftScore').textContent=state.score[esq];$('fsRightScore').textContent=state.score[dir]}
   function render(){
 document.body.classList.toggle('admin-mode',isAdmin);
-$('adminBtn').textContent=isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';
-$('adminStatus').textContent=isAdmin?'Você pode editar placar, lista, times e vitórias.':'Você está como espectador.';
+$('adminBtn').disabled=processandoAdmin||!authConhecido;
+$('adminBtn').textContent=processandoAdmin?'⏳ Aguarde...':!authConhecido?'⏳ Verificando login...':isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador';
+$('adminStatus').textContent=!authConhecido?'Verificando se você já está logado...':isAdmin?'Você pode editar placar, lista, times e vitórias.':'Você está como espectador.';
 $('listCount').textContent='('+state.players.length+')';
 $('eventName').value=state.eventName;$('teamSize').value=state.teamSize;$('rotation').value=state.rotation;$('winLimit').value=(state.winLimit===2?2:0);$('modoJogo').value=state.mode||'individual';$('eventId').value=EVENT_ID;
 $('callNext').textContent=state.mode==='times'?'＋ Importar times definidos':'Montar times';
@@ -304,7 +305,15 @@ $('exportData').onclick=()=>{let a=document.createElement('a');a.href=URL.create
 const copyLink=()=>{if(navigator.clipboard)navigator.clipboard.writeText(eventLink()).then(()=>toast('Link copiado.'));else prompt('Copie:',eventLink())};
 $('shareBtn').onclick=copyLink;$('copyShareLink').onclick=copyLink;
 $('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'VÔLEI',text:'Acompanhe o placar.',url:eventLink()})}catch(e){}}else copyLink()};
-$('adminBtn').onclick=async()=>{if(isAdmin){try{await cloud.signOut()}catch(e){}isAdmin=false;render();toast('Você saiu. Agora está como espectador.');return}try{let email=prompt('E-mail do organizador:');if(!email)return;let password=prompt('Senha:');if(!password)return;await cloud.signIn(email,password);isAdmin=true;render()}catch(e){toast('Erro ao entrar: '+e.message)}};
+$('adminBtn').onclick=async()=>{
+if(processandoAdmin||!authConhecido||!cloud)return;
+processandoAdmin=true;render();
+try{
+if(isAdmin){await cloud.signOut();isAdmin=false;toast('Você saiu. Agora está como espectador.')}
+else{let email=prompt('E-mail do organizador:');if(email){let password=prompt('Senha:');if(password){await cloud.signIn(email,password);isAdmin=true;authConhecido=true}}}
+}catch(e){toast('Erro: '+e.message)}
+processandoAdmin=false;render();
+};
 clock();setInterval(clock,1000);render();
 try{
 const mods=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')]);
@@ -312,8 +321,12 @@ const app=mods[0].initializeApp(firebaseConfig),db=mods[1].getFirestore(app),aut
 const ref=mods[1].doc(db,'events',EVENT_ID);
 cloud={signIn:(e,p)=>mods[2].signInWithEmailAndPassword(auth,e,p),signOut:()=>mods[2].signOut(auth),save:d=>mods[1].setDoc(ref,d)};
 cloudReady=true;
-mods[2].onAuthStateChanged(auth,async u=>{isAdmin=!!u;if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else state=Object.assign(emptyState(),snap.data())}render()});
-mods[1].onSnapshot(ref,s=>{if(s.exists()&&!isAdmin){state=Object.assign(emptyState(),s.data());localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
-}catch(e){console.warn('Firebase:',e);toast('Sem conexão com o Firebase.')}
+mods[2].onAuthStateChanged(auth,async u=>{
+authConhecido=true;isAdmin=!!u;render();
+if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else state=Object.assign(emptyState(),snap.data())}
+render();
+});
+mods[1].onSnapshot(ref,s=>{if(s.exists()&&authConhecido&&!isAdmin&&!processandoAdmin){state=Object.assign(emptyState(),s.data());localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
+}catch(e){console.warn('Firebase:',e);authConhecido=true;render();toast('Sem conexão com o Firebase.')}
 </script>
 </body></html>
