@@ -50,7 +50,7 @@ body.only-clock .brand,body.only-clock #themeBtn,body.only-clock #shareBtn{displ
 <div class="section admin-only"><button class="ghost" id="setupTeams" style="width:100%">＋ Montar / ajustar times manualmente</button></div>
 </div></div></section>
 <section id="tab-ranking">
-<div class="panel"><div class="row between"><div><h2>🏆 Ranking por time</h2><div class="sub">Cada combinação de jogadores é um time.</div></div><button class="ghost small admin-only" id="resetStats">Zerar</button></div><div id="teamRanking" class="player-list section"></div></div>
+<div class="panel"><div class="row between"><h2>🏆 Ranking de times</h2><button class="ghost small admin-only" id="resetStats">Zerar</button></div><div id="teamRanking" class="player-list section"></div></div>
 </section>
 <section id="tab-share"><div class="panel qr-panel"><h2>Compartilhar partida</h2><p class="sub">Aponte a câmera para o QR Code.</p><img id="shareQr" class="qr-image"><div id="qrStatus" class="sub"></div><div id="shareUrl" class="qr-link section"></div><div class="section inline" style="justify-content:center"><button id="copyShareLink">Copiar link</button><button class="ghost" id="nativeShare">Compartilhar</button></div></div></section>
 </main><div class="footer">VÔLEI</div></div>
@@ -125,8 +125,7 @@ $('unifiedList').innerHTML=html;
 ['A','B'].forEach(t=>{$('court'+t).innerHTML=state.teams[t].map(player).filter(Boolean).map(p=>'<div class="player" data-drag-id="'+p.id+'"><span class="pname grow">'+esc(p.name)+'</span>'+(isAdmin?'<button class="ghost small" data-subout="'+p.id+'">⇄</button>':'')+'</div>').join('')||'<div class="empty">Sem time ainda</div>'});
 $('teamAName').textContent=nomeTime('A');$('teamBName').textContent=nomeTime('B');
 $('scoreA').textContent=state.score.A;$('scoreB').textContent=state.score.B;
-let aviso='';if(state.winLimit===2&&state.streak===1){['A','B'].forEach(t=>{if([...state.teams[t]].sort().join(',')===state.streakKey)aviso='🔥 '+nomeTime(t)+' ganhou 1, se ganhar de novo sai pra marcar'})}
-$('matchLabel').textContent=aviso;
+$('matchLabel').textContent='';
 $('liveStatus').textContent=(state.teams.A.length&&state.teams.B.length)?'Em andamento':'Aguardando';
 $('callNext').disabled=!isAdmin;
 let mapa={};
