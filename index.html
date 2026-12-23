@@ -91,9 +91,10 @@ function nomePorChave(chave){let t=(state.teamStats||{})[chave],g=grupoPorChave(
 function garantirStats(chave){if(!state.teamStats)state.teamStats={};if(!state.teamStats[chave]){let ids=chave.split(',').filter(Boolean),g=grupoPorChave(chave);state.teamStats[chave]={captain:(player(ids[0])||{}).name||'Time',members:ids.map(id=>(player(id)||{}).name||'?'),wins:0,losses:0,draws:0,played:0,nome:g?g.nome:null,cor:g?g.cor:null}}return state.teamStats[chave]}
 function ajustarStats(chave,resultado,delta){let t=garantirStats(chave);t.played=Math.max(0,(t.played||0)+delta);if(resultado==='v')t.wins=Math.max(0,(t.wins||0)+delta);else if(resultado==='d')t.losses=Math.max(0,(t.losses||0)+delta);else t.draws=Math.max(0,(t.draws||0)+delta)}
 function timesConhecidos(excluir){let mapa={};Object.keys(state.teamStats||{}).forEach(ch=>mapa[ch]=nomePorChave(ch));(state.grupos||[]).forEach(g=>{let ch=chaveIds(g.membros);if(!mapa[ch])mapa[ch]=g.nome});return Object.entries(mapa).filter(([ch])=>ch!==excluir).map(([chave,nome])=>({chave:chave,nome:nome})).sort((a,b)=>a.nome.localeCompare(b.nome))}
-function addOne(name){name=name.trim().replace(/^[-•\d.\s]+/,'').replace(/[🏐✅💸]+/gu,'').trim();if(!name||state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return false;let p={id:uid(),name};state.players.push(p);state.queue.push(p.id);return true}
+function ehLixo(nome){return /^#\s*\d+$/.test(nome.trim())||/^(time|equipe)\s*[0-9a-z]$/i.test(nome.trim())||/bom jogo|quer outra|alterar algum|vôlei de domingo|volei de domingo|arena das torres/i.test(nome)}
+function addOne(name){name=name.trim().replace(/^[-•\d.\s]+/,'').replace(/[🏐✅💸]+/gu,'').trim();if(!name||ehLixo(name)||state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return false;let p={id:uid(),name};state.players.push(p);state.queue.push(p.id);return true}
 function garantirJogador(name){name=name.trim().replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/\s*(✅|💸|🏐)+.*$/u,'').trim();if(!name)return null;let p=state.players.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!p){p={id:uid(),name:name};state.players.push(p)}return p}
-function parseNames(raw){const out=[];for(let line of raw.split(/\n+/)){let s=line.trim();if(!s)continue;if(/lista de convidados/i.test(s))continue;if(/^(local|horário|horario|valor|pix|nome:|banco:|enviar|lista de domingo|📍|🕗|💰|📌|🏦)/i.test(s)||/\d+\s*pessoas/i.test(s))continue;s=s.replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/\s*(✅|💸|🏐|☑️|✔️)+.*$/u,'').replace(/^[•\-\s]+/,'').trim();if(s&&s.length<=45&&!/[📍🕗💰📌🏦]/u.test(s))out.push(s)}return[...new Set(out)]}
+function parseNames(raw){const out=[];for(let line of raw.split(/\n+/)){let s=line.trim();if(!s)continue;if(/lista de convidados/i.test(s))continue;if(ehLixo(s))continue;if(/^(local|horário|horario|valor|pix|nome:|banco:|enviar|lista de domingo|📍|🕗|💰|📌|🏦)/i.test(s)||/\d+\s*pessoas/i.test(s))continue;s=s.replace(/^\d+\s*[–—\-.)]\s*/,'').replace(/\s*(✅|💸|🏐|☑️|✔️)+.*$/u,'').replace(/^[•\-\s]+/,'').trim();if(s&&s.length<=45&&!ehLixo(s)&&!/[📍🕗💰📌🏦]/u.test(s))out.push(s)}return[...new Set(out)]}
 function parseTimesDefinidos(raw){
 let times=[],atual=null;
 for(let linhaBruta of raw.split(/\n+/)){
@@ -111,6 +112,22 @@ atual.nomes.push(nome);
 times=times.filter(t=>t.nomes.length);
 if(times.length)return times;
 return raw.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(bloco=>{let linhas=bloco.split(/\n+/).map(l=>l.trim()).filter(Boolean),nome=null;if(linhas.length>1&&(/^(time|equipe)\b/i.test(linhas[0])||/:$/.test(linhas[0]))){nome=linhas[0].replace(/:$/,'').trim();linhas=linhas.slice(1)}return{nome:nome,nomes:linhas}}).filter(t=>t.nomes.length);
+}
+function montarGruposAutomaticos(){
+if(!state.grupos)state.grupos=[];
+let lixo=state.players.filter(p=>ehLixo(p.name)).map(p=>p.id);
+if(lixo.length){state.players=state.players.filter(p=>!lixo.includes(p.id));state.queue=state.queue.filter(id=>!lixo.includes(id))}
+let soltos=state.queue.filter(id=>player(id)&&!grupoDe(id)&&!isChamp(id));
+let tamanho=Number(state.teamSize)||4,criados=0;
+for(let i=0;i<soltos.length;i+=tamanho){
+let membros=soltos.slice(i,i+tamanho);
+let numero=state.grupos.length+1;
+while(state.grupos.some(g=>g.nome==='Time '+numero))numero++;
+let cor=PALETA[(numero-1)%PALETA.length][0];
+state.grupos.push({id:uid(),nome:'Time '+numero,cor:cor,membros:membros});
+criados++;
+}
+return criados;
 }
 function canEdit(){if(!isAdmin){toast('Toque na engrenagem ⚙ e entre como organizador.');return false}return true}
 function botoes(p){return isAdmin?'<button class="ghost small" data-edit="'+p.id+'">✎</button><button class="danger small" data-remove="'+p.id+'">×</button>':''}
@@ -134,7 +151,7 @@ selRed=selRed.filter(id=>state.queue.includes(id));selBlue=selBlue.filter(id=>st
 let fila=state.queue.map(id=>player(id)).filter(Boolean);
 let descansando=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
 let html='';
-$('queueHint').innerHTML=state.mode==='times'?(isAdmin?'Segura um jogador e arrasta o time inteiro pro placar. 👤 solo move só um jogador, 👥 grupo move o time todo.':'Times na ordem da fila.'):(isAdmin?'Dois toques marca 🔴 vermelho, depois 🔵 azul. Segura e arrasta o bloco pro placar.':'Na ordem da fila. O primeiro monta o time.');
+$('queueHint').innerHTML=state.mode==='times'?(isAdmin?'Segura um jogador e arrasta o time inteiro pro placar. 👤 solo move só um jogador, 👥 grupo move o time todo. Quem tá solto, arrasta pra dentro de um time que ele entra nele.':'Times na ordem da fila.'):(isAdmin?'Dois toques marca 🔴 vermelho, depois 🔵 azul. Segura e arrasta o bloco pro placar.':'Na ordem da fila. O primeiro monta o time.');
 if(state.nextTeam)html+='<div class="grupo-divider" style="color:#9333ea"><span class="grow">'+(isAdmin?'🏆 Ganhou 2, arrasta o bloco roxo pro placar':'🏆 Time da volta')+'</span>'+(isAdmin?'<button class="ghost small" data-edit-team-chave="'+chaveIds(state.nextTeam.members)+'" data-origem="lista">✎</button>':'')+'</div>';else if(fila.length&&state.mode!=='times')html+='<div class="queue-divider">⏭ Fila ('+fila.length+')</div>';
 if(!fila.length)html+='<div class="empty">Ninguém na fila.</div>';
 let blocoAberto=null;
@@ -150,7 +167,7 @@ html+='<div class="grupo-divider" style="color:'+g.cor+'"><span class="grupo-dot
 html+='<div class="team-block" style="background:'+g.cor+'">';blocoAberto=g.id;
 }
 if(!g)fecharBloco();
-let meta=champ?metaChamp(p):g?g.nome:i===0&&state.mode!=='times'?'⭐ Próximo a montar o time':state.mode==='times'?'':(i+1)+'º da fila';
+let meta=champ?metaChamp(p):g?g.nome:i===0&&state.mode!=='times'?'⭐ Próximo a montar o time':state.mode==='times'?'Sem time — arrasta pra dentro de um':'';
 let selo=cap?'<span class="champ-badge">⭐</span>':troca?'<span class="champ-badge">🔄</span>':champ?'<span class="champ-badge">🏆</span>':i===0&&state.mode!=='times'&&!state.nextTeam?'<span class="next-badge">PRÓXIMO</span>':'';
 let corSel=selRed.includes(p.id)?'red':selBlue.includes(p.id)?'blue':null;
 let numSel=corSel==='red'?selRed.indexOf(p.id)+1:corSel==='blue'?selBlue.indexOf(p.id)+1:0;
@@ -281,8 +298,11 @@ document.querySelectorAll('[data-config]').forEach(b=>b.onclick=()=>{
 if(!canEdit())return;
 let [campo,valor]=b.dataset.config.split(':');
 if(campo==='teamSize'||campo==='winLimit')valor=Number(valor);
-state[campo]=valor;save();abrirConfig();
-toast(campo==='mode'?(valor==='times'?'Modo times definidos ativado. Cola os quartetos na Lista.':'Modo individual ativado.'):'Salvo.');
+state[campo]=valor;
+let criados=0;
+if(campo==='mode'&&valor==='times')criados=montarGruposAutomaticos();
+save();abrirConfig();
+toast(campo==='mode'?(valor==='times'?(criados?criados+' times montados automaticamente, de '+state.teamSize+' em '+state.teamSize+'.':'Modo times definidos ativado.'):'Modo individual ativado.'):'Salvo.');
 });
 render();
 }
@@ -367,14 +387,18 @@ if(d.grupo){render();return}
 if(d.linhas.length&&d.trocaRoxo&&d.alvo){let para=localDe(d.alvo);state.queue[de.i]=d.alvo;state.queue[para.i]=d.id;let r=trocarComRoxo(d.id,d.alvo);destacar(r.foraId);save();toast(ehOriginal(r.foraId)?'🏆 '+player(r.foraId).name+' voltou pro time roxo':'🔄 '+player(r.foraId).name+' entrou no lugar de '+trocouCom(r.foraId));return}
 if(d.linhas.length){
 let destino=d.destino===null?de.i:d.destino;
-let alvoId=d.linhas[destino]&&d.linhas[destino].id!==d.id?d.linhas[destino].id:(d.linhas[destino-1]?d.linhas[destino-1].id:null);
-let grupoDestino=alvoId?grupoDe(alvoId):null;
-state.queue.splice(de.i,1);state.queue.splice(destino,0,d.id);
-if(d.solo&&d.grupoOrigem&&grupoDestino&&grupoDestino!==d.grupoOrigem){
-d.grupoOrigem.membros=d.grupoOrigem.membros.filter(x=>x!==d.id);
+let vizinhos=[d.linhas[destino],d.linhas[destino-1]].filter(l=>l&&l.id!==d.id);
+let grupoDestino=null;
+for(let v of vizinhos){let gv=grupoDe(v.id);if(gv&&gv!==d.grupoOrigem){grupoDestino=gv;break}}
+state.queue.splice(de.i,1);
+if(state.mode==='times'&&grupoDestino&&(!d.grupoOrigem||d.solo)){
+if(d.grupoOrigem)d.grupoOrigem.membros=d.grupoOrigem.membros.filter(x=>x!==d.id);
 grupoDestino.membros.push(d.id);
-destacar(d.id);save();toast(player(d.id).name+' agora é do '+grupoDestino.nome+' ('+grupoDestino.membros.length+' jogadores). O '+d.grupoOrigem.nome+' ficou com '+d.grupoOrigem.membros.length+'.');return;
+let ultimo=-1;state.queue.forEach((qid,qi)=>{if(grupoDestino.membros.includes(qid))ultimo=qi});
+state.queue.splice(ultimo+1,0,d.id);
+destacar(d.id);save();toast(player(d.id).name+' agora é do '+grupoDestino.nome+' ('+grupoDestino.membros.length+' jogadores).');return;
 }
+state.queue.splice(destino,0,d.id);
 destacar(d.id);save();toast(destino===0?'⭐ '+player(d.id).name+' agora é o próximo':player(d.id).name+' foi pra '+(destino+1)+'ª posição');return}
 if(!d.alvo||d.alvo===d.id){render();return}
 let para=localDe(d.alvo);if(!para){render();return}
@@ -508,7 +532,7 @@ let abaSalva=null;try{abaSalva=sessionStorage.getItem('volei-aba:'+EVENT_ID)}cat
 if(ABAS.includes(abaSalva)&&abaSalva!=='live'){marcarAba(abaSalva);requestAnimationFrame(()=>{let c=$('carrossel');c.scrollLeft=ABAS.indexOf(abaSalva)*c.clientWidth})}
 $('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('volei-dark',document.body.classList.contains('dark'))};
 if(localStorage.getItem('volei-dark')==='true')document.body.classList.add('dark');
-$('addPlayer').onclick=()=>{if(!canEdit())return;let nome=$('newName').value;if(addOne(nome)){$('newName').value='';save();toast(nome.trim()+' entrou no final da fila.')}else toast('Nome vazio ou repetido.')};
+$('addPlayer').onclick=()=>{if(!canEdit())return;let nome=$('newName').value;if(addOne(nome)){$('newName').value='';save();toast(state.mode==='times'?nome.trim()+' entrou sem time. Segura ela e arrasta pra dentro de um time.':nome.trim()+' entrou no final da fila.')}else toast('Nome vazio ou repetido.')};
 $('newName').onkeydown=e=>{if(e.key==='Enter')$('addPlayer').click()};
 $('importBtn').onclick=()=>{if(!canEdit())return;if(state.mode==='times')return importarTimes();
 openModal('<h2>Importar lista</h2><textarea id="importText" placeholder="Cole a lista do WhatsApp"></textarea><div class="section inline"><button id="previewImport" class="secondary">Identificar nomes</button><button class="ghost" id="closeImport">Cancelar</button></div><div id="previewArea" class="section"></div>');
