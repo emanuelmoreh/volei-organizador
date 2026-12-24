@@ -198,7 +198,7 @@ if(state.grupos)state.grupos.forEach(g=>g.membros=g.membros.filter(x=>x!==id));
 if(state.nextTeam){state.nextTeam.members=state.nextTeam.members.filter(x=>x!==id);if(state.nextTeam.trocas)delete state.nextTeam.trocas[id];if(state.nextTeam.originais)state.nextTeam.originais=state.nextTeam.originais.filter(x=>x!==id)}
 selSolto=selSolto.filter(x=>x!==id);
 }
-function render(){
+  function render(){
 garantirCores();
 document.body.classList.toggle('admin-mode',isAdmin);
 let ab=$('adminBtn');if(ab){ab.disabled=processandoAdmin||!authConhecido;ab.textContent=processandoAdmin?'⏳ Aguarde...':!authConhecido?'⏳ Verificando login...':isAdmin?'✓ Organizador ativo — sair':'🔒 Entrar como organizador'}
@@ -464,4 +464,395 @@ if(drag.grupo){
 let fora=drag.unidades.filter(u=>!u.fonte),destino=0;
 fora.forEach(u=>{if(e.clientY>u.centro-ajuste)destino++});
 drag.destinoBloco=destino;
-fora.forEach 
+fora.forEach((u,pos)=>{let dy=0;
+if(destino>drag.origemBloco&&pos>=drag.origemBloco&&pos<destino)dy=-drag.alturaBloco;
+else if(destino<drag.origemBloco&&pos>=destino&&pos<drag.origemBloco)dy=drag.alturaBloco;
+u.el.style.transform=dy?'translateY('+dy+'px)':''});
+return;
+}
+let destino=0;drag.linhas.forEach(l=>{if(l.id!==drag.id&&e.clientY>l.centro-ajuste)destino++});drag.destino=destino;
+drag.linhas.forEach(l=>{if(l.id===drag.id)return;let dy=0;if(l.i>drag.origem&&l.i<=destino)dy=-drag.altura;else if(l.i<drag.origem&&l.i>=destino)dy=drag.altura;l.el.style.transform=dy?'translateY('+dy+'px)':''});return;
+}
+drag.destinoGrupo=null;drag.alvoFila=null;drag.listaDrop=false;
+document.querySelectorAll('[data-grupo-bloco]').forEach(bloco=>{
+let r=bloco.getBoundingClientRect();
+if(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-10&&e.clientY<=r.bottom+10){drag.destinoGrupo=bloco.dataset.grupoBloco;bloco.classList.add('alvo')}
+else bloco.classList.remove('alvo');
+});
+let sobFila=sobEl?sobEl.closest('[data-fila]'):null;
+document.querySelectorAll('.drop-swap').forEach(x=>x.classList.remove('drop-swap'));drag.alvo=null;
+if(sobFila&&sobFila.dataset.dragId!==drag.id){drag.alvoFila=sobFila.dataset.dragId;sobFila.classList.add('drop-swap')}
+else if(sobEl&&sobEl.closest('#unifiedList'))drag.listaDrop=true;
+let sob=sobEl?sobEl.closest('[data-drag-id]'):null;
+if(!drag.alvoFila&&sob&&sob.dataset.dragId!==drag.id&&!sob.dataset.fila){drag.alvo=sob.dataset.dragId;sob.classList.add('drop-swap')}
+},{passive:false});
+function fimDrag(e){
+if(!drag||e.pointerId!==drag.pointerId)return;clearTimeout(drag.timer);let d=drag;drag=null;if(!d.ativo)return;acabouDeArrastar=Date.now();if(d.clone)d.clone.remove();
+let de=localDe(d.id);limparArrasto();if(!de){render();return}
+if(d.timeDrop){let lado=d.timeDrop,outro=lado==='A'?'B':'A',estavaVazio=state.teams[lado].length===0;
+if(d.grupo){state.teams[lado]=state.teams[lado].concat(d.membros);state.queue=state.queue.filter(id=>!d.membros.includes(id));
+if(state.nextTeam&&d.membros.some(id=>state.nextTeam.members.includes(id)))state.nextTeam=null;
+selRed=selRed.filter(id=>!d.membros.includes(id));selBlue=selBlue.filter(id=>!d.membros.includes(id));
+sincronizarQuadra(lado);
+if(estavaVazio&&state.teams[outro].length){state.matchNo++;state.score={A:0,B:0};state.pontos=[]}
+save();return}
+let ladoOrigem=de.lado;
+de.lista.splice(de.i,1);
+if(d.grupoOrigem)d.grupoOrigem.membros=d.grupoOrigem.membros.filter(x=>x!==d.id);
+if(state.nextTeam&&state.nextTeam.members.includes(d.id))state.nextTeam.members=state.nextTeam.members.filter(x=>x!==d.id);
+state.teams[lado].push(d.id);
+sincronizarQuadra(lado);if(ladoOrigem&&ladoOrigem!==lado)sincronizarQuadra(ladoOrigem);
+if(estavaVazio&&state.teams[outro].length&&!ladoOrigem){state.matchNo++;state.score={A:0,B:0};state.pontos=[]}
+save();return}
+if(de.lado&&(d.destinoGrupo||d.alvoFila||d.listaDrop)){
+let ladoOrigem=de.lado;
+de.lista.splice(de.i,1);
+let gAntigo=grupoDe(d.id);if(gAntigo)gAntigo.membros=gAntigo.membros.filter(x=>x!==d.id);
+let destino=d.destinoGrupo?(state.grupos||[]).find(g=>g.id===d.destinoGrupo):(d.alvoFila?grupoDe(d.alvoFila):null);
+if(destino&&!destino.membros.includes(d.id))destino.membros.push(d.id);
+if(d.alvoFila){let pos=state.queue.indexOf(d.alvoFila);state.queue.splice(pos<0?state.queue.length:pos,0,d.id)}
+else if(destino){let ultimo=-1;state.queue.forEach((qid,qi)=>{if(destino.membros.includes(qid))ultimo=qi});state.queue.splice(ultimo+1,0,d.id)}
+else state.queue.push(d.id);
+sincronizarQuadra(ladoOrigem);
+destacar(d.id);save();return;
+}
+if(d.grupo){
+if(!d.unidades.length||d.destinoBloco===null||d.destinoBloco===d.origemBloco){render();return}
+let foraUnidades=d.unidades.filter(u=>!u.fonte);
+let fora=state.queue.filter(id=>!d.membros.includes(id));
+let membrosNaFila=d.membros.filter(id=>state.queue.includes(id));
+let pos=fora.length;
+if(d.destinoBloco<foraUnidades.length){let primeiro=foraUnidades[d.destinoBloco].ids[0];pos=fora.indexOf(primeiro);if(pos<0)pos=fora.length}
+fora.splice(pos,0,...membrosNaFila);state.queue=fora;
+destacar(d.id);save();return;
+}
+if(d.linhas.length&&d.trocaRoxo&&d.alvo){let para=localDe(d.alvo);state.queue[de.i]=d.alvo;state.queue[para.i]=d.id;let r=trocarComRoxo(d.id,d.alvo);destacar(r.foraId);save();return}
+if(d.linhas.length){
+if(d.destinoGrupo){
+let destino=(state.grupos||[]).find(g=>g.id===d.destinoGrupo);
+if(destino){
+if(d.grupoOrigem)d.grupoOrigem.membros=d.grupoOrigem.membros.filter(x=>x!==d.id);
+if(!destino.membros.includes(d.id))destino.membros.push(d.id);
+state.queue=state.queue.filter(x=>x!==d.id);
+let ultimo=-1;state.queue.forEach((qid,qi)=>{if(destino.membros.includes(qid))ultimo=qi});
+state.queue.splice(ultimo+1,0,d.id);
+selSolto=selSolto.filter(x=>x!==d.id);
+destacar(d.id);save();return;
+}
+}
+let destino=d.destino===null?de.i:d.destino;
+state.queue.splice(de.i,1);
+if(state.mode==='times'&&d.grupoOrigem&&!d.dentroProprio){
+d.grupoOrigem.membros=d.grupoOrigem.membros.filter(x=>x!==d.id);
+}
+state.queue.splice(destino,0,d.id);destacar(d.id);save();return;
+}
+if(!d.alvo||d.alvo===d.id){render();return}
+let para=localDe(d.alvo);if(!para){render();return}
+de.lista[de.i]=d.alvo;para.lista[para.i]=d.id;
+if(de.lado)sincronizarQuadra(de.lado);if(para.lado)sincronizarQuadra(para.lado);
+save();
+}
+document.addEventListener('pointerup',fimDrag);document.addEventListener('pointercancel',fimDrag);
+document.addEventListener('contextmenu',e=>e.preventDefault());
+function hslParaHex(h,s,l){s/=100;l/=100;let k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function desenharRoda(canvas){let ctx=canvas.getContext('2d'),tam=canvas.width,c=tam/2,img=ctx.createImageData(tam,tam);
+for(let y=0;y<tam;y++)for(let x=0;x<tam;x++){let dx=x-c,dy=y-c,r=Math.hypot(dx,dy),i=(y*tam+x)*4;if(r>c){img.data[i+3]=0;continue}let hue=(Math.atan2(dy,dx)*180/Math.PI+360)%360,hex=hslParaHex(hue,35+(r/c)*50,84-(r/c)*6);img.data[i]=parseInt(hex.slice(1,3),16);img.data[i+1]=parseInt(hex.slice(3,5),16);img.data[i+2]=parseInt(hex.slice(5,7),16);img.data[i+3]=255}
+ctx.putImageData(img,0,0)}
+function linhasMembros(ids){return ids.map(id=>{let p=player(id);if(!p)return'';
+return'<div class="membro-edit"><input data-membro-nome="'+id+'" value="'+esc(p.name)+'"><button class="x-membro" data-remover-membro="'+id+'">×</button></div>'}).join('')}
+function aplicarNomesMembros(){document.querySelectorAll('[data-membro-nome]').forEach(inp=>{let p=player(inp.dataset.membroNome),n=inp.value.trim();if(p&&n)p.name=n})}
+function ligarRemoverMembros(reabrir){
+document.querySelectorAll('[data-remover-membro]').forEach(b=>b.onclick=()=>{
+let p=player(b.dataset.removerMembro);if(!p)return;
+aplicarNomesMembros();apagarJogador(p.id);save();reabrir();
+});
+}
+function abrirEditarGrupo(gid){
+if(!canEdit())return;
+let g=(state.grupos||[]).find(x=>x.id===gid);if(!g)return;
+let corSel=corPastel(g.cor);
+openModal('<h2>✎ Editar time</h2>'+
+'<div class="field section"><label>Nome do time</label><input id="nomeTimeEdit" value="'+esc(g.nome)+'"></div>'+
+'<div class="field section"><label>MEMBROS</label><div id="listaMembros">'+linhasMembros(g.membros)+'</div>'+
+'<div class="membro-edit"><input id="novoMembro" placeholder="＋ Adicionar membro"><button class="secondary small" id="addMembro">Adicionar</button></div></div>'+
+'<div class="field section"><label>COR DO TIME</label><canvas id="rodaCores" width="240" height="240"></canvas>'+
+'<div class="row" style="justify-content:center"><div class="cor-preview" id="corPreview" style="background:'+corSel+'"></div></div></div>'+
+'<div class="section"><button id="excluirTime" style="width:100%;background:#dc2626">Excluir time</button></div>'+
+'<div class="section inline"><button id="saveTeamEdit">Salvar</button><button class="ghost" id="cancelTeamEdit">Cancelar</button></div>');
+let canvas=$('rodaCores');desenharRoda(canvas);
+function pegarCor(e){let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height,c=canvas.width/2,dx=x-c,dy=y-c,dist=Math.hypot(dx,dy);if(dist>c)return;corSel=hslParaHex((Math.atan2(dy,dx)*180/Math.PI+360)%360,35+(dist/c)*50,84-(dist/c)*6);$('corPreview').style.background=corSel}
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pegarCor(e)});
+canvas.addEventListener('pointermove',e=>{if(e.buttons)pegarCor(e)});
+ligarRemoverMembros(()=>abrirEditarGrupo(gid));
+$('excluirTime').onclick=()=>{
+let membros=[...g.membros];
+state.grupos=state.grupos.filter(x=>x.id!==gid);
+membros.forEach(id=>apagarJogador(id));
+closeModal();save();
+};
+$('addMembro').onclick=()=>{
+let nome=$('novoMembro').value.trim();if(!nome)return;
+aplicarNomesMembros();g.nome=$('nomeTimeEdit').value.trim()||g.nome;g.cor=corSel;
+let p=novoJogador(nome);g.membros.push(p.id);
+let ultimo=-1;state.queue.forEach((qid,qi)=>{if(g.membros.includes(qid))ultimo=qi});
+state.queue.splice(ultimo+1,0,p.id);
+save();abrirEditarGrupo(gid);
+};
+$('cancelTeamEdit').onclick=closeModal;
+$('saveTeamEdit').onclick=()=>{
+aplicarNomesMembros();
+let nome=$('nomeTimeEdit').value.trim();if(nome)g.nome=nome;
+g.cor=corSel;
+let st=(state.teamStats||{})[chaveIds(g.membros)];if(st){st.nome=g.nome;st.cor=corSel}
+closeModal();save();
+};
+}
+function abrirEditarChamp(){
+if(!canEdit()||!state.nextTeam)return;
+openModal('<h2>✎ Time da volta</h2>'+
+'<div class="field section"><label>MEMBROS</label><div>'+linhasMembros(state.nextTeam.members)+'</div>'+
+'<div class="membro-edit"><input id="novoMembro" placeholder="＋ Adicionar membro"><button class="secondary small" id="addMembro">Adicionar</button></div></div>'+
+'<div class="section inline"><button id="saveChampEdit">Salvar</button><button class="ghost" id="cancelChampEdit">Cancelar</button></div>');
+ligarRemoverMembros(abrirEditarChamp);
+$('addMembro').onclick=()=>{
+let nome=$('novoMembro').value.trim();if(!nome||!state.nextTeam)return;
+aplicarNomesMembros();
+let p=novoJogador(nome);state.nextTeam.members.push(p.id);
+let ultimo=-1;state.queue.forEach((qid,qi)=>{if(state.nextTeam.members.includes(qid))ultimo=qi});
+state.queue.splice(ultimo+1,0,p.id);
+save();abrirEditarChamp();
+};
+$('cancelChampEdit').onclick=closeModal;
+$('saveChampEdit').onclick=()=>{aplicarNomesMembros();closeModal();save()};
+}
+function abrirEditarSoltos(){
+if(!canEdit())return;
+let soltos=state.queue.filter(id=>player(id)&&!grupoDe(id)&&!isChamp(id));
+openModal('<h2>✎ Sem time</h2>'+
+'<div class="field section"><label>QUEM TÁ SOLTO</label><div>'+(linhasMembros(soltos)||'<div class="empty">Ninguém solto.</div>')+'</div>'+
+'<div class="membro-edit"><input id="novoSolto" placeholder="＋ Adicionar pessoa"><button class="secondary small" id="addSolto">Adicionar</button></div></div>'+
+'<div class="section inline"><button id="saveSoltos">Salvar</button><button class="ghost" id="cancelSoltos">Cancelar</button></div>');
+ligarRemoverMembros(abrirEditarSoltos);
+$('addSolto').onclick=()=>{let nome=$('novoSolto').value.trim();if(!nome)return;aplicarNomesMembros();addOne(nome);save();abrirEditarSoltos()};
+$('cancelSoltos').onclick=closeModal;
+$('saveSoltos').onclick=()=>{aplicarNomesMembros();closeModal();save()};
+}
+let previewBlocos=null,previewDrag=null;
+function importarTimes(){
+if(!canEdit())return;
+openModal('<h2>Times definidos</h2><p class="sub">Cola a lista do sorteio do jeitinho que veio. Ele reconhece <b>#1, #2...</b> e <b>TIME 1, TIME 2...</b>, e ignora local, horário e recado.</p><textarea id="timesText" style="min-height:220px" placeholder="#1&#10;• Manuel&#10;• Emanuel&#10;• BG&#10;• Lucas&#10;&#10;#2&#10;• Kauã&#10;..."></textarea><div class="section inline"><button id="previewTimes" class="secondary">Identificar times</button><button class="ghost" id="closeTimes">Cancelar</button></div><div id="previewTimesArea" class="section"></div>');
+$('closeTimes').onclick=closeModal;
+$('previewTimes').onclick=()=>{
+let blocos=parseTimesDefinidos($('timesText').value);
+if(!blocos.length){$('previewTimesArea').innerHTML='<div class="empty">Não achei nenhum time aí. Confere se tem #1, #2 ou TIME 1, TIME 2...</div>';return}
+previewBlocos=blocos.map(b=>({nome:b.nome,pessoas:b.nomes.map(n=>({nome:n,marcado:true}))}));
+desenharPreview();
+};
+}
+function desenharPreview(){
+let area=$('previewTimesArea');if(!area||!previewBlocos)return;
+area.innerHTML='<p><b>'+previewBlocos.length+' times identificados</b> — confere, desmarca o que tiver errado e segura num nome pra arrastar pra outro time:</p>'+
+previewBlocos.map((bloco,i)=>'<div class="preview-time" data-preview-time="'+i+'"><div class="pick-group">'+esc(bloco.nome||('Time '+(i+1)))+' ('+bloco.pessoas.length+')</div>'+
+bloco.pessoas.map((p,j)=>'<label class="checkrow preview-nome" data-preview-nome="'+i+':'+j+'"><input type="checkbox" '+(p.marcado?'checked':'')+' data-preview-check="'+i+':'+j+'"> '+esc(p.nome)+'</label>').join('')+'</div>').join('')+
+'<button class="section" id="confirmTimes" style="width:100%">Criar times</button>';
+area.querySelectorAll('[data-preview-check]').forEach(ch=>ch.onchange=()=>{
+let [i,j]=ch.dataset.previewCheck.split(':').map(Number);previewBlocos[i].pessoas[j].marcado=ch.checked});
+$('confirmTimes').onclick=()=>{
+if(!state.grupos)state.grupos=[];let ordemFila=[];
+previewBlocos.forEach((bloco,i)=>{
+let membros=bloco.pessoas.filter(p=>p.marcado).map(p=>garantirJogador(p.nome)).filter(Boolean).map(p=>p.id);
+if(!membros.length)return;
+let cor=(player(membros[0])||{}).corSolta||PALETA[state.grupos.length%PALETA.length][0];
+state.grupos.push({id:uid(),nome:bloco.nome||('Time '+proximoNumeroTime()),cor:cor,membros:membros});
+membros.forEach(id=>ordemFila.push(id));
+});
+let emQuadra=state.teams.A.concat(state.teams.B);
+state.queue=ordemFila.filter(id=>!emQuadra.includes(id)).concat(state.queue.filter(id=>!ordemFila.includes(id)&&!emQuadra.includes(id)));
+previewBlocos=null;closeModal();save();
+};
+}
+document.addEventListener('pointerdown',e=>{
+let linha=e.target.closest&&e.target.closest('[data-preview-nome]');
+if(!linha||previewDrag||e.target.closest('input'))return;
+let [i,j]=linha.dataset.previewNome.split(':').map(Number);
+previewDrag={i:i,j:j,el:linha,x0:e.clientX,y0:e.clientY,ativo:false,clone:null,alvo:null,pointerId:e.pointerId};
+previewDrag.timer=setTimeout(()=>{
+if(!previewDrag)return;previewDrag.ativo=true;if(navigator.vibrate)navigator.vibrate(40);
+let r=linha.getBoundingClientRect(),c=linha.cloneNode(true);
+c.className=linha.className+' drag-clone';c.style.left=r.left+'px';c.style.top=r.top+'px';c.style.width=r.width+'px';
+document.body.appendChild(c);previewDrag.clone=c;previewDrag.dx=previewDrag.x0-r.left;previewDrag.dy=previewDrag.y0-r.top;
+linha.style.opacity='0';
+},500);
+});
+document.addEventListener('pointermove',e=>{
+if(!previewDrag||e.pointerId!==previewDrag.pointerId)return;
+if(!previewDrag.ativo){if(Math.hypot(e.clientX-previewDrag.x0,e.clientY-previewDrag.y0)>12){clearTimeout(previewDrag.timer);previewDrag=null}return}
+previewDrag.clone.style.left=(e.clientX-previewDrag.dx)+'px';previewDrag.clone.style.top=(e.clientY-previewDrag.dy)+'px';
+let modal=document.querySelector('.modal');if(modal){if(e.clientY<140)modal.scrollBy(0,-14);else if(e.clientY>innerHeight-110)modal.scrollBy(0,14)}
+let sob=document.elementFromPoint(e.clientX,e.clientY),timeEl=sob?sob.closest('[data-preview-time]'):null;
+document.querySelectorAll('.preview-time.alvo').forEach(x=>x.classList.remove('alvo'));
+previewDrag.alvo=null;
+if(timeEl){previewDrag.alvo=Number(timeEl.dataset.previewTime);timeEl.classList.add('alvo')}
+});
+function fimPreviewDrag(e){
+if(!previewDrag||e.pointerId!==previewDrag.pointerId)return;
+clearTimeout(previewDrag.timer);let d=previewDrag;previewDrag=null;
+if(!d.ativo)return;
+if(d.clone)d.clone.remove();
+document.querySelectorAll('.preview-time.alvo').forEach(x=>x.classList.remove('alvo'));
+if(d.alvo!==null&&d.alvo!==d.i&&previewBlocos){
+let pessoa=previewBlocos[d.i].pessoas.splice(d.j,1)[0];
+if(pessoa)previewBlocos[d.alvo].pessoas.push(pessoa);
+}
+desenharPreview();
+}
+document.addEventListener('pointerup',fimPreviewDrag);document.addEventListener('pointercancel',fimPreviewDrag);
+function teamSetup(){
+if(!canEdit())return;let size=Number(state.teamSize),champ=state.nextTeam,sel=[];
+let naFila=state.queue.map(player).filter(Boolean),emQuadra=state.teams.A.concat(state.teams.B).map(player).filter(Boolean);
+let resto=state.players.filter(p=>!state.queue.includes(p.id)&&!state.teams.A.includes(p.id)&&!state.teams.B.includes(p.id));
+function linha(p){let pos=state.queue.indexOf(p.id),ehChamp=isChamp(p.id),troca=trocouCom(p.id),g=state.mode==='times'?grupoDe(p.id):null;
+let meta=troca?'Entrou no lugar de '+troca:g?g.nome:pos===0&&!champ&&state.mode!=='times'?'⭐ Próximo a montar o time':pos>0?(pos+1)+'º da fila':emQuadra.includes(p)?'Em quadra agora':'Descansando';
+return'<button class="pick-row '+(ehChamp?'champ-up':pos===0&&!champ&&state.mode!=='times'?'next-up':'')+'" data-pick="'+p.id+'"><span class="pick-badge"></span><span class="grow"><b>'+esc(p.name)+'</b>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'')+'</span></button>'}
+openModal('<h2>Montar times</h2><p class="sub">'+(champ?'🏆 O time da volta é o próximo. <b>Ninguém vem marcado.</b><br>':'Lista na <b>ordem da fila</b>.<br>')+'🔵 Primeiros '+size+' = azul &nbsp; 🔴 Próximos '+size+' = vermelho</p>'+
+(naFila.length?'<div class="pick-group">⏭ Fila</div>'+naFila.map(linha).join(''):'')+
+(emQuadra.length?'<div class="pick-group">🏐 Em quadra agora</div>'+emQuadra.map(linha).join(''):'')+
+(resto.length?'<div class="pick-group">Descansando</div>'+resto.map(linha).join(''):'')+
+(!state.players.length?'<div class="empty">Cadastre jogadores primeiro.</div>':'')+
+'<p class="sub" id="pickCount"></p><div class="section inline"><button id="confirmTeams">Confirmar times</button><button class="ghost" id="cancelTeams">Cancelar</button></div>');
+function pintar(){document.querySelectorAll('[data-pick]').forEach(b=>{let i=sel.indexOf(b.dataset.pick);
+b.className='pick-row '+(isChamp(b.dataset.pick)?'champ-up ':b.dataset.pick===state.queue[0]&&!champ&&state.mode!=='times'?'next-up ':'')+(i<0?'':i<size?'sel-a':'sel-b');
+b.querySelector('.pick-badge').textContent=i<0?'':(i%size)+1});
+$('pickCount').textContent='🔵 Azul: '+Math.min(sel.length,size)+'/'+size+' • 🔴 Vermelho: '+Math.max(0,sel.length-size)+'/'+size}
+pintar();
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{let id=b.dataset.pick;
+if(sel.includes(id))sel=sel.filter(x=>x!==id);else if(sel.length>=size*2)return;else sel.push(id);pintar()});
+$('cancelTeams').onclick=closeModal;
+$('confirmTeams').onclick=()=>{let a=sel.slice(0,size),b=sel.slice(size,size*2);
+if(!a.length||!b.length)return;
+let oldQueue=[...state.queue];state.teams={A:a,B:b};state.queue=oldQueue.filter(id=>!sel.includes(id));
+state.players.forEach(p=>{if(!sel.includes(p.id)&&!state.queue.includes(p.id))state.queue.push(p.id)});
+if(state.nextTeam&&state.nextTeam.members.some(id=>sel.includes(id)))state.nextTeam=null;
+selRed=[];selBlue=[];state.matchNo++;state.score={A:0,B:0};state.pontos=[];
+sincronizarQuadra('A');sincronizarQuadra('B');
+closeModal();save()};
+}
+async function finishMatch(){
+if(!canEdit())return;
+if(!state.teams.A.length||!state.teams.B.length)return;
+if(!await confirmarBonito('🏐','Encerrar partida?',nomeTime('A')+' '+state.score.A+' × '+state.score.B+' '+nomeTime('B'),'Encerrar'))return;
+sincronizarQuadra('A');sincronizarQuadra('B');
+let w=state.score.A===state.score.B?null:state.score.A>state.score.B?'A':'B';
+ajustarStats(chaveIds(state.teams.A),!w?'e':w==='A'?'v':'d',1);
+ajustarStats(chaveIds(state.teams.B),!w?'e':w==='B'?'v':'d',1);
+state.history.push({match:state.matchNo,score:{A:state.score.A,B:state.score.B},winner:w,date:Date.now(),a:{ids:[...state.teams.A],nome:nomeTime('A')},b:{ids:[...state.teams.B],nome:nomeTime('B')}});
+let champAnterior=state.nextTeam;state.nextTeam=null;
+if(state.rotation==='loser'&&w){
+let loser=w==='A'?'B':'A',chave=chaveIds(state.teams[w]);
+state.streak=state.streakKey===chave?(state.streak||0)+1:1;state.streakKey=chave;
+let vencedorSai=false,capitao=nomeTime(w);
+if(state.winLimit===2&&state.streak>=2){
+vencedorSai=await confirmarBonito('🏆','Ganhou 2 seguidas!',capitao+'\n'+state.teams[w].map(id=>(player(id)||{}).name).join(', ')+'\n\nSai pra marcar e vira o time da volta?','Sai pra marcar');
+state.streak=0;state.streakKey='';
+}
+let idsV=[...state.teams[w]],idsP=[...state.teams[loser]];
+idsP.forEach(id=>{if(!state.queue.includes(id))state.queue.push(id)});state.teams[loser]=[];
+if(vencedorSai){state.queue=idsV.filter(id=>!state.queue.includes(id)).concat(state.queue);state.teams[w]=[];
+state.nextTeam={captainId:idsV[0],captainName:(player(idsV[0])||{}).name||capitao,members:idsV,originais:[...idsV],trocas:{}}}
+}else{state.streak=0;state.streakKey='';state.teams.A.concat(state.teams.B).forEach(id=>{if(!state.queue.includes(id))state.queue.push(id)});state.teams={A:[],B:[]}}
+if(!state.nextTeam&&champAnterior&&champAnterior.members.every(id=>state.queue.includes(id))){state.nextTeam=champAnterior;state.queue=champAnterior.members.concat(state.queue.filter(id=>!champAnterior.members.includes(id)))}
+state.score={A:0,B:0};state.pontos=[];save();
+}
+const ABAS=['live','ranking','share'];
+function marcarAba(nome){abaAtual=nome;try{sessionStorage.setItem('volei-aba:'+EVENT_ID,nome)}catch(e){}
+document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===nome))}
+function irParaAba(nome){let i=ABAS.indexOf(nome);if(i<0)return;marcarAba(nome);let c=$('carrossel');c.scrollTo({left:i*c.clientWidth,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>irParaAba(b.dataset.tab));
+let rolando=null;
+$('carrossel').addEventListener('scroll',()=>{clearTimeout(rolando);rolando=setTimeout(()=>{let c=$('carrossel'),i=Math.round(c.scrollLeft/c.clientWidth);if(ABAS[i]&&ABAS[i]!==abaAtual)marcarAba(ABAS[i])},60)},{passive:true});
+let abaSalva=null;try{abaSalva=sessionStorage.getItem('volei-aba:'+EVENT_ID)}catch(e){}
+if(ABAS.includes(abaSalva)&&abaSalva!=='live'){marcarAba(abaSalva);requestAnimationFrame(()=>{let c=$('carrossel');c.scrollLeft=ABAS.indexOf(abaSalva)*c.clientWidth})}
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('volei-dark',document.body.classList.contains('dark'))};
+if(localStorage.getItem('volei-dark')==='true')document.body.classList.add('dark');
+$('addPlayer').onclick=()=>{if(!canEdit())return;let nome=$('newName').value;
+if(addOne(nome)){$('newName').value='';save()}};
+$('newName').onkeydown=e=>{if(e.key==='Enter')$('addPlayer').click()};
+$('importBtn').onclick=()=>{if(!canEdit())return;if(state.mode==='times')return importarTimes();
+openModal('<h2>Importar lista</h2><textarea id="importText" placeholder="Cole a lista do WhatsApp"></textarea><div class="section inline"><button id="previewImport" class="secondary">Identificar nomes</button><button class="ghost" id="closeImport">Cancelar</button></div><div id="previewArea" class="section"></div>');
+$('closeImport').onclick=closeModal;
+$('previewImport').onclick=()=>{let n=parseNames($('importText').value);
+$('previewArea').innerHTML=n.length?'<p><b>'+n.length+' nomes</b></p>'+n.map(x=>'<label class="checkrow"><input type="checkbox" checked value="'+esc(x)+'" data-import> '+esc(x)+'</label>').join('')+'<button class="section" id="confirmImport">Adicionar</button>':'<div class="empty">Nenhum nome.</div>';
+let btn=$('confirmImport');if(btn)btn.onclick=()=>{document.querySelectorAll('[data-import]:checked').forEach(x=>addOne(x.value));closeModal();save()}}};
+function formarTimeMarcados(){
+let tamanho=Number(state.teamSize)||4;
+if(selSolto.length<tamanho)return;
+let membros=selSolto.slice(0,tamanho);
+let corMaioria=membros.map(id=>(player(id)||{}).corSolta).sort((a,b)=>membros.filter(id=>(player(id)||{}).corSolta===b).length-membros.filter(id=>(player(id)||{}).corSolta===a).length)[0]||PALETA[0][0];
+if(!state.grupos)state.grupos=[];
+state.grupos.push({id:uid(),nome:'Time '+proximoNumeroTime(),cor:corMaioria,membros:membros});
+let pos=Math.min(...membros.map(id=>state.queue.indexOf(id)));
+state.queue=state.queue.filter(id=>!membros.includes(id));
+state.queue.splice(pos,0,...membros);
+selSolto=[];destacar(membros[0]);save();
+}
+document.addEventListener('click',e=>{
+let linhaFila=e.target.closest('[data-fila]');
+if(linhaFila&&isAdmin&&!e.target.closest('button')&&Date.now()-acabouDeArrastar>400){
+let id=linhaFila.dataset.dragId,agora=Date.now();
+if(ultimoToque.id===id&&agora-ultimoToque.t<380){ultimoToque={id:null,t:0};
+if(state.mode==='times'){
+if(!grupoDe(id)&&!isChamp(id)){
+if(selSolto.includes(id))selSolto=selSolto.filter(x=>x!==id);else selSolto.push(id);
+if(navigator.vibrate)navigator.vibrate(25);
+if(selSolto.length>=(Number(state.teamSize)||4))formarTimeMarcados();else render();
+}
+return;
+}
+let tamanho=Number(state.teamSize);
+if(selRed.includes(id))selRed=selRed.filter(x=>x!==id);
+else if(selBlue.includes(id))selBlue=selBlue.filter(x=>x!==id);
+else if(selRed.length<tamanho)selRed.push(id);
+else if(selBlue.length<tamanho)selBlue.push(id);
+if(navigator.vibrate)navigator.vibrate(25);render();
+return}
+ultimoToque={id:id,t:agora};}
+let xv=e.target.closest('[data-x-volta]');if(xv&&canEdit()&&state.nextTeam){
+let membros=[...state.nextTeam.members];
+state.nextTeam=null;
+if(membros.length&&!membros.every(id=>{let g=grupoDe(id);return g&&membros.every(m=>g.membros.includes(m))})){
+(state.grupos||[]).forEach(g=>g.membros=g.membros.filter(id=>!membros.includes(id)));
+state.grupos=(state.grupos||[]).filter(g=>g.membros.length);
+state.grupos.push({id:uid(),nome:'Time '+(proximoNumeroTime()),cor:'#e9d5ff',membros:membros});
+}
+save();return}
+let eg=e.target.closest('[data-edit-grupo]');if(eg){abrirEditarGrupo(eg.dataset.editGrupo);return}
+let ec=e.target.closest('[data-edit-champ]');if(ec){abrirEditarChamp();return}
+let es=e.target.closest('[data-edit-soltos]');if(es){abrirEditarSoltos();return}
+let hist=e.target.closest('[data-historico]');if(hist){abrirHistorico(hist.dataset.historico);return}
+let b=e.target.closest('[data-plus],[data-minus]');if(!b)return;
+if(b.dataset.plus){if(canEdit())registrarPonto(b.dataset.plus,1);return}
+if(b.dataset.minus){if(canEdit())registrarPonto(b.dataset.minus,-1);return}
+});
+$('callNext').onclick=()=>{if(state.mode==='times')importarTimes();else teamSetup()};
+$('finishMatch').onclick=finishMatch;
+$('resetStats').onclick=async()=>{if(canEdit()&&await confirmarBonito('🏆','Zerar o ranking?','Vitórias, derrotas e histórico somem.','Zerar','#dc2626')){state.teamStats={};state.history=[];state.streak=0;state.streakKey='';state.nextTeam=null;selRed=[];selBlue=[];save()}};
+const copyLink=async()=>{if(navigator.clipboard){try{await navigator.clipboard.writeText(eventLink());return}catch(e){}}await confirmarBonito('🔗','Link da partida',eventLink(),'Entendi')};
+$('shareBtn').onclick=copyLink;$('copyShareLink').onclick=copyLink;
+$('nativeShare').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'VÔLEI',text:'Acompanhe o placar.',url:eventLink()})}catch(e){}}else copyLink()};
+clock();setInterval(clock,1000);render();
+try{
+const mods=await Promise.all([import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js'),import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js')]);
+const app=mods[0].initializeApp(firebaseConfig),db=mods[1].getFirestore(app),auth=mods[2].getAuth(app);
+const ref=mods[1].doc(db,'events',EVENT_ID);
+cloud={signIn:(e,p)=>mods[2].signInWithEmailAndPassword(auth,e,p),signOut:()=>mods[2].signOut(auth),save:d=>mods[1].setDoc(ref,d)};
+cloudReady=true;
+mods[2].onAuthStateChanged(auth,async u=>{
+authConhecido=true;isAdmin=!!u;render();
+if(u){let snap=await mods[1].getDoc(ref);if(!snap.exists())await mods[1].setDoc(ref,Object.assign({},state,{organizers:[u.uid]}));else state=Object.assign(emptyState(),snap.data())}
+if(configAberta)abrirConfig();else render();
+});
+mods[1].onSnapshot(ref,s=>{if(s.exists()&&authConhecido&&!isAdmin&&!processandoAdmin){state=Object.assign(emptyState(),s.data());localStorage.setItem('volei:'+EVENT_ID,JSON.stringify(state));render()}});
+}catch(e){console.warn('Firebase:',e);authConhecido=true;render()}
+</script>
+</body></html>
